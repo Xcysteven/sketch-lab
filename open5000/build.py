@@ -29,12 +29,18 @@ shutil.copyfile(visual/'visual.bin',assets/'visual.bin')
 data['version']=hashlib.sha256((rule['weights']+','.join(words)+json.dumps(settings,sort_keys=True)).encode()+(assets/'offsets.bin').read_bytes()).hexdigest()[:12]
 shutil.copyfile(SIM/'vision-worker.js',assets/'vision-worker.js')
 html=(SIM/'page.html').read_text().replace("script-src 'unsafe-inline';","script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self';")
+html=html.replace('Give the AI the word length','Give the AI the length of each word')
 html=html.replace('250-word model','5,000-word model').replace('Sketch Lab · Live guesses','Sketch Lab · 5,000 prompts')
 style=(SIM/'style.css').read_text()+"""
 #introArt #choices strong.longWord{font-size:clamp(.85rem,1.55vw,1.03rem);line-height:1.05}
 #choices strong{text-align:center;text-wrap:balance}
 #choices button{min-width:0}
-#blanks{font-size:.78rem}
+#autoHint{flex-wrap:wrap;gap:3px 8px;padding:6px 0}
+.hintValue{margin-left:auto}
+#blanks{font-size:.85rem;letter-spacing:.14em;word-spacing:.65em;white-space:pre}
+#poolSize{white-space:nowrap}
+#manualHint .select{min-width:0}
+#length{max-width:100%}
 #letters{font-size:.82rem}
 #poolSize{font-size:.77rem}
 #target{overflow-wrap:anywhere}

@@ -2,13 +2,13 @@
 
 [Play Sketch Lab](https://xcysteven.github.io/sketch-lab/) · [Compare three models](https://xcysteven.github.io/sketch-lab/unseen.html) · [Play the smaller version](https://xcysteven.github.io/sketch-lab/classic.html)
 
-Choose one of three prompts and draw it. The AI sees your canvas and, optionally, the number of letters. Try erasing part of the drawing, switching off the length hint or turning on [CLIP + GRU memory](https://xcysteven.github.io/sketch-lab/?gru=clip).
+Choose one of three prompts and draw it. The AI sees your canvas and, optionally, the length of each word, including where spaces go. Try erasing part of the drawing, switching off the length hint or turning on [CLIP + GRU memory](https://xcysteven.github.io/sketch-lab/?gru=clip).
 
 The full game downloads about 110 MB on first use. The browser runs inference locally. Personal examples stay in that browser's site storage. The 250-word version works as a standalone HTML file.
 
 ## What the models know
 
-The guesser ranks [5,000 prompts](open5000/words.txt). A sketch classifier covers [331 categories](specialist/words.txt) directly. For the others, it relies on CLIP and any locally saved examples. The length hint filters guesses. The selected word is used to check guesses and label saved examples.
+The guesser ranks [5,000 prompts](open5000/words.txt). A sketch classifier covers [331 categories](specialist/words.txt) directly. For the others, it relies on CLIP and any locally saved examples. The length hint filters guesses by word boundaries. For example, **coral reef** matches 5 + 4, which rules out **rain cloud** (4 + 5) and **rainstorm** (9). The selected word is used to check guesses and label saved examples.
 
 The [comparison lab](https://xcysteven.github.io/sketch-lab/unseen.html) runs CLIP alongside two recurrent models trained with 5 or 50 drawings per training category. Choose a prompt or replay a public sketch. Each test category was withheld from both GRUs in its group. CLIP was pretrained separately. See the [test results and limitations](temporal/unseen/README.md).
 

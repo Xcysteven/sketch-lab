@@ -119,7 +119,7 @@ function newPolicy(temporal=null){
 }
 
 // The drawing prompts are sampled separately. The ranker always considers
-// the whole vocabulary, using only the number of letters as a filter.
+// the whole vocabulary, using only the hint to filter candidates.
 function dealWords(vocabulary, previous=[]) {
   const pool=vocabulary.filter(w=>!previous.includes(w));
   const favorites=pool.filter(w=>DATA.common.includes(w));
@@ -133,12 +133,26 @@ function dealWords(vocabulary, previous=[]) {
   return result;
 }
 const trainedRows=new Set(DATA.rules.visual.indices);
-function rankWords(probabilities,vocabulary,length,features) {
+// Strings encode word boundaries (e.g. '5+4'). Numeric hints preserve the
+// total-only Free draw option and reproduce historical evaluation runs.
+function wordPattern(word){
+  return word ? word.split(' ').map(part=>part.length).join('+') : '';
+}
+const patternsByWord=new Map(DATA.words.map(w=>[w,wordPattern(w)]));
+function matchesHint(word,hint){
+  if(!hint)return true;
+  if(typeof hint==='number')return letterCount(word)===hint;
+  return (patternsByWord.get(word)??wordPattern(word))===hint;
+}
+function hintLabel(pattern){
+  return pattern.replaceAll('+',' + ')+' letters';
+}
+function rankWords(probabilities,vocabulary,hint,features) {
   const ranked=[];
   let mass=0;
   for(let i=0;i<vocabulary.length;i++){
     const word=vocabulary[i];
-    if(length && letterCount(word)!==length)continue;
+    if(!matchesHint(word,hint))continue;
     const raw=probabilities[i];
     if(!Number.isFinite(raw)||raw<0)return [];
     ranked.push({word,raw,score:raw,specialist:trainedRows.has(i),shape:features?.shape?.[i]||0,peak:features?.peak||0});
@@ -146,6 +160,6 @@ function rankWords(probabilities,vocabulary,length,features) {
   }
   if(!mass)return [];
   // Condition on every matching answer, including those below the top three.
-  if(length)for(const item of ranked)item.score=item.raw/mass;
+  if(hint)for(const item of ranked)item.score=item.raw/mass;
   return ranked.sort((a,b)=>b.score-a.score);
 }

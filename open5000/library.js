@@ -58,7 +58,7 @@ async function advanceRound(){
  try{
    rememberFrame(final);
    const chosen=chooseSamples();
-   const record={schema:'sketch-lab-ink/1',word,hintAtSave:lengthHint(),width:canvas.width,height:canvas.height,
+   const record={schema:'sketch-lab-ink/1',word,hintAtSave:lengthHint()?letterCount(word):0,patternAtSave:lengthHint()||null,width:canvas.width,height:canvas.height,
      savedAt:new Date().toISOString(),duration_ms:Math.max(trackTime(),chosen.at(-1).ms),
      events,guesses:policy.spoken.map(g=>({...g})),solved:solved===word,
      samples:chosen.map(s=>({ms:s.ms,mask:btoa(s.signature)}))};

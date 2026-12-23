@@ -16,7 +16,7 @@
 <dialog id="dialog"><div class="line"><h2>How to compare</h2><button id="dismiss" aria-label="Close" class="square"><svg class="icon"><use href="#close"/></svg></button></div>
 <div id="body">
 <p>Pick a word and draw, or watch a recorded example. All three systems see the same canvas. The two GRUs trained on different numbers of drawings per training word. Neither trained on words in the selected test group.</p>
-<p>CLIP already knows many objects. All three systems compare the drawing with 5,000 descriptions. The optional length hint narrows those candidates. Percentages show the leading word’s share of scores among the candidates. A leader may change before the model commits to a guess.</p>
+<p>CLIP already knows many objects. All three systems compare the drawing with 5,000 descriptions. The optional hint matches the length of each word in order, including the spaces between words. Percentages show the leading word’s share of scores among the candidates. A leader may change before the model commits to a guess.</p>
 <p>Each system stops guessing once it solves the drawing. Erasing or undoing resets the unfinished models’ visual memories. Submitted guesses still count. Choose New round to start fresh. Your drawings here are never saved or used to train.</p>
 <p>The replay draws a held-out sketch using its recorded stroke times. Rendering and timing may differ slightly from the benchmark. <a href="https://github.com/googlecreativelab/quickdraw-dataset">Quick, Draw!</a> · CC BY 4.0 · Strokes rescaled for display.</p></div></dialog>
 </main>

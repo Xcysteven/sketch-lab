@@ -8,9 +8,25 @@ let policy, mode='draw', start=null,ended=false,paused=false,elapsed=0, next=500
 let actions=[],undone=[],active=null,ink=0,size=1,erase=false,changed=true,cached=null;
 let example=-1,replay=null,lastScore=null,revision=0,rankedRevision=-1;
 const replaySet=DATA.examples;
-let target='',hintSize=0,offers=[];
+let target='',offers=[];
 const wordLengths=[...new Set(DATA.words.map(letterCount))].sort((a,b)=>a-b);
-const poolSize=n=>n?DATA.words.filter(w=>letterCount(w)===n).length:DATA.words.length;
+const poolSize=hint=>hint?DATA.words.filter(w=>matchesHint(w,hint)).length:DATA.words.length;
+const patterns=[...new Set(patternsByWord.values())].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
+function addHintOptions(select,counts=false){
+ const appendGroup=(title,items)=>{
+  const group=document.createElement('optgroup');group.label=title;
+  for(const hint of items){
+   const exact=typeof hint==='string';
+   const label=exact?hintLabel(hint):hint+' total';
+   group.append(new Option(label+(counts?' ('+poolSize(hint)+')':''),exact?'p:'+hint:String(hint)));
+  }
+  select.append(group);
+ };
+ appendGroup('One word',patterns.filter(p=>!p.includes('+')));
+ appendGroup('Multiple words',patterns.filter(p=>p.includes('+')));
+ appendGroup('Any spacing',wordLengths);
+}
+function readHintOption(value){return value.startsWith('p:')?value.slice(2):Number(value);}
 let useHint=true;
 const memoryParam=new URLSearchParams(location.search).get('gru');
 let useMemory=['1','clip'].includes(memoryParam);
@@ -32,13 +48,14 @@ $('memorySwitch').onclick=()=>{
 };
 $('memoryKind').onchange=changeMemory;
 function showHint(){
- const n=useHint?hintSize:0;
+ const n=lengthHint();
  $('hintSwitch').setAttribute('aria-checked',String(useHint));
  $('hintSwitch').disabled=ended||saving;
- $('blanks').textContent=n?Array(n).fill('_').join(' '):'';
- $('letters').textContent=n?n+' letters':useHint?'Pick a word':'Drawing only';
- $('poolSize').textContent=poolSize(n).toLocaleString('en-US')+' possible words';
- $('caption').textContent=picking()?(useHint?'The AI gets only the letter count and your drawing.':'The AI gets only your drawing.'):'The clock starts on your first stroke.';
+ $('blanks').textContent=n?n.split('+').map(k=>'_'.repeat(Number(k))).join(' '):'';
+ $('letters').textContent=n?hintLabel(n):useHint?'Pick a word':'Drawing only';
+ const count=poolSize(n);
+ $('poolSize').textContent=count.toLocaleString('en-US')+(count===1?' possible answer':' possible answers');
+ $('caption').textContent=picking()?(useHint?'The AI sees your drawing and the length of each word.':'The AI gets only your drawing.'):'The clock starts on your first stroke.';
 }
 $('hintSwitch').onclick=()=>{
  if(saving||ended||mode!=='pick')return;
@@ -53,7 +70,6 @@ function showChoices(){
   const button=uiButton('Draw '+word,()=>{
     if(!picking())return;
     target=word;
-    hintSize=letterCount(word);
     $('choices').hidden=true;
     $('introArt').classList.remove('picking');
     $('callout').textContent='Start drawing here';
@@ -67,7 +83,7 @@ function showChoices(){
     tools();
   });
   const label=document.createElement('strong'),sizeText=document.createElement('small');
-  label.textContent=word;if(word.length>10)label.className='longWord';sizeText.textContent=letterCount(word)+' letters';button.append(label,sizeText);
+  label.textContent=word;if(word.length>10)label.className='longWord';sizeText.textContent=hintLabel(wordPattern(word));button.append(label,sizeText);
   return button;
  }));
 }
@@ -96,14 +112,19 @@ widths.forEach((w,i)=>{
 $('penBtn').onclick=()=>{erase=false;tools()};$('eraser').onclick=()=>{erase=true;tools()};
 function lengthOptions(){
  $('length').replaceChildren(new Option('No hint','0'));
- if(mode==='replay') $('length').add(new Option('Use length','1'));
- else for(const n of wordLengths) $('length').add(new Option(n+' letters',String(n)));
+ if(mode==='replay') $('length').add(new Option('Word lengths','1'));
+ else if(mode==='draw')addHintOptions($('length'));
 }
-function lengthHint(){if(mode==='pick')return useHint?hintSize:0;return mode==='replay' && +$('length').value?letterCount(replay.word):+$('length').value;}
+function lengthHint(){
+ if(mode==='pick')return useHint&&target?wordPattern(target):0;
+ const hint=readHintOption($('length').value);
+ if(mode==='replay')return hint?wordPattern(replay.word):0;
+ return hint;
+}
 function paintRank(list=[]){
  const root=$('bars');root.replaceChildren();
- const hinted=list.length>0 && lengthHint()>0;
- document.querySelector('.ranking h2').textContent=hinted?'Top of '+list.length.toLocaleString('en-US')+' matches':'Top predictions';
+ const hinted=list.length>0 && !!lengthHint();
+ document.querySelector('.ranking h2').textContent=hinted?'Top of '+list.length.toLocaleString('en-US')+(list.length===1?' match':' matches'):'Top predictions';
  for(let i=0;i<3;i++){
   const item=list[i],rank=document.createElement('div');rank.className='rank';
   rank.innerHTML='<div class="line"><span></span><span></span></div><div class="track"><div></div></div>';
@@ -152,12 +173,12 @@ function updateInk(reset=false){
 }
 function newRound(nextMode,advance=true,keepHint=false){
  generation++;resetLog();
- const wasHinted=+$('length').value;
+ const wasHinted=$('length').value!=='0';
  mode=nextMode;start=null;elapsed=0;next=500;ended=paused=false;solved='';active=null;
  actions=[];undone=[];erase=false;lastScore=null;policy=newPolicy(useMemory?DATA.temporal:null);visualModel?.reset();updateInk();memoryStatus();
  ctx.clearRect(0,0,900,600);
  const free=mode!=='replay';
- target='';hintSize=0;
+ target='';
  $('pickTab').setAttribute('aria-pressed',mode==='pick');
  $('drawTab').setAttribute('aria-pressed',mode==='draw');$('replayTab').setAttribute('aria-pressed',!free);
  $('prompt').hidden=true;$('target').textContent='';
@@ -165,7 +186,7 @@ function newRound(nextMode,advance=true,keepHint=false){
  $('blanks').textContent='';$('letters').textContent='Pick a word';
  $('choices').hidden=!picking();$('introArt').classList.toggle('picking',picking());
  $('callout').textContent=picking()?'Choose your word':'Start drawing here';
- $('caption').textContent=picking()?'The AI gets only the letter count and your drawing.':'Try a sun, a tree, or a bicycle.';
+ $('caption').textContent=picking()?'The AI sees your drawing and the length of each word.':'Try a sun, a tree, or a bicycle.';
  if(picking()){showChoices();showHint();}
  $('tools').hidden=$('introArt').hidden=document.querySelector('.boardactions').hidden=!free;
  $('transport').hidden=$('replayActions').hidden=free;
@@ -371,22 +392,23 @@ function modal(bank){
   query.setAttribute('aria-label','Search words');
   const size=document.createElement('select');size.setAttribute('aria-label','Filter by word length');
   size.add(new Option('All lengths','0'));
-  for(const n of wordLengths)size.add(new Option(n+' letters ('+poolSize(n)+')',String(n)));
-  if(wordLengths.includes(lengthHint()))size.value=String(lengthHint());
+  addHintOptions(size,true);
+  const current=lengthHint();
+  size.value=typeof current==='string'?'p:'+current:String(current);
   const count=document.createElement('p');count.className='bankCount';count.setAttribute('role','status');
   const chips=document.createElement('div');chips.className='chips';
   const sorted=[...DATA.words].sort();
   function filterBank(){
-   const search=query.value.trim().toLowerCase(),n=Number(size.value);
-   const words=sorted.filter(w=>(!n||letterCount(w)===n)&&w.includes(search));
+   const search=query.value.trim().toLowerCase(),n=readHintOption(size.value);
+   const words=sorted.filter(w=>matchesHint(w,n)&&w.includes(search));
    chips.replaceChildren(...words.map(w=>{const s=document.createElement('span');s.textContent=w;return s;}));
    count.textContent=words.length?words.length.toLocaleString('en-US')+' of 5,000 words':'No matches. Try another length or spelling.';
   }
   query.oninput=size.onchange=filterBank;
   filters.append(query,size);body.append(filters,count,chips);filterBank();
  }else{
-  para('Pick one of three words. The AI sees the drawing and, by default, its letter count. Turn off Length hint to make all '+DATA.words.length+' words possible. The AI never sees the three choices. The round ends automatically when it gets yours right.');
-  para('The local CLIP model compares your sketch with 5,000 English words and phrases. A sketch classifier trained on 331 words adds evidence for familiar shapes. Some new prompts will be difficult. Spaces do not count toward hint length.');
+  para('Pick one of three words. The AI sees the drawing and, by default, the length of each word. Turn off Length hint to make all '+DATA.words.length+' words possible. The AI never sees the three choices. The round ends automatically when it gets yours right.');
+  para('The local CLIP model compares your sketch with 5,000 English words and phrases. A sketch classifier trained on 331 words adds evidence for familiar shapes. Some new prompts will be difficult. Spaces separate the groups of blanks. Coral reef matches 5 + 4, rain cloud matches 4 + 5, and rainstorm matches a single group of 9. In Free draw you can also select a total with any spacing.');
   para('The AI checks the visible ink about twice a second. Every pen color counts equally. Erasing changes what it sees.');
 
   para('With GRU memory off, the bars use the current drawing. Timing only follows the leading prediction to decide when to guess for 331 trained words. Other words keep their standard timing rules.');

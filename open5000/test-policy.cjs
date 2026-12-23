@@ -1,8 +1,30 @@
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const src=fs.readFileSync(__dirname+'/model.js','utf8');
 const data=JSON.parse(fs.readFileSync(__dirname+'/../simulator/dist/index.html','utf8').split('const DATA=')[1].split(';\n')[0]);
-const {newPolicy,rankWords}=Function('DATA','letterCount',src+';return {newPolicy,rankWords}')(data,w=>w.replaceAll(' ','').length);
+const {newPolicy,rankWords,wordPattern,matchesHint}=Function('DATA','letterCount',src+';return {newPolicy,rankWords,wordPattern,matchesHint}')(data,w=>w.replaceAll(' ','').length);
 const {length,visual}=data.decision;
+const uniform=new Float64Array(data.words.length).fill(1/data.words.length);
+assert.equal(wordPattern('coral reef'),'5+4');
+assert.equal(wordPattern('ice cream cone'),'3+5+4');
+assert.equal(wordPattern(''),'');
+for(const [word,count] of [['coral reef',78],['rain cloud',46],['rainstorm',430],['ice cream',25]]){
+ const pattern=wordPattern(word),matches=rankWords(uniform,data.words,pattern);
+ assert.equal(matches.length,count);
+ assert(matches.some(r=>r.word===word));
+ assert(matches.every(r=>wordPattern(r.word)===pattern&&Math.abs(r.score-1/count)<1e-10));
+}
+assert(!matchesHint('rainstorm','4+5'));
+assert(!matchesHint('rain cloud','5+4'));
+assert.equal(rankWords(uniform,data.words,9).length,604);
+assert.equal(rankWords(uniform,data.words,0).length,5000);
+const seen=new Set();
+for(const pattern of new Set(data.words.map(wordPattern))){
+ for(const item of rankWords(uniform,data.words,pattern)){
+  assert(!seen.has(item.word));seen.add(item.word);
+ }
+}
+assert.equal(seen.size,5000);
+console.log('Passed ordered word spacing, total-only hints, no hint and all 5,000 prompt memberships.');
 const scores=new Float32Array(5000);
 function set(w,p){scores[data.words.indexOf(w)]=p;}
 set('pillow',.08);set('circle',.05);set('ladder',.04);set('window',.03);set('ice cream',.8);

@@ -47,9 +47,9 @@ function tools(){
  $('new').lastChild.textContent=target?'New round':'Shuffle words';
 }
 function hint(){
- const len=$('hint').checked?letterCount(target):0;
- const count=len?DATA.words.filter(w=>letterCount(w)===len).length:5000;
- $('note').textContent='Group '+(group+1)+' · '+DATA.folds[group].length+' held-out words · '+count.toLocaleString('en-US')+' candidates · No saving';
+ const len=$('hint').checked&&target?wordPattern(target):0;
+ const count=len?DATA.words.filter(w=>matchesHint(w,len)).length:DATA.words.length;
+ $('note').textContent='Group '+(group+1)+' · '+DATA.folds[group].length+' held-out words · '+(len?hintLabel(len)+' · ':'')+count.toLocaleString('en-US')+(count===1?' candidate':' candidates')+' · No saving';
  $('caption').textContent=target?'Draw here or play a recording.':'Both GRUs held these words out of training.';
 }
 function begin(word=''){
@@ -64,7 +64,7 @@ function begin(word=''){
   $('choices').replaceChildren(...offers.map(w=>{
    const b=document.createElement('button'),name=document.createElement('strong'),n=document.createElement('small');
    name.textContent=w;if(w.length>10)name.className='long';
-   n.textContent=letterCount(w)+' letters';b.append(name,n);b.onclick=()=>begin(w);return b;
+   n.textContent=hintLabel(wordPattern(w));b.append(name,n);b.onclick=()=>begin(w);return b;
   }));
  }
  hint();tools();updateLabStatus();
@@ -119,7 +119,7 @@ function check(ms){
  if(dirty){frame=readMask(canvas);dirty=false;}
  if(!frame){resetState();return;}
  if(previous===revision){decide(ms,frame);return;}
- job={epoch,id:++id,rev:revision,frame,ms,length:$('hint').checked?letterCount(target):0};
+ job={epoch,id:++id,rev:revision,frame,ms,length:$('hint').checked&&target?wordPattern(target):0};
  worker.postMessage({id,mask:frame.mask});
 }
 function redraw(){

@@ -2,7 +2,7 @@
 
 [Play online](https://xcysteven.github.io/sketch-lab/) · [Browse every prompt](words.txt) · [Training and evaluation](../specialist/README.md)
 
-Choose one of three prompts and start drawing. Each round includes a pick from a [1,252-prompt familiar set](common.txt) and two from the full bank. The three choices are shuffled. The guesser sees only the visible ink and, if enabled, the number of letters. It scores all 5,000 prompts before filtering by length. Spaces are ignored, so **ice cream** has eight letters and competes with 699 other answers. **Book** and **fish** are two of 560 four-letter answers.
+Choose one of three prompts and start drawing. Each round includes a pick from a [1,252-prompt familiar set](common.txt) and two from the full bank. The three choices are shuffled. The guesser sees only the visible ink and, if enabled, the length of each word in order. The game scores all 5,000 prompts before filtering. **Coral reef** matches 78 prompts with a 5 + 4 pattern. **Rain cloud** matches 46 with 4 + 5. **Rainstorm** is one of 430 single nine-letter words. Free draw also offers a total with any spacing. **Book** and **fish** are two of 560 four-letter answers.
 
 The bank contains 4,257 single words and 743 short phrases. It favors familiar, concrete English nouns. Some choices are unusual, have several meanings or are hard to illustrate. Open **Word bank** to search. Toggle **Length hint** off to try all 5,000 at once.
 
@@ -26,7 +26,7 @@ The live simulator combines a [331-category sketch classifier](../specialist/wor
 
 ## How the AI decides to guess
 
-A length hint divides each compatible word’s original score by the sum of scores for all words of that length. For example, if **pillow** gets 8% overall and six-letter words together have 20%, pillow has a 40% share among 728 matching answers. Hover over a row to see the original score. The percentage describes relative support. It can overstate the chance of being right.
+A length hint divides each compatible word’s original score by the sum of scores for all prompts matching that pattern. For example, if **pillow** gets 8% overall and matching single six-letter words together have 20%, pillow has a 40% share among those answers. Hover over a row to see the original score. The percentage describes relative support. It can overstate the chance of being right.
 
 For a trained category, a second classifier checks the leader’s scores, its lead over the runner-up and how strongly the shape model supports it. Other words must have at least twice the runner-up score, 12% of matching scores and sufficient evidence across the whole bank. The AI checks the leader twice. It can also make one tentative guess per round after 1.5 seconds without a change. A new guess requires changed ink, a different word and a 1.5-second gap. The limit is 20 guesses.
 
