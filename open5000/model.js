@@ -146,19 +146,34 @@ function newPolicy(temporal=null){
   };
 }
 
-// The drawing prompts are sampled separately. The ranker always considers
-// the whole vocabulary, using only the hint to filter candidates.
-function dealWords(vocabulary, previous=[]) {
-  const pool=vocabulary.filter(w=>!previous.includes(w));
-  const favorites=pool.filter(w=>DATA.common.includes(w));
-  const result=[];
-  if(favorites.length){
-    const featured=favorites[Math.floor(Math.random()*favorites.length)];
-    result.push(pool.splice(pool.indexOf(featured),1)[0]);
+// Prompt selection is independent of inference. Only the picker knows the deal.
+function createDealer(data,random=Math.random){
+  const theme=new Map();
+  for(const [name,group] of Object.entries(data.everyday)){
+    for(const word of group)theme.set(word,name);
   }
-  while(result.length<3)result.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
-  const i=Math.floor(Math.random()*3);[result[0],result[i]]=[result[i],result[0]];
-  return result;
+  const everyday=[...theme.keys()];
+  const familiar=data.rules.visual.indices.map(i=>data.words[i]).filter(w=>theme.has(w));
+  const recent=[];
+  const pick=pool=>pool[Math.floor(random()*pool.length)];
+  function deal(full=false){
+    const skip=new Set(recent);
+    const choices=[];
+    const usedThemes=new Set();
+    for(let i=0;i<3;i++){
+      const pool=full?data.words:i===0?familiar:everyday;
+      const word=pick(pool.filter(w=>!skip.has(w)&&(full||!usedThemes.has(theme.get(w)))));
+      choices.push(word);
+      skip.add(word);usedThemes.add(theme.get(word));
+    }
+    // Hide the position of the directly trained option.
+    const pos=Math.floor(random()*3);
+    [choices[0],choices[pos]]=[choices[pos],choices[0]];
+    recent.push(...choices);
+    if(recent.length>24)recent.splice(0,3);
+    return choices;
+  }
+  return {deal,has:word=>theme.has(word),size:everyday.length};
 }
 const trainedRows=new Set(DATA.rules.visual.indices);
 // Strings encode word boundaries (e.g. '5+4'). Numeric hints preserve the

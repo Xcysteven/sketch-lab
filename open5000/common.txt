@@ -1,1252 +1,753 @@
-acrobat
-air balloon
-air force
-airplane
-airport
-alarm bell
-alarm clock
-alien
+# Animals
 alligator
-ambulance
-angel
-angry
 ant
-ant hill
-anvil
-app
-apple
-apple juice
-apple pie
-apple tree
-apron
-archer
-archery
-arctic fox
-arm
-armchair
-arrow
-artist
-asparagus
-astronaut
-author
-autumn
-avocado
-axe
-baby
-baby bird
-baby bottle
-baby chick
-baby crib
-baby food
-baby shower
-backpack
-badminton
-bake
-baker
-baking
-baking soda
-baking tray
-ball pit
-ballerina
-ballet
-ballet shoes
-balloon
-banana
-banana peel
-banana split
-band
-band aid
-bandage
-bank
-barber
-barn
-baseball
-baseball bat
-baseball cap
-basket
-basketball
-bass guitar
 bat
-bath mat
-bath towel
-bathtub
-battery
-beach
-beach ball
-beach chair
-beach house
-beach towel
 bear
-beard
-bed
 bee
-beehive
 beetle
-bell
-bell tower
-belt
-bend
-best friend
-bicycle
-bike
-bike helmet
-bike lane
-binoculars
 bird
-bird bath
-bird nest
-birthday
-birthday cake
-birthday card
-birthday hat
-black bear
-black hole
-blackberry
-blow
-blowing
-blue whale
-blueberry
-board game
-boat
-book
-book cover
-book store
-boomerang
-bored
-bottlecap
-bounce
-bow and arrow
-bowling
-bowling ball
-bowling pin
-bowtie
-boxer
-boxing
-boxing glove
-boxing ring
-bracelet
-brain
-bread
-bread loaf
-break
-breakfast
-bridge
-broken heart
-broom
-brown bear
-brush
-bubble
-bubble bath
-bubble gum
-bubble tea
-bucket
-build
-builder
-building
-bulldozer
-bullet train
-bumper cars
-bunk bed
-bunny
-burn
-bus
-bus driver
-bus stop
-bus ticket
-bush
-butter knife
 butterfly
-butterfly net
-cable
-cable car
-cactus
-cactus flower
-cafe
-cake
-calculator
-calendar
 camel
-camera
-camera lens
-camouflage
-campfire
-camping
-candle
-candy bar
-candy cane
-candy corn
-cannon
-canoe
-canyon
-captain
-car
-car door
-car keys
-car seat
-car tire
-car wash
-car wheel
-card game
-cargo ship
-carnival
-carpet
-carrot
-castle
 cat
-cat food
-cat litter
-cat toy
-cat tree
-catch
 caterpillar
-cave
-ceiling fan
-cell phone
-cello
-cereal bowl
-cereal box
-chair
-chandelier
-charger
-check
-cheese pizza
-cheese slice
+chameleon
 cheetah
-chef
-cherry pie
-cherry tree
-chess
-chess piece
 chicken
-chicken soup
-chicken wing
-chili pepper
-chimney
-chocolate
-chocolate bar
-christmas
-church
-cinema
-circle
-circus
-circus tent
-city
-city hall
-clam
-clap
-clarinet
-cleaner
-cliff
-climb
-climbing
-clock
-clock tower
-close
-cloud
-clown
-coach
-coast
-coffee bean
-coffee cup
-coffee mug
-coffee pot
-coffee shop
-coffee table
-comet
-comic book
-compass
-computer
-concert
-cone
-confused
-controller
-cook
-cookie
-cookie dough
-cookie jar
-cooking
-cooler
-coral reef
-corn dog
-cotton candy
-couch
-cough
-cousin
 cow
-cowboy
-cowboy hat
 crab
-crawl
-crayon
-credit card
-cricket
 crocodile
-cross
-crosswalk
-crow
-crown
-cruise ship
-cry
-crying
-crystal ball
-cube
-cup
-cupcake
-cut
-cutting board
-cycling
-dance
-dancer
-dancing
-dart board
-day
 deer
-dentist
-desert
-desert island
-desk
-desk lamp
-detective
-diamond
-diamond ring
-diary key
-dig
-dining room
-dinner plate
 dinosaur
-dinosaur egg
-dirt road
-disco
-dishwasher
-dive
-diver
-diving
-diving board
-doctor
 dog
-dog bone
-dog collar
-dog food
-dog leash
-dollar sign
 dolphin
 donkey
-donut
-door
-dot
-dove
 dragon
-dragonfly
-draw
-drawing
-dream
-dreaming
-dresser
-drill
-drink
-drive
-driver
-driving
-drone
-drug store
-drum kit
-drummer
-drums
 duck
-dumbbell
-dump truck
-dune
 eagle
-ear
-earth
-earthquake
-easter
-easter bunny
-easter egg
-eat
-eating
-egg
-egg carton
-egg yolk
-elbow
-electric fan
 elephant
-elf
-email
-emoji
-emperor
-envelope
-erase
-eraser
-excited
-eye
-eye patch
-eyeglasses
-face
-face mask
-fairy
-fairy tale
-fall
-family
-family tree
-fan
-farm
-farmer
-feather
-fence
-ferris wheel
-festival
-field
-film
-film camera
-finger
-fire
-fire engine
-fire hydrant
-fire station
-firefighter
-fireplace
-firetruck
-fireworks
-first aid kit
 fish
-fish bowl
-fish sticks
-fish tank
-fishing
-fishing boat
-fishing net
-fishing pole
-fishing rod
-flag
-flame
 flamingo
-flashlight
-float
-floor
-floor lamp
-flower
-flower pot
-flower vase
 fly
-flying
-flying saucer
-food truck
-foot
-football
-forest
-fork
 fox
-freeze
-freight train
-french fries
-french horn
-fried chicken
-fried egg
-fried rice
-friend
 frog
-front door
-front yard
-frown
-fruit bowl
-fruit salad
-frying pan
-full moon
-funny bone
-galaxy
-game
-game console
-gamepad
-gamer
-garage
-garbage can
-garbage truck
-garden
-garden hose
-garden shed
-gas station
-genie
-ghost
-ghost town
-giant
-gift
-gift box
-gift card
-gingerbread
 giraffe
-glacier
-glasses
-glitter
 goat
-goatee
-goblin
-gold bar
-gold coin
-gold medal
-golf
-golf ball
-golf cart
-golf club
-golf course
+goldfish
 goose
 gorilla
-graduation
-grandma
-grandpa
-grape juice
-grapes
-grass
-green apple
-green light
-grizzly bear
-grocery store
-guitar
-guitarist
-gummy bear
-gym bag
-gymnastics
-hair clip
-hair dryer
-hair spray
-hair tie
-half moon
-halloween
-hamburger
-hammer
 hamster
-hand
-hand print
-handbag
-handshake
-happy
-happy face
-hat
-haunted house
-headphones
-heart
 hedgehog
-helicopter
-helmet
-hexagon
-hiccup
-high chair
-high five
-high heels
-hiker
-hiking
-hill
 hippo
-hockey
-hockey puck
-hockey stick
-holiday
-home
 horse
-hospital
-hot chocolate
-hot dog
-hot rod
-hot sauce
-hot springs
-hot tub
-hotel
-hotel room
-hourglass
-house
-hug
-human body
-hunt
-hurricane
-ice
-ice castle
-ice cream
-ice cream cone
-ice cream shop
-ice cube
-ice hockey
-ice pack
-ice pop
-ice rink
-ice skates
-ice skating
-iceberg
-ink
-internet
-inventor
-island
-jack o lantern
-jacket
-jail
-jelly bean
 jellyfish
-jet plane
-joystick
-juggler
-jump
-jump rope
-jumping
-jungle
 kangaroo
-karaoke
-karate
-key
-key chain
-key ring
-keyboard
-kick
-killer whale
-king
-kiss
-kitchen
-kitchen knife
-kitchen sink
-kitchen table
-kite
-kite string
 kitten
-knee
-knight
 koala
-lab coat
-ladder
 ladybug
-lake
-lantern
-laptop
-laptop bag
-laugh
-laughing
-lawn mower
-leaf
-leg
-lemon
-lemon juice
-lemon slice
-lemon tree
-leopard
-letter
-life jacket
-lifeguard
-lift
-light bulb
-light switch
-lighter
-lighthouse
-lightning
-line
 lion
-lip gloss
-lipstick
-living room
 lizard
 lobster
-log
-log cabin
-lollipop
-love
-love letter
-magic
-magic carpet
-magic lamp
-magic show
-magic trick
-magic wand
-magician
-magnet
-mailbox
-mailman
-makeup brush
-mammoth
-map
-marathon
-marker
-matches
-math book
-maze
-meadow
-mechanic
-megaphone
-melt
-mermaid
-microphone
-microwave
-midnight
-milk bottle
-milk carton
-milk jug
-milkshake
-milky way
-money bag
-monitor
 monkey
-monster
-monster truck
-moon
-moose
-mop
-morning
 mosquito
-motorbike
-motorcycle
-mountain
-mountain bike
 mouse
-mouse pad
-moustache
-mouth
-movie
-movie star
-movie theater
-mug
-museum
-mushroom
-music
-music box
-music note
-nail
-nail polish
-necklace
-neighbor
-new year
-night
-night sky
-ninja
-noodle soup
-noon
-north pole
-nose
-notebook
-nurse
-ocean
-octagon
 octopus
-office
-office chair
-ogre
-olive oil
-onion
-open
-orange juice
 ostrich
-otter
-outer space
-oval
-oven
-oven mitt
 owl
-paint
-paint can
-paint roller
-paintbrush
-painter
-palm leaf
-palm tree
-pancakes
 panda
-panda bear
-pants
-paper
-paper bag
-paper boat
-paper clip
-paper cup
-paper plane
-paper plate
-paper towel
-parachute
-parade
-parents
-park
-parking lot
 parrot
-party
-party hat
-passport
-password
-peace
-peace sign
-peach tree
 peacock
-peanut
-peanut butter
-pear
-peas
-pelican
-pen
-pencil
-pencil box
-pencil case
 penguin
-pepper mill
-pet shop
-pet store
-phone
-phone case
-phone charger
-photo
-pianist
-piano
-piano keys
-pickup truck
-picnic
-picnic basket
-picnic table
-picture
-picture book
-picture frame
 pig
 pigeon
-piggy bank
-pillow
-pilot
-pine
-pine tree
-pineapple
-ping pong
-pirate
-pirate hat
-pirate ship
-pizza
-pizza box
-pizza shop
-pizza slice
-plane
-planet
-planet earth
-plastic bag
-play
-play dough
-playground
-pliers
-polar
 polar bear
-police car
-policeman
-pond
 pony
-pool
-pool ball
-pool table
-pop star
-popcorn
-popcorn box
-popsicle
-post office
-postcard
-potato
-potato chip
-pour
-prince
-princess
-printer
-pull
-pumpkin pie
-punching bag
-puppet
 puppy
-purse
-push
-puzzle
-puzzle piece
-queen
-queen bee
-question mark
 rabbit
 raccoon
-race
-race car
-racing
-radio
-rain
-rain boots
-rain cloud
-rainbow
-rake
-ranger
 rat
-read
-reading
-rectangle
-recycle bin
-red carpet
-red fox
-red light
-red panda
-red rose
-referee
-report card
-restaurant
+reindeer
 rhino
-rhinoceros
-ride
-rifle
-river
-road
-road map
-road sign
-robin
-robot
-rock
-rock band
-rock star
-rocket
-rocket ship
-rocking chair
-rocking horse
-roller blades
-roller skates
-rolling pin
-roof
 rooster
-root
-rose garden
-rubber band
-rubber duck
-rugby
-ruler
-run
-runner
-running
-running shoe
-sad
-sad face
-safety pin
-sailboat
-sailor
-salt shaker
-sand
-sand bucket
-sand castle
-sand dollar
-sand dune
-sandwich
-santa claus
-satellite
-saw
-saxophone
-scared
-school
-school bag
-school bell
-school bus
-school desk
-scientist
-scissors
-scorpion
-scream
-screen
-scuba diving
-sculptor
-sea
-sea lion
-sea otter
-sea star
-sea turtle
-seagull
+seahorse
 seal
-seat belt
-seaweed
-seed
-selfie
-shadow
 shark
 sheep
-shell
-sheriff
-ship
-shoe
-shooting star
-shop
-shopping
-shopping bag
-shopping mall
-shorts
-shout
-shovel
-show
-shower cap
-shower head
-shrimp
-shy
-sidewalk
-silk scarf
-silver medal
-sing
-singer
-singing
-sink
-sit
-skate
-skate park
-skateboard
-skating
-skeleton
-ski
-ski goggles
-ski lift
-ski mask
-ski slope
-skiing
-skip
-skull
 skunk
-sky
-sky diving
-skyscraper
-sleep
-sleeping
-sleepy
-slide
-smartphone
-smile
-smiley face
 snail
 snake
-sneeze
-snore
-snorkel
+spider
+squid
+squirrel
+starfish
+swan
+tiger
+turkey
+turtle
+whale
+wolf
+worm
+zebra
+
+# Food
+apple
+apple pie
+avocado
+bacon
+banana
+birthday cake
+blueberry
+bread
+broccoli
+butter
+cake
+candy
+carrot
+cereal
+cheese
+cherry
+chips
+chocolate
+chocolate bar
+coconut
+coffee
+cookie
+corn
+cotton candy
+cucumber
+cupcake
+donut
+egg
+french fries
+fried egg
+grapes
+hamburger
+honey
+hot dog
+ice cream
+ketchup
+lemon
+lemonade
+lollipop
+milk
+milkshake
+muffin
+mushroom
+onion
+orange
+orange juice
+pancakes
+peach
+peanut
+pear
+pickle
+pie
+pineapple
+pizza
+popcorn
+popsicle
+potato
+pretzel
+pumpkin
+rice
+salad
+sandwich
+soda
+soup
+spaghetti
+steak
+strawberry
+sushi
+taco
+tea
+toast
+tomato
+waffle
+water
+watermelon
+
+# Outdoors
+acorn
+apple tree
+beach
+beehive
+bird nest
+bush
+cactus
+campfire
+camping
+cave
+cloud
+comet
+coral reef
+desert
+earth
+fire
+flower
+forest
+fountain
+garden
+grass
+hill
+ice cube
+iceberg
+island
+jungle
+lake
+lava
+leaf
+lightning
+log
+moon
+mountain
+night
+ocean
+palm tree
+pine tree
+planet
+plant
+pond
+puddle
+rain
+rain cloud
+rainbow
+river
+rock
+rose
+sand
+sand castle
+shooting star
+smoke
 snow
-snow angel
-snow boots
-snow cone
-snow fort
-snow globe
-snowball
 snowflake
 snowman
-soap bubble
-soccer
-soccer ball
-soccer goal
-soccer player
-sock
 solar system
-song
-south pole
-soy sauce
 space
-space shuttle
-space station
-spaceship
-spark
-sparrow
-speaker
-speed bump
-speedboat
-sphere
-spider
 spider web
-spiral
-spoon
-sports car
-spring
-spy
-square
-squid
-squiggle
-squirrel
-stairs
-stamp
-stand
 star
-starfish
-station
-steak
-steam train
-stereo
-stick figure
-sticker
-stitches
-stone
-stop sign
-store
 storm
-storm cloud
-stove
-strawberry
-street
-street lamp
-street sign
-stretch
-stripe
-student
-submarine
-subway
-subway train
-sugar bowl
-sugar cube
-suitcase
-summer
 sun
-sun hat
-sunglasses
+sunflower
 sunrise
 sunset
-superhero
-supermarket
-surfer
-surfing
-surprised
-swan
-sweater
-sweep
-swim
-swim goggles
-swimming
-swimming pool
-swing set
-sword
-syringe
+tent
+tornado
+tree
+volcano
+waterfall
+wave
+wind
+
+# Home
+alarm clock
+bathroom
+bathtub
+bed
+bedroom
+bench
+blanket
+bottle
+bowl
+box
+broom
+bucket
+bunk bed
+candle
+carpet
+chair
+chimney
+clock
+comb
+couch
+cup
+desk
+door
+doorbell
+fan
+fence
+fireplace
+flower pot
+fork
+fridge
+frying pan
+garage
+glass
+hair dryer
+house
+jar
+key
+kitchen
+knife
+lamp
+light bulb
+lock
+mailbox
+microwave
+mirror
+mop
+mug
+oven
+pillow
+plate
+rocking chair
+roof
+shelf
+shower
+sink
+soap
+sponge
+spoon
+stairs
+stove
 table
 table lamp
-table tennis
-tablet
-tape measure
-taxi
-tea bag
-tea cup
-teacher
 teapot
-tear
-teddy bear
-telephone
-television
-tennis
-tennis ball
-tennis court
-tent
-test tube
-theater
-throw
-thumb tack
-thumbs down
-thumbs up
-thunder
-ticket booth
-tiger
-tired
-toast
 toaster
-toddler
-toe
 toilet
 toilet paper
-toilet seat
-tomato sauce
-tooth
-tooth fairy
 toothbrush
 toothpaste
-top hat
-tornado
-tourist
-tow truck
-tower
-town
-toy box
-toy car
-toy store
-toy train
+towel
+trash can
+umbrella
+vase
+window
+
+# Travel
+air balloon
+airplane
+airport
+ambulance
+anchor
+bicycle
+boat
+bridge
+bulldozer
+bus
+bus stop
+cable car
+canoe
+car
+compass
+crosswalk
+dump truck
+firetruck
+flying saucer
+gas station
+helicopter
+lighthouse
+map
+monster truck
+motorcycle
+parachute
+pickup truck
+pirate ship
+police car
+race car
+road
+rocket
+roller skates
+sailboat
+school bus
+scooter
+ship
+skateboard
+spaceship
+stop sign
+streetlight
+submarine
+suitcase
+taxi
+tire
 tractor
 traffic light
 train
-train station
 train tracks
-trash can
-travel
-treasure
-treasure map
-tree
-tree branch
-tree frog
-tree house
-tree stump
-tree trunk
-triangle
-troll
-trombone
 truck
-trumpet
-turkey
-turtle
-tv remote
-tv screen
-twig
-twins
-umbrella
-underwear
-unicorn
-vacation
-vacuum
-valley
-vampire
+tunnel
 van
-vase
-vet
-video
-video game
-village
-villain
-violin
-volcano
-volleyball
-waiter
-walk
-walking
-wall
-wall clock
-warrior
-wash
-watch
-water balloon
-water bottle
-water gun
-water park
-water tower
-waterfall
-watermelon
-waterslide
-wave
-website
-wedding
-wedding cake
-wedding dress
-wedding ring
-werewolf
-whale
-whale shark
 wheel
-whistle
-white flag
-wifi
-wind
-windmill
-window
-window frame
-wink
-winter
-winter coat
-winter hat
+
+# People
+alien
+angel
+artist
+astronaut
+baby
+baker
+barber
+boy
+bride
+builder
+chef
+clown
+cowboy
+dancer
+dentist
+detective
+diver
+doctor
+elf
+fairy
+family
+farmer
+firefighter
+genie
+ghost
+giant
+girl
+king
+knight
+lifeguard
+magician
+man
+mermaid
+monster
+mummy
+ninja
+nurse
+pilot
+pirate
+policeman
+prince
+princess
+queen
+robot
+sailor
+santa claus
+scarecrow
+scientist
+singer
+skeleton
+snow angel
+soldier
+student
+superhero
+teacher
+thief
+twins
+unicorn
+vampire
+waiter
 witch
 wizard
-wolf
-wood
-wooden spoon
-woodpecker
-world
-worm
-worried
-wrestler
-wristwatch
-write
-writing
-yacht
-yard
-yawn
-yoga
-yoga mat
-zebra
-zigzag
+woman
 zombie
+
+# Body
+angry
+arm
+beard
+bite
+bone
+brain
+broken heart
+clap
+cry
+dance
+dream
+ear
+eye
+eyebrow
+eyelash
+face
+finger
+fist
+foot
+frown
+hair
+hand
+handshake
+happy
+head
+heart
+high five
+hug
+jump
+kick
+kiss
+knee
+laugh
+leg
+mouth
+mustache
+neck
+nose
+read
+run
+sad
+scream
+sing
+skull
+sleep
+smile
+smiley face
+sneeze
+swim
+tear
+thumb
+thumbs up
+toe
+tongue
+tooth
+wink
+yawn
+
+# Clothes
+backpack
+baseball cap
+belt
+bowtie
+bracelet
+button
+cap
+cape
+coat
+crown
+diamond ring
+dress
+glasses
+glove
+handbag
+hat
+helmet
+high heels
+jacket
+lipstick
+mask
+necklace
+pants
+party hat
+pocket
+purse
+raincoat
+ring
+scarf
+shirt
+shoe
+shorts
+skirt
+sock
+sunglasses
+sweater
+tie
+top hat
+wallet
+watch
+wig
+zipper
+
+# Objects
+alarm bell
+axe
+balloon
+bandage
+battery
+bell
+binoculars
+book
+bow and arrow
+calculator
+calendar
+camera
+chain
+coin
+computer
+crayon
+credit card
+diamond
+dice
+doll
+dollar sign
+drill
+drone
+envelope
+eraser
+flag
+flashlight
+gift
+globe
+hammer
+headphones
+hourglass
+keyboard
+kite
+ladder
+lantern
+laptop
+letter
+light switch
+magic wand
+magnet
+maze
+microphone
+money
+nail
+newspaper
+notebook
+paintbrush
+paper
+paper boat
+paper clip
+paper plane
+pen
+pencil
+phone
+piggy bank
+puzzle
+radio
+rope
+rubber duck
+ruler
+saw
+scissors
+screwdriver
+shield
+shopping bag
+shovel
+speaker
+stamp
+sword
+teddy bear
+telescope
+television
+thermometer
+treasure
+treasure map
+tv remote
+wrench
+
+# Games
+ball
+baseball
+baseball bat
+basketball
+beach ball
+bowling
+bowling ball
+bowling pin
+boxing glove
+chess
+concert
+controller
+diving board
+drums
+dumbbell
+ferris wheel
+fishing
+fishing rod
+flute
+football
+golf
+golf club
+guitar
+hockey
+ice skates
+joystick
+jump rope
+medal
+music
+music note
+piano
+ping pong
+pool
+race
+rock band
+seesaw
+skating
+skiing
+slide
+snowball
+snowboard
+soccer ball
+surfing
+swimming pool
+swing set
+target
+tennis
+tennis ball
+trampoline
+trophy
+trumpet
+video game
+violin
+volleyball
+whistle
+
+# Places
+aquarium
+bank
+barn
+beach house
+cafe
+camp
+castle
+church
+cinema
+circus
+city
+factory
+farm
+farmhouse
+fire station
+haunted house
+hospital
+hotel
+hut
+igloo
+jail
+library
+market
+museum
+office
+park
+pet shop
+pizzeria
+playground
+post office
+pyramid
+restaurant
+school
+shop
+skyscraper
+street
+supermarket
+swamp
+tower
+train station
+tree house
+village
+water park
+water tower
+windmill
 zoo
+
+# Symbols
+arrow
+birthday
+birthday hat
+candy cane
+christmas
+circle
+cross
+easter egg
+emoji
+exit
+fireworks
+footprint
+gift box
+halloween
+jack o lantern
+party
+paw
+peace
+peace sign
+question mark
+rectangle
+snow globe
+spiral
+square
+stick figure
+triangle
+wedding
+wifi
+zigzag

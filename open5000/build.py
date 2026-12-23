@@ -12,12 +12,21 @@ assert (assets/'labels.bin').stat().st_size==5000*512*4
 assert (assets/'offsets.bin').stat().st_size==5000*4
 assert (assets/'vision.onnx').stat().st_size==89117001
 data['words']=words
-data['common']=(HERE/'common.txt').read_text().splitlines()
+# The picker can change without reordering a single row of the model.
+everyday={}
+for block in (HERE/'common.txt').read_text().strip().split('\n\n'):
+    title,*items=block.splitlines()
+    assert title.startswith('# ') and title[2:] not in everyday and len(items)>24
+    everyday[title[2:]]=items
+common=[w for group in everyday.values() for w in group]
+assert len(everyday)>=3 and len(set(common))==len(common) and set(common)<=set(words)
+data['everyday']=everyday
 specialist=HERE.parent/'specialist'
 rule=json.loads((specialist/'browser.json').read_text())
 settings=json.loads((specialist/'settings.json').read_text())
 assert [words[i] for i in rule['indices']]==(specialist/'words.txt').read_text().splitlines()
 assert rule['classes']==len(set(rule['indices']))==331
+assert len(set(common).intersection(words[i] for i in rule['indices']))>24
 data['rules']={'visual':rule}
 data['decision']=settings
 temporal=HERE.parent/'temporal'
@@ -31,6 +40,11 @@ shutil.copyfile(SIM/'vision-worker.js',assets/'vision-worker.js')
 html=(SIM/'page.html').read_text().replace("script-src 'unsafe-inline';","script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self';")
 html=html.replace('Give the AI the word length','Give the AI the length of each word')
 html=html.replace('250-word model','5,000-word model').replace('Sketch Lab · Live guesses','Sketch Lab · 5,000 prompts')
+picker='''<label id="promptPicker" hidden>Prompts
+<span class="select"><select id="promptPool" aria-label="Prompt set">
+<option value="everyday">Everyday</option><option value="all">All 5,000</option>
+</select><svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></span></label>'''
+html=html.replace('<div class="boardactions">',picker+'<div class="boardactions">')
 style=(SIM/'style.css').read_text()+"""
 #introArt #choices strong.longWord{font-size:clamp(.85rem,1.55vw,1.03rem);line-height:1.05}
 #choices strong{text-align:center;text-wrap:balance}
@@ -39,6 +53,11 @@ style=(SIM/'style.css').read_text()+"""
 .hintValue{margin-left:auto}
 #blanks{font-size:.85rem;letter-spacing:.14em;word-spacing:.65em;white-space:pre}
 #poolSize{white-space:nowrap}
+#promptPicker{display:flex;align-items:center;gap:9px;font-weight:550;font-size:.87rem}
+#promptPool{height:33px;color:var(--blue);border-color:#d8d5fb;background:#f5f4ff;font-weight:620;font-size:.86rem}
+#promptPicker .icon{color:var(--blue)}
+.onlyEveryday{display:flex;align-items:center;gap:7px;font-size:.9rem;cursor:pointer;margin:12px 0 0}
+.onlyEveryday input{accent-color:var(--blue);width:16px;height:16px;margin:0}
 #manualHint .select{min-width:0}
 #length{max-width:100%}
 #letters{font-size:.82rem}
@@ -70,4 +89,4 @@ tmp=DIST/'index.tmp'
 html=html.replace('<button id="how">','<a href="unseen.html">Compare models</a><button id="how">')
 tmp.write_text(html)
 tmp.replace(DIST/'index.html')
-print('Built',len(words),'prompts',len(data['common']),'familiar picks')
+print('Built',len(words),'prompts',len(common),'everyday prompts')

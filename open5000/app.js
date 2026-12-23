@@ -8,17 +8,17 @@ let policy, mode='draw', start=null,ended=false,paused=false,elapsed=0, next=500
 let actions=[],undone=[],active=null,ink=0,size=1,erase=false,changed=true,cached=null;
 let example=-1,replay=null,lastScore=null,revision=0,rankedRevision=-1;
 const replaySet=DATA.examples;
-let target='',offers=[];
+let target='';
+const prompts=createDealer(DATA);
 const wordLengths=[...new Set(DATA.words.map(letterCount))].sort((a,b)=>a-b);
-const poolSize=hint=>hint?DATA.words.filter(w=>matchesHint(w,hint)).length:DATA.words.length;
 const patterns=[...new Set(patternsByWord.values())].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
-function addHintOptions(select,counts=false){
+function addHintOptions(select,bank=null){
  const appendGroup=(title,items)=>{
   const group=document.createElement('optgroup');group.label=title;
   for(const hint of items){
    const exact=typeof hint==='string';
    const label=exact?hintLabel(hint):hint+' total';
-   group.append(new Option(label+(counts?' ('+poolSize(hint)+')':''),exact?'p:'+hint:String(hint)));
+   group.append(new Option(label+(bank?' ('+bank.filter(w=>matchesHint(w,hint)).length+')':''),exact?'p:'+hint:String(hint)));
   }
   select.append(group);
  };
@@ -65,11 +65,13 @@ $('hintSwitch').onclick=()=>{
 };
 function picking(){return mode==='pick'&&!target;}
 function showChoices(){
- offers=dealWords(DATA.words,offers);
+ const offers=prompts.deal($('promptPool').value==='all');
  $('choices').replaceChildren(...offers.map(word=>{
   const button=uiButton('Draw '+word,()=>{
     if(!picking())return;
     target=word;
+    $('promptPicker').hidden=true;
+    document.querySelector('.boardactions').hidden=false;
     $('choices').hidden=true;
     $('introArt').classList.remove('picking');
     $('callout').textContent='Start drawing here';
@@ -200,7 +202,9 @@ function newRound(nextMode,advance=true,keepHint=false){
  $('callout').textContent=picking()?'Choose your word':'Start drawing here';
  $('caption').textContent=picking()?'The AI sees your drawing and the length of each word.':'Try a sun, a tree, or a bicycle.';
  if(picking()){showChoices();showHint();}
- $('tools').hidden=$('introArt').hidden=document.querySelector('.boardactions').hidden=!free;
+ $('tools').hidden=$('introArt').hidden=!free;
+ $('promptPicker').hidden=!picking();
+ document.querySelector('.boardactions').hidden=!free||picking();
  $('transport').hidden=$('replayActions').hidden=free;
  $('answer').hidden=true;$('time').textContent='00:00';
  $('new').lastChild.textContent=picking()?'Shuffle words':free?'New round':'Next replay';
@@ -383,6 +387,7 @@ $('speed').onclick=()=>{
  $('speed').textContent='Speed '+speed+'×';
 };
 $('restart').onclick=()=>newRound('replay',false,true);
+$('promptPool').onchange=()=>{if(picking())showChoices();};
 $('new').onclick=advanceRound;
 $('skip').onclick=()=>{if(!active&&!saving){newRound('pick');trainingStatus('Drawing skipped. No training update.');}};
 $('training').onclick=showTraining;
@@ -404,22 +409,29 @@ function modal(bank){
   const query=document.createElement('input');query.type='search';query.placeholder='Search words';
   query.setAttribute('aria-label','Search words');
   const size=document.createElement('select');size.setAttribute('aria-label','Filter by word length');
-  size.add(new Option('All lengths','0'));
-  addHintOptions(size,true);
-  const current=lengthHint();
-  size.value=typeof current==='string'?'p:'+current:String(current);
   const count=document.createElement('p');count.className='bankCount';count.setAttribute('role','status');
   const chips=document.createElement('div');chips.className='chips';
+  const only=document.createElement('input');only.type='checkbox';
+  const label=document.createElement('label');label.className='onlyEveryday';
+  label.append(only,'Everyday prompts only');
   const sorted=[...DATA.words].sort();
+  function updateLengths(current){
+   size.replaceChildren(new Option('All lengths','0'));
+   addHintOptions(size,only.checked?sorted.filter(prompts.has):sorted);
+   size.value=typeof current==='string'?'p:'+current:String(current);
+  }
+  updateLengths(lengthHint());
   function filterBank(){
    const search=query.value.trim().toLowerCase(),n=readHintOption(size.value);
-   const words=sorted.filter(w=>matchesHint(w,n)&&w.includes(search));
+   const words=sorted.filter(w=>(!only.checked||prompts.has(w))&&matchesHint(w,n)&&w.includes(search));
    chips.replaceChildren(...words.map(w=>{const s=document.createElement('span');s.textContent=w;return s;}));
-   count.textContent=words.length?words.length.toLocaleString('en-US')+' of 5,000 words':'No matches. Try another length or spelling.';
+   count.textContent=words.length?words.length.toLocaleString('en-US')+' of '+(only.checked?prompts.size.toLocaleString('en-US'):'5,000')+' words':'No matches. Try another length or spelling.';
   }
   query.oninput=size.onchange=filterBank;
-  filters.append(query,size);body.append(filters,count,chips);filterBank();
+  only.onchange=()=>{updateLengths(readHintOption(size.value));filterBank();};
+  filters.append(query,size);body.append(filters,label,count,chips);filterBank();
  }else{
+  para('Everyday offers three familiar prompts from different themes. One is always a word the sketch classifier trained on. Choose All 5,000 for the full range. This setting only changes the prompts you see.');
   para('Pick one of three words. The AI sees the drawing and, by default, the length of each word. Turn off Length hint to make all '+DATA.words.length+' words possible. The AI never sees the three choices. The round ends automatically when it gets yours right.');
   para('The local CLIP model compares your sketch with 5,000 English words and phrases. A sketch classifier trained on 331 words adds evidence for familiar shapes. Some new prompts will be difficult. Spaces separate the groups of blanks. Coral reef matches 5 + 4, rain cloud matches 4 + 5, and rainstorm matches a single group of 9. In Free draw you can also select a total with any spacing.');
   para('The AI checks the visible ink about twice a second. Every pen color counts equally. Erasing changes what it sees.');
