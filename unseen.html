@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f5fb">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Sketch Lab · Unseen words</title>
+<style>:root{--ink:#1a203b;--mute:#606985;--blue:#5145df;--line:#e2e5f0;--tint:#f0efff;--paper:#f4f5fb;font:16px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body,h1,h2,p{margin:0}[hidden]{display:none!important}button,select{border:0;background:none;color:inherit;font:inherit;cursor:pointer;font-size:.92rem;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;height:40px;border-radius:10px;transition:background .15s}button:focus-visible,select:focus-visible{outline:3px solid #8780ff;outline-offset:3px}button:hover:enabled{background:#f1f2fa}button:disabled{opacity:.35;cursor:default}.icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}.flip{transform:scaleX(-1)}
+.shell{max-width:1216px;padding:0 38px;margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}.head,.right,.brand,.online,.intro,.tabs,.timer,.boardtop,.boardactions,.toolbar,.group,.bothead,.line,.hint,footer,.select,.result{display:flex;align-items:center}.head,.intro,.boardtop,.line,.hint,footer,.result{justify-content:space-between}.head{height:78px}.brand{font-size:1.46rem;letter-spacing:-.055em;font-weight:780;gap:10px}.right{gap:26px}.online{font-size:.88rem;color:#4c5872;font-weight:520;gap:9px}.online i{width:8px;height:8px;background:#18aa7c;border-radius:50%;box-shadow:0 0 0 4px #def7ed}#words{border:1px solid #dadfec;padding:0 15px}
+.intro{margin:32px 0 26px}h1{font-size:clamp(1.9rem,3.1vw,2.5rem);letter-spacing:-.052em;font-weight:760;line-height:1.2}h1 span{color:var(--blue);position:relative;white-space:nowrap}h1 span svg{position:absolute;bottom:-8px;left:0;width:100%;height:10px}.tabs{background:#e7e9f4;padding:4px;gap:4px;border-radius:14px}.tabs button{color:#515b78;height:38px;padding:0 17px}.tabs button[aria-pressed=true]{background:white;color:var(--blue);box-shadow:0 2px 5px #2c347019}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) clamp(310px,30%,352px);gap:23px;align-items:stretch}.panel{background:white;border-radius:21px;border:1px solid #dfe2ef;box-shadow:0 4px 12px #2a326309,0 1px 3px #27316604;overflow:hidden}.board,aside,.monitor{display:flex;flex-direction:column;min-width:0}.boardtop{height:59px;padding:0 19px 0 24px;flex:none;border-bottom:1px solid #eff0f6;color:var(--mute)}.timer{gap:8px;font-variant-numeric:tabular-nums;font-weight:600;font-size:.94rem}.boardactions{gap:3px}.square{width:39px;padding:0;height:39px}.sep{width:1px;height:24px;background:var(--line);margin:0 8px}.boardactions .sep{height:19px}#clear{padding:0 8px}
+.surface{position:relative;flex:auto;min-height:300px;display:flex;align-items:center;justify-content:center;isolation:isolate}
+canvas{display:block;width:100%;max-height:60vh;aspect-ratio:3/2;touch-action:none;cursor:crosshair;position:relative;z-index:1;object-fit:contain}
+#introArt{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;flex-direction:column;pointer-events:none;padding-bottom:18px}#introArt strong{font-size:1.38rem;font-weight:680;letter-spacing:-.04em;margin:12px 0 4px}#introArt span{color:var(--mute);font-size:.98rem}#answer{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);padding:8px 18px;max-width:95%;background:#242453;color:white;z-index:2;border-radius:40px;font-weight:600;font-size:.95rem;box-shadow:0 3px 10px #14152c18;text-align:center}
+.toolbar{min-height:77px;border-top:1px solid var(--line);justify-content:center;gap:clamp(5px,1.4vw,22px);padding:12px 8px}.group{gap:5px}.group .square[aria-pressed=true]{background:var(--tint);color:var(--blue)}.group .square .icon{width:22px;height:22px}.color,.size{padding:0;border-radius:50%;width:33px;height:33px}.color b{width:25px;height:25px;border-radius:100%;display:grid;place-items:center}.color[aria-pressed=true] b{box-shadow:0 0 0 2px white,0 0 0 4px var(--tone)}.color .icon{display:none;color:white;stroke-width:3;width:15px}.color[aria-pressed=true] .icon{display:block}.size b{border-radius:50%;background:currentColor}.size[aria-pressed=true]{color:var(--blue);background:var(--tint)}.toolbar .sep{margin:0 3px}
+aside{gap:16px}.monitor{flex:1}.bothead{background:#eeedff;gap:12px;padding:21px 19px}.bot{width:55px;height:55px;flex:none}.botlabel{font-weight:740;font-size:1.19rem;letter-spacing:-.035em}.status{font-size:.865rem;color:#595683;margin-top:3px}#count{font-variant-numeric:tabular-nums;align-self:flex-start;margin-left:auto;font-weight:620;color:#594dc0;font-size:.81rem;white-space:nowrap;border-radius:30px;background:#fff9;padding:4px 9px}
+#history{padding:12px 21px;min-height:100px;flex:1;overflow:auto;max-height:185px;display:flex;flex-direction:column;gap:7px}#history p{font-size:.93rem;color:#707890;text-align:center;margin:auto}.result{gap:8px;padding:7px 0}.result strong{text-transform:capitalize;font-size:1.05rem;overflow-wrap:anywhere}.result small{color:var(--mute);font-size:.83rem;margin-right:auto}.result button{color:#076950;font-size:.82rem;background:#e2f8ef;height:30px;gap:4px;padding:0 9px}.result button:hover:enabled{background:#cbf4e4}.win{color:#077258;font-weight:700}
+.ranking,.hint{margin:0 22px;border-top:1px solid var(--line)}.ranking{padding:20px 0 22px}h2{font-size:1.05rem;font-weight:690;letter-spacing:-.023em}.quiet{padding:0;width:19px;height:19px;color:var(--mute);border-radius:50%;font-size:.78rem;border:1.5px solid #a0a8c2}.rank{margin-top:14px}.rank .line{font-size:.91rem;color:#495370;font-weight:500;margin-bottom:7px;text-transform:capitalize}.rank .line span:last-child{font-variant-numeric:tabular-nums;font-size:.86rem}.track{border-radius:20px;overflow:hidden;height:7px;background:#eef0f7}.track div{height:100%;background:#6a5eed;transition:width .22s;border-radius:20px}.rank+.rank .track div{background:#ada6fa}.hint{min-height:74px;font-size:.94rem;font-weight:550;gap:10px;justify-content:space-between}.select{position:relative}.select select{appearance:none;border:1px solid #dce0ef;padding:0 30px 0 11px;display:block;font-weight:500;font-size:.9rem;height:37px;background:white}.select svg{pointer-events:none;position:absolute;right:8px;width:15px}button.primary{color:white;background:var(--blue)}button.primary:hover:enabled{background:#4033c3}#new{height:54px;font-size:1rem;border-radius:14px;box-shadow:0 3px 6px #392e9712}
+footer{font-size:.87rem;color:var(--mute);padding:11px 2px 16px}footer button{color:#5348bc;font-size:.87rem;padding:0 3px}progress{width:56%;accent-color:var(--blue)}dialog{border:none;padding:24px;border-radius:20px;color:var(--ink);width:min(520px,92vw);max-height:85vh;box-shadow:0 12px 56px #1c23452b}dialog::backdrop{background:#191f4266;backdrop-filter:blur(3px)}dialog h2{font-size:1.35rem}dialog p{margin-top:12px;color:#47516b}dialog a{color:#453cca}#body .chips{margin-top:17px;display:flex;flex-wrap:wrap;gap:7px}.chips span{font-size:.9rem;background:#f0efff;color:#473cab;border-radius:8px;padding:5px 10px}
+@media(max-height:820px) and (min-width:901px){.head{height:65px}.intro{margin:20px 0}.boardtop{height:52px}.toolbar{min-height:66px}.ranking{padding:14px 0 16px}.hint{min-height:62px}#history{min-height:78px;max-height:129px}.bothead{padding:15px 18px}canvas{max-height:calc(100vh - 325px)}.rank{margin-top:11px}}
+@media(max-width:1030px){.shell{padding:0 22px}.workspace{gap:16px}.toolbar{gap:6px}.group{gap:2px}.color{width:30px}.color b{height:23px;width:23px}}
+@media(max-width:900px){.shell{max-width:780px}.workspace{grid-template-columns:1fr}.head{height:65px}.intro{margin:24px 0 21px}.monitor{display:grid;grid-template-columns:1fr 1fr}.bothead{grid-column:1;padding:13px 16px}#history{grid-column:1;grid-row:2;min-height:92px;max-height:135px}.ranking{grid-column:2;grid-row:1/3;border-top:0}.hint{grid-column:1/3;min-height:60px}.toolbar{gap:14px;min-height:65px}.surface{min-height:0}canvas{max-height:48vh}.bot{width:44px;height:44px}.rank{margin-top:8px}.ranking{padding:14px 0}.boardtop{height:48px}.brand{font-size:1.25rem}.brand>svg{width:37px}}
+@media(max-width:635px){.shell{padding:0 13px}.head{height:59px}.online{display:none}#words{font-size:.85rem;height:35px}.intro{margin:17px 2px;gap:16px;flex-wrap:wrap}h1{font-size:1.55rem}.tabs button{font-size:.85rem;padding:0 9px;height:32px}.tabs{padding:3px}.tabs button .icon{display:none}.boardtop{padding:0 10px 0 16px}.toolbar{gap:7px;flex-wrap:wrap;padding:9px 5px}.toolbar .sep{display:none}.toolbar .group{gap:1px}.size,.color{width:29px;height:31px}.color b{width:20px;height:20px}.square{width:33px;height:33px}.board{border-radius:16px}#introArt svg{width:114px}#introArt strong{margin:4px 0;font-size:1.1rem}#introArt span{font-size:.86rem}.bothead{gap:8px;flex-wrap:wrap}.botlabel{font-size:1rem}#count{display:none}.bot{width:35px;height:36px}.status{font-size:.8rem}.ranking{margin:0 12px}.ranking h2{font-size:.92rem}.rank .line{font-size:.85rem;margin-bottom:4px}#history{padding:10px;gap:2px}.result{flex-wrap:wrap;gap:4px}.result small{display:none}.result strong{font-size:.9rem}.result button{font-size:.77rem;padding:0 7px}footer{flex-wrap:wrap;font-size:.79rem}#transport button{padding:0 9px}progress{max-width:40%}.monitor{grid-template-columns:1fr 1fr}.hint{margin:0 15px}.workspace,aside{gap:12px}}
+@media(max-width:480px){.intro{justify-content:center;margin:17px 0 12px}h1{display:none}.tabs{width:100%}.tabs button{flex:1}.tabs button .icon{display:block}.toolbar{gap:5px}.toolbar .group{gap:0}.toolbar .group .square{width:31px}.color{width:27px}.size{width:26px}.bothead{padding:10px}.result button{font-size:.78rem}.status{max-width:100px}.brand{gap:5px}.bot{width:31px}.ranking h2{font-size:.88rem}.hint{min-height:53px}#new{height:47px}}
+.surface{overflow:hidden}canvas{object-fit:fill;width:100%;height:auto;max-height:none}.surface{min-height:0}
+@media(min-width:901px) and (max-height:820px){canvas{width:min(100%,calc((100vh - 325px)*1.5));min-width:75%}}
+@media(max-width:900px){canvas{width:min(100%,72vh)}}
+
+canvas{background:radial-gradient(#e8eaf3 .9px,transparent 1.2px) center/22px 22px}
+#introArt{z-index:2}
+#speed{font-variant-numeric:tabular-nums}
+@media(min-width:901px) and (max-height:820px){canvas{width:100%}.shell{max-width:clamp(1000px,calc(150vh - 20px),1216px)}}
+@media(max-width:900px){canvas{width:100%}}
+#introArt.picking{padding:0 12px 8px;text-align:center}
+#introArt.picking>svg{width:clamp(95px,14vw,160px)}
+#introArt.picking #callout{margin-top:6px;font-size:1.5rem}
+#introArt #choices{pointer-events:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(96%,530px);gap:13px;margin-top:24px}
+#choices button{display:flex;flex-direction:column;background:#f0efff;border:1.5px solid #c9c4fe;color:#4036b5;box-shadow:0 3px 0 #dcd8ff;gap:4px;height:82px;padding:4px;transition:transform .16s,background .16s}
+#choices button:nth-child(2){background:#e3f8ee;border-color:#a2e1c8;box-shadow:0 3px 0 #bdebd8;color:#096b53}
+#choices button:nth-child(3){background:#fff5d7;border-color:#efd18b;box-shadow:0 3px 0 #f8e1a8;color:#855016}
+#choices button:hover{transform:translateY(-3px);background:#fff}
+#introArt #choices strong{margin:0;text-transform:capitalize;font-size:clamp(1rem,1.9vw,1.25rem);letter-spacing:-.02em}
+#choices small{font-size:.82rem;font-weight:500}
+#prompt{color:var(--mute);font-weight:550;font-size:.94rem}
+#target{font-weight:700;font-size:1.06rem;color:var(--blue);text-transform:capitalize;margin-left:2px}
+#letters{color:var(--blue);font-weight:620;white-space:nowrap}
+#blanks{font:700 1rem/1 monospace;letter-spacing:-.06em;color:#57518c;white-space:nowrap;overflow:hidden}
+@media(max-width:760px){.tabs button{padding:0 10px;gap:5px}.intro h1{font-size:1.45rem}.intro{gap:12px}.tabs button .icon{display:none}}
+@media(max-width:640px){.intro h1{display:none}.tabs{width:100%}.tabs button{flex:1;white-space:nowrap}#introArt #choices{gap:7px;margin-top:15px;width:100%}#choices button{height:67px}#introArt.picking>svg{width:82px}#introArt.picking #callout{font-size:1.17rem}#introArt.picking #caption{font-size:.83rem}.boardactions{gap:0}.boardactions .sep{margin:0 2px}#prompt{font-size:.83rem}#target{font-size:.93rem}}
+@media(max-width:485px){#introArt.picking>svg{display:none}#introArt #choices strong{font-size:.88rem}#choices small{font-size:.76rem}#clear{font-size:0;gap:0}.boardtop{padding:0 7px}.timer{font-size:.8rem;gap:4px}.timer .icon{width:15px}.tabs button{padding:0 5px}}
+@media(max-width:365px){#introArt #choices strong{font-size:.77rem}#introArt.picking{padding:0 6px}#introArt #choices{gap:4px}#choices button{height:55px}.boardactions .square{width:26px}#blanks{font-size:.8rem}}
+#training{padding:0 6px;gap:7px}
+#trained{font-size:.83rem;padding:2px 8px;border-radius:14px;color:#453ac9;background:var(--tint);font-variant-numeric:tabular-nums}
+.roundButtons{display:flex;gap:10px;align-items:center}.roundButtons #new{flex:1}
+#skip{background:#fff;color:var(--mute);border:1px solid var(--line);height:54px;padding:0 18px;border-radius:14px}
+#skip:hover{color:var(--ink);background:var(--tint)}
+#note.success{color:#0b7056;font-weight:600}#note.failure{color:#96272e;font-weight:600}
+footer{gap:12px}footer #how{flex:none}
+.training-summary{display:flex;gap:12px;justify-content:space-between;align-items:center;margin:15px 0}
+.training-summary strong{font-size:1.08rem}.training-summary button{color:var(--blue);background:var(--tint)}
+dialog .lesson{border-top:1px solid var(--line);padding:12px 0;display:flex;gap:14px;align-items:center}
+.lesson canvas{width:96px;min-width:96px;height:64px;aspect-ratio:3/2;border:1px solid var(--line);border-radius:8px;cursor:default}
+.lesson strong{text-transform:capitalize}.lesson small{display:block;color:var(--mute);font-size:.85rem;margin-top:3px}
+#dialog .explain{font-size:.92rem;margin-bottom:16px}
+@media(max-width:700px){.right{gap:8px}.right .online{display:none}#training,#words{font-size:.86rem;padding:0 6px}.roundButtons #skip{height:47px}}
+@media(max-width:440px){#words .icon{display:none}#words{border:0}.brand{font-size:1.06rem}.brand>svg{width:29px}.right{gap:1px}#trained{padding:2px 6px}#training{gap:4px}footer{gap:0}}
+.lesson img{width:96px;height:64px;border:1px solid var(--line);border-radius:8px;background:white}
+.stillForm{margin:0 0 16px;background:#f6f6fc;padding:12px 14px;border-radius:12px;font-size:.9rem}
+.stillForm summary{cursor:pointer;font-weight:600;color:var(--blue)}
+.stillForm label{display:block;margin:10px 0}.stillForm select,.stillForm input{display:block;padding:7px;border:1px solid var(--line);font:inherit;background:white;border-radius:8px;width:100%;margin-top:4px}
+.stillForm canvas{display:block;width:150px;height:100px;cursor:default;background:white;margin:12px auto}
+.stillForm span{display:block;margin:6px 0;color:#9c2434}
+.stillForm canvas{min-width:0;max-width:100%}
+.hintOptions,.hintValue{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0}
+.hintValue{align-items:flex-end}
+#hintSwitch{padding:0;height:26px;gap:7px;font-size:.9rem;white-space:nowrap;justify-content:flex-start}
+#hintSwitch:hover{background:transparent;color:var(--blue)}
+#hintSwitch span{width:30px;height:18px;background:#a5abc0;border-radius:15px;padding:3px;display:block}
+#hintSwitch span:after{content:"";display:block;width:12px;height:12px;border-radius:50%;background:white;transition:transform .14s}
+#hintSwitch[aria-checked=true] span{background:var(--blue)}
+#hintSwitch[aria-checked=true] span:after{transform:translateX(12px)}
+#poolSize{color:var(--mute);font-size:.8rem;white-space:nowrap;font-weight:500}
+#autoHint{padding:7px 0}
+#letters{font-size:.86rem}
+#blanks{font-size:.85rem;letter-spacing:-.11em}
+.bankFilters{display:flex;gap:10px;margin-top:18px}
+.bankFilters input,.bankFilters select{border:1px solid #d6daeb;border-radius:10px;color:var(--ink);padding:0 10px;height:40px;font:inherit;font-size:.9rem}
+.bankFilters input{flex:1;min-width:0}
+.bankFilters select{background:var(--paper);max-width:51%}
+.bankFilters input:focus-visible{outline:3px solid #8780ff;outline-offset:2px}
+#body .bankCount{margin-top:12px;font-size:.88rem;color:var(--mute)}
+#body .bankCount+.chips{margin-top:10px;max-height:48vh;overflow:auto;align-content:flex-start}
+#choices button strong{max-width:100%;overflow-wrap:anywhere}
+
+a{color:var(--blue);text-decoration:none;font-weight:600;font-size:.9rem}
+a:hover{text-decoration:underline}.controls,.controls label{display:flex;align-items:center;gap:9px}
+.controls{gap:18px;color:var(--mute);font-weight:550;font-size:.9rem}
+.controls select{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 9px;height:36px;appearance:auto}
+input[type=checkbox]{accent-color:var(--blue);width:17px;height:17px;margin:0}
+.trials{flex:1;display:flex;flex-direction:column}.summary{padding:18px 21px;background:#eeedff}
+.summary h2{font-size:1.13rem;letter-spacing:-.035em}
+#status{margin-top:4px;color:#5a5687;font-size:.85rem}
+#models{display:flex;flex-direction:column;flex:1;padding:0 20px}
+.arm{padding:15px 0;border-top:1px solid var(--line);flex:1;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.arm:first-child{border-top:0}.arm header{display:flex;align-items:center;gap:8px;border:0;font-size:.86rem;font-weight:650;color:var(--mute)}
+.arm header:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--color)}
+.arm strong{font-size:1.17rem;letter-spacing:-.027em;overflow-wrap:anywhere;text-transform:capitalize}
+.arm .line{gap:5px}.arm .line span{color:var(--color);font-size:.92rem;font-weight:650;white-space:nowrap}
+.arm small{color:var(--mute);font-size:.81rem;overflow-wrap:anywhere}
+.arm.solved strong,.arm.solved .line span{color:#087951}
+#choices strong{overflow-wrap:anywhere;text-align:center}
+#choices button{min-width:0}
+#choices button strong.long{font-size:.82rem}
+#playSample{background:var(--tint);color:var(--blue);white-space:nowrap}
+#new{width:100%}#introArt.picking>svg{max-height:31%}#introArt{padding:8px}
+#tools{gap:12px}#tools button{white-space:nowrap}#note{max-width:76%}
+#target{overflow-wrap:anywhere}
+@media(max-width:900px){.intro{gap:12px;flex-wrap:wrap}.trials{display:block}#models{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;padding:0 15px}.arm{min-width:0;border:0}.arm .line{flex-wrap:wrap}.arm strong{font-size:1rem}.summary{padding:12px 15px}.workspace{gap:14px}}
+@media(max-width:560px){.intro{justify-content:center}.controls{gap:12px;font-size:.82rem}.controls label{gap:5px}#tools{gap:4px}#tools .sep{display:none}#models{display:block}.arm{border-top:1px solid var(--line);padding:10px 0}#note{max-width:65%}#introArt #choices{margin-top:10px;gap:7px}#introArt #caption{display:none}.arm header{font-size:.8rem}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="pen" viewBox="0 0 24 24"><path d="m15 5 4 4m-16 12 5-1L21 7q2-2 0-4t-4 0L4 16z"/></symbol>
+<symbol id="rub" viewBox="0 0 24 24"><path d="M8 21 2.8 15.8q-1.2-1.2 0-2.4L14 2.2q1.1-1.1 2.3 0l5.4 5.4q1.1 1.1 0 2.3L10.6 21H8Zm-.6-12 7.8 7.8M10 21h12"/></symbol>
+<symbol id="undo" viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M4 10h10q7 0 7 6v3"/></symbol>
+<symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 14q0 1 1 1h8q1 0 1-1l1-14M10 10v7m4-7v7"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M10 2h4m-2 0v3m6 2 2-2m-8 5v4l3 1"/></symbol>
+<symbol id="refresh" viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1 7M4 4v6h6"/></symbol>
+<symbol id="replay" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m10 9 5 3-5 3z"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+</defs></svg>
+<header><div class="shell head">
+<div class="brand"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="14" fill="#5146e6" transform="rotate(-6 24 24)"/><path d="M10 27C17 18 25 10 23 16S12 38 20 32 36 12 31 23 32 31 38 26" stroke="#fff" stroke-width="3.7" fill="none" stroke-linecap="round"/></svg>Sketch Lab</div>
+<div class="right"><span class="online"><i></i> Runs locally</span><a href="./">Main simulator ↗</a></div></div></header>
+<main class="shell">
+<div class="intro"><h1>Unseen <span>words</span></h1>
+<div class="controls"><label>Test group <select id="fold" aria-label="Test group"></select></label>
+<label><input id="hint" type="checkbox" checked> Length hint</label></div></div>
+<div class="workspace">
+<section class="board panel" aria-label="Drawing canvas">
+<div class="boardtop"><div class="timer"><svg class="icon"><use href="#clock"/></svg><span id="time">00:00</span></div>
+<div id="prompt" hidden>Draw <strong id="target"></strong></div>
+<div class="boardactions"><button id="undoBtn" class="square" title="Undo (⌘/Ctrl Z)" aria-label="Undo"><svg class="icon"><use href="#undo"/></svg></button><button id="redoBtn" class="square" title="Redo" aria-label="Redo"><svg class="icon flip"><use href="#undo"/></svg></button><b class="sep"></b><button id="clear" title="Clear ink, keep guesses"><svg class="icon"><use href="#trash"/></svg>Clear</button></div>
+<div id="replayActions" hidden><button id="speed" aria-label="Change replay speed">Speed 1×</button></div></div>
+<div class="surface">
+<canvas id="canvas" width="900" height="600" aria-label="Draw here with a mouse, pen or finger"></canvas>
+<div id="introArt" class="picking">
+<svg viewBox="0 0 220 137" width="192" aria-hidden="true">
+<g stroke-linejoin="round" stroke-linecap="round" fill="none">
+<path d="M38 97c-23-3-25-19-8-20 31-1 3 42 35 38 14-2 25-27 13-30-17-3-21 34 28 32 15-1 18-6 8-11-12-5-30-3-22 6 6 8 30 17 68 8" stroke="#b4b7fb" stroke-width="2.7" stroke-dasharray="4 7"/>
+<path d="M38 50l5 11 12 3-11 5-4 11-5-11-12-3 11-5z" fill="#ffdd6c" stroke="#242960" stroke-width="2.5"/>
+<path d="M177 83l3 8 9 3-8 4-2 9-4-8-9-3 8-4z" fill="#acb8ff" stroke="#242960" stroke-width="2.5"/>
+<path d="m69 30-4-10m19 8 4-15M56 43 44 36" stroke="#665bf2" stroke-width="3.4"/>
+<path d="M55 106Q9 118 46 126q22 5 54-7c10-4-15-9-8-16" stroke="#554bdf" stroke-width="4"/>
+<g transform="rotate(6 125 60)" stroke="#222659" stroke-width="3">
+<path d="M94 79 151 12Q160 2 172 12l7 6q8 8 0 18l-61 65-30 9Z" fill="#ffda62"/>
+<path d="m95 79 11 3 4 11 8 8-30 9Z" fill="#fff0d7"/>
+<path d="m91 98 9 8-12 4Z" fill="#242960"/>
+<path d="m143 22 8-10q9-10 21 0l7 6q8 8 0 18l-8 8Z" fill="#ff928d"/>
+<path d="m137 29 7-9 28 23-8 9Z" fill="#f3f5ff"/>
+<path d="m106 82 39-46m-34 55 44-47" stroke-width="2.4"/>
+</g></g></svg>
+<strong id="callout">Choose your word</strong><span id="caption">All three models get the same drawing.</span>
+<div id="choices" role="group" aria-label="Choose a word to draw"></div>
+</div>
+<div id="answer" hidden></div>
+</div>
+<div id="tools" class="toolbar">
+<div class="group"><button class="square" id="penBtn" title="Pen (P)" aria-label="Pen" aria-pressed="true"><svg class="icon"><use href="#pen"/></svg></button><button class="square" id="eraser" title="Eraser (E)" aria-label="Eraser" aria-pressed="false"><svg class="icon"><use href="#rub"/></svg></button></div>
+<b class="sep"></b><div id="colors" class="group" role="group" aria-label="Ink color"></div>
+<b class="sep"></b><div id="sizes" class="group" role="group" aria-label="Stroke width"></div>
+</div>
+<div id="transport" class="toolbar" hidden><button id="pause" class="primary">Pause</button><progress id="position" max="100" value="0" aria-label="Replay position"></progress><button id="restart">Restart</button></div>
+</section>
+<aside>
+<section class="panel trials">
+<div class="summary"><h2>Same ink, three models</h2><div id="status" role="status">Loading local models…</div></div>
+<div id="models"></div>
+</section>
+<button id="new" class="primary"><svg class="icon"><use href="#refresh"/></svg>Shuffle words</button>
+</aside></div>
+<footer><span id="note"></span><button id="how">How to compare</button></footer>
+<dialog id="dialog"><div class="line"><h2>How to compare</h2><button id="dismiss" aria-label="Close" class="square"><svg class="icon"><use href="#close"/></svg></button></div>
+<div id="body">
+<p>Pick a word and draw, or watch a recorded example. All three systems see the same canvas. The two GRUs trained on different numbers of drawings per training word. Neither trained on words in the selected test group.</p>
+<p>CLIP already knows many objects. All three systems compare the drawing with 5,000 descriptions. The optional length hint narrows those candidates. Percentages show the leading word’s share of scores among the candidates. A leader may change before the model commits to a guess.</p>
+<p>Each system stops guessing once it solves the drawing. Erasing or undoing resets the unfinished models’ visual memories. Submitted guesses still count. Choose New round to start fresh. Your drawings here are never saved or used to train.</p>
+<p>The replay draws a held-out sketch using its recorded stroke times. Rendering and timing may differ slightly from the benchmark. <a href="https://github.com/googlecreativelab/quickdraw-dataset">Quick, Draw!</a> · CC BY 4.0 · Strokes rescaled for display.</p></div></dialog>
+</main>
+
+<script>const DATA={"words":["apple","bicycle","car","cat","dog","house","sun","tree","airplane","backpack","banana","bed","bird","book","bus","butterfly","cactus","camera","carrot","castle","chair","clock","cloud","crown","cup","elephant","eye","fish","flower","guitar","hand","hat","hammer","horse","key","ladder","moon","mountain","mushroom","pizza","rabbit","rainbow","sailboat","shoe","snake","spider","star","train","umbrella","whale","angel","axe","bat","basket","bathtub","belt","binoculars","boomerang","bowtie","brain","broom","camel","campfire","canoe","circle","computer","cookie","diamond","dragon","drums","ear","face","feather","flashlight","foot","fork","hamburger","headphones","helmet","hourglass","kangaroo","keyboard","lighthouse","lollipop","mailbox","map","microphone","mouth","nose","panda","parachute","parrot","pillow","popsicle","potato","radio","snail","snowflake","sock","tiger","ant","anvil","arm","asparagus","bandage","barn","baseball","beach","bear","beard","blackberry","blueberry","bottlecap","bracelet","bread","bucket","bulldozer","bush","cake","calculator","calendar","camouflage","candle","cannon","cello","chandelier","clarinet","compass","cooler","couch","cow","crab","crayon","dishwasher","door","dresser","drill","duck","dumbbell","elbow","envelope","eraser","eyeglasses","fan","fence","finger","fireplace","firetruck","flamingo","frog","giraffe","goatee","grapes","grass","hedgehog","helicopter","hexagon","hospital","hurricane","jacket","jail","knee","lantern","leaf","leg","lighter","line","lipstick","lobster","marker","matches","megaphone","mermaid","microwave","mosquito","motorbike","moustache","nail","necklace","ocean","octagon","octopus","oven","paintbrush","pants","passport","peanut","pear","peas","pencil","piano","pliers","pond","pool","postcard","purse","raccoon","rake","rhinoceros","rifle","river","sandwich","saw","saxophone","scissors","scorpion","shark","shorts","shovel","sink","skull","skyscraper","snorkel","snowman","speedboat","spoon","square","squiggle","squirrel","stairs","steak","stereo","stitches","stove","suitcase","sweater","syringe","teapot","telephone","television","tent","toe","toilet","tooth","toothbrush","toothpaste","tornado","triangle","trombone","trumpet","underwear","violin","waterslide","wheel","wristwatch","yoga","zigzag","bee","mug","truck","aardvark","abacus","abdomen","abdominal","academy","accelerator","accessory","accordion","accountant","acetone","acid","acorn","acre","acrobat","acrylic","actor","actress","address","adhesive","admiral","adobe","adult","advertising","advisor","aerosol","afghan","afro","agency","agent","air","air bag","air balloon","air force","air mattress","airbrush","aircraft","airfield","airline","airliner","airport","airship","airstrip","airway","aisle","alarm","alarm bell","alarm clock","album","ale","alfalfa","algae","alien","alley","alleyway","alligator","alloy","allspice","almond","aloe","alpaca","alphabet","altar","altarpiece","alternator","aluminum","aluminum foil","amaretto","ambassador","amber","ambulance","ammo","ammonia","amphetamine","amphitheater","amplifier","anaconda","analyst","anchor","anchorman","anchovy","android","angry","animal","ankle","anklet","annex","announcer","ant hill","anteater","antelope","antenna","antibiotic","antifreeze","antler","aorta","apartment","ape","aphid","app","apparel","appetizer","applause","apple juice","apple pie","apple tree","applesauce","appliance","applicator","apricot","apron","aquarium","aqueduct","arachnid","arc","arcade","arch","archbishop","archer","archery","archway","arctic fox","area","arena","ark","armadillo","armchair","armoire","armor","armpit","armrest","army","army base","army officer","arrest","arrow","arrowhead","arsenal","art","art school","artichoke","article","artifact","artillery","artist","artwork","asbestos","ascot","ash","aspen","asphalt","aspirin","assembly","assistant","asteroid","astronaut","asylum","athlete","atlas","atrium","attendant","attic","attire","attorney","auctioneer","audience","auditorium","aunt","auntie","author","auto","autograph","automobile","autumn","avalanche","avenue","aviator","avocado","award","awning","axle","azalea","baboon","baby","baby bed","baby bird","baby bottle","baby chick","baby crib","baby food","baby oil","baby powder","baby shoe","baby shower","babysitter","bachelor","back door","backboard","backdrop","backpacker","backroom","backyard","bacon","bacteria","badge","badger","badminton","bag","bagel","baggage","bagpipe","baguette","bailiff","bait","bake","baker","bakery","baking","baking soda","baking tray","balcony","bale","ball","ball field","ball game","ball pit","ballerina","ballet","ballet shoes","balloon","ballot","ballot box","ballpark","ballpoint","ballroom","bamboo","banana peel","banana split","band","band aid","bandanna","bandit","bandleader","bangle","banister","banjo","bank","bank manager","banker","banner","bar","barbecue","barbell","barber","barbershop","barge","bark","barley","barnacle","barnyard","barometer","baron","barrack","barracuda","barrel","barricade","barrier","base","baseball bat","baseball cap","baseball card","baseboard","basement","basil","basin","basketball","bass","bass guitar","bassinet","bassoon","bath","bath mat","bath towel","bathhouse","bathrobe","bathroom","baton","batter","battery","batting","battle","battle flag","battleship","bay","bay leaf","bay window","bayonet","bayou","bazooka","beach ball","beach chair","beach house","beach towel","beachfront","beacon","bead","beading","beagle","beak","beaker","bean","beanbag","beanie","beanstalk","beast","beautician","beaver","bed linen","bedbug","bedchamber","bedding","bedrock","bedroom","bedspread","beef","beehive","beekeeper","beeswax","beet","beetle","bell","bell pepper","bell seat","bell tower","bellman","belly","belly dancer","bellybutton","belt buckle","beluga","bench","bend","beret","berry","best friend","beverage","bib","bible","biceps","bike","bike helmet","bike lane","biker","bikini","billboard","bin","binder","birch","bird bath","bird nest","birdcage","birdhouse","birth","birthday","birthday cake","birthday card","birthday hat","biscuit","bishop","bison","bistro","bite","black bear","black hole","blackbird","blackboard","blackfish","blacksmith","blacktop","bladder","blade","blanket","blaze","blazer","bleach","blender","blimp","blindfold","blink","blinker","blinking","blizzard","block","blockade","blog","bloodhound","blossom","blouse","blow","blower","blowfish","blowing","blowtorch","blue whale","bluebird","blueprint","blush","boa","boar","board","board game","boardroom","boardwalk","boat","boathouse","boatman","bobcat","bobsled","bobsleigh","bodice","body","bodyguard","bog","boil","boiler","boiling","bologna","bolt","bomber","bonbon","bone","bonfire","bongo","bonnet","book bag","book cover","book store","bookcase","bookkeeper","booklet","bookmark","bookshelf","bookshop","boot","boot camp","booth","bootie","bootstrap","border","bored","bottle","boulder","boulevard","bounce","bouquet","boutique","bow","bow and arrow","bowl","bowler","bowling","bowling ball","bowling pin","box","box camera","box coat","box office","box seat","boxcar","boxer","boxing","boxing glove","boxing ring","boy","boyfriend","braces","bracket","braid","brainstem","brake","bran","branch","brandy","brass","bratwurst","brazil","bread loaf","breadfruit","break","breakfast","breaking","breastplate","breath","breathalyzer","breathe","breathing","brew","brewery","briar","brick","brickwork","brickyard","bride","bridge","bridle","brie","briefcase","briefs","brig","brigade","brim","brine","brisket","broadcaster","broccoli","brochure","broiler","broken","broken heart","bronco","brontosaurus","bronze","brooch","brook","broomstick","broth","brothel","brother","brow","brown bear","brownie","brownstone","browser","brunch","brush","bubble","bubble bath","bubble gum","bubble tea","buck","bucket seat","buckle","buckwheat","bud","buffalo","buffet","bug","buggy","bugle","build","builder","building","bulb","bull","bulldog","bullet","bullet train","bulletin","bullfight","bullfrog","bullhorn","bullpen","bullring","bumblebee","bump","bumper","bumper cars","bun","bundle","bungalow","bungee","bunk","bunk bed","bunker","bunny","bureau","burger","burglar","buried","burlap","burn","burner","burrito","bus driver","bus lane","bus line","bus stop","bus ticket","bush jacket","businessman","butcher","butcher knife","butler","butter","butter knife","buttercup","butterfly net","buttermilk","butternut","butterscotch","button","buttonhole","buyer","buzzard","buzzer","cab","cabana","cabbage","cabin","cabinet","cable","cable car","caboose","cactus flower","caddy","cafe","cafeteria","caffeine","cage","calamari","calcium","calf","call","camcorder","camera lens","cameraman","camp","camper","campground","camping","campsite","campus","can","canal","canary","candelabra","candlelight","candlestick","candy","candy bar","candy cane","candy corn","cane","canine","canister","cannonball","canon","canopy","cantaloupe","canteen","canvas","canyon","cap","cape","capillary","capital","capitol","cappuccino","capsule","captain","car battery","car door","car keys","car mirror","car seat","car tire","car wash","car wheel","car window","carafe","caramel","caravan","carbon","carburetor","carcass","card","card game","card table","cardboard","cardigan","cardinal","caretaker","cargo","cargo ship","caribou","carnival","carousel","carp","carpenter","carpet","carport","carriage","carrier","carry","cart","cartilage","cartoon","cartridge","cartwheel","case","cash","cash machine","cashew","cashier","cashmere","casing","casket","casserole","cassette","cast","cat box","cat food","cat litter","cat toy","cat tree","catalog","catalogue","catapult","catch","catcher","caterpillar","catfish","cathedral","catheter","catnip","cattle","catwalk","cauldron","cauliflower","caulk","causeway","cave","cavern","caviar","cavity","cayenne","cedar","ceiling","ceiling fan","celery","cell","cell phone","cellar","cellophane","cellulose","cement","cemetery","cent","center","centipede","centrifuge","ceramics","cereal","cereal bowl","cereal box","cerebellum","certificate","chain","chainsaw","chairlift","chairman","chairperson","chalet","chalice","chalk","chalkboard","chamber","chameleon","chamomile","champagne","chancellor","channel","chapel","chaplain","charcoal","chardonnay","charger","chariot","chart","chasm","chateau","chauffeur","check","checkerboard","checklist","cheddar","cheek","cheekbone","cheerleader","cheese","cheese pizza","cheese slice","cheeseburger","cheesecake","cheesecloth","cheetah","chef","chemical","cherry","cherry pie","cherry tree","chess","chess piece","chessboard","chest","chestnut","chick","chickadee","chicken","chicken leg","chicken soup","chicken wing","chicken wire","chief","chiffon","child","chili","chili pepper","chime","chimney","chimp","chimpanzee","chin","china","chinchilla","chipmunk","chips","chiropractor","chisel","chlorine","chocolate","chocolate bar","choir","choke","chop","chopstick","chord","chow","chowder","christmas","chrome","chromium","chromosome","chuck","church","churchyard","chute","cider","cilantro","cinder","cinema","cinnamon","circuit","circus","circus tent","citadel","citizen","citrus","city","city hall","clam","clamp","clamshell","clap","clapping","clasp","class","classroom","clavicle","claw","clay","cleaner","cleanser","cleat","cleaver","cleft","clergyman","cleric","clerk","click","client","cliff","climb","climber","climbing","clinic","clip","clipboard","clipper","cloak","cloakroom","clock face","clock radio","clock tower","clone","close","closet","clot","cloth","clothes","clothes tree","clothesline","clothing","clove","clover","clown","clubhouse","coach","coal","coast","coaster","coastline","coat","coat button","coat hanger","coating","cob","cobalt","cobblestone","cobra","cobweb","cockatoo","cockpit","cockroach","cocktail","cocoa","coconut","cocoon","cod","codfish","coffee","coffee bean","coffee break","coffee can","coffee cup","coffee filter","coffee mug","coffee pot","coffee shop","coffee table","coffeehouse","cognac","coil","coin","coke","cola","coleslaw","coliseum","collage","collar","collarbone","collection","collector","college","collie","cologne","colon","colors","colt","column","comb","comet","comforter","comic book","commander","committee","commode","company","competition","composer","compost","compressor","computer game","concert","concert hall","conch","concrete","condiment","condo","condominium","condor","conductor","cone","conference","confetti","confused","congregation","congress","connector","console","constable","contact","container","continent","contract","contractor","controller","convent","convertible","cook","cookbook","cooker","cookie dough","cookie jar","cookie sheet","cooking","cooking oil","cookware","coolant","coop","cop","copier","copper","copperhead","copy","coral","coral reef","coral snake","cord","corduroy","core","cork","corkscrew","corn","corn dog","cornbread","cornea","corner","cornfield","cornflower","cornmeal","cornstarch","corral","corridor","corrosion","corvette","costume","cot","cottage","cotton","cotton candy","cottonwood","couch potato","cougar","cough","counselor","counter","country","country house","countryside","county","couple","coupon","courier","court","courthouse","courtroom","courtyard","cousin","cove","cover","cowbell","cowboy","cowboy hat","cowgirl","cowhide","coyote","cracker","cradle","cranberry","crane","cranium","crank","crankshaft","crate","crater","crawfish","crawl","crawling","crayfish","cream","cream cheese","creamer","crease","creature","credit card","creek","crematorium","crepe","crescent","crest","crevasse","crevice","crew","crew cut","crib","cricket","crochet","crocodile","croissant","crop","cross","crossbar","crossbow","crossroads","crosswalk","crow","crowbar","crowd","crown jewel","crucifix","cruise","cruise ship","crush","crushed","crust","crustacean","crutch","cry","crying","crypt","crystal","crystal ball","cub","cube","cubicle","cuckoo","cucumber","cuff","cumin","cupboard","cupcake","curb","curd","curl","currency","curry","curry powder","cursor","curtain","curve","cushion","custard","custodian","cut","cut glass","cuticle","cutlery","cutting","cutting board","cycling","cyclist","cyclone","cylinder","cymbal","cypress","dachshund","dad","daddy","daffodil","dagger","daiquiri","dairy","daisy","daisy chain","dam","dance","dance floor","dancer","dancing","dandelion","dark horse","darkroom","dart","dart board","dashboard","data","database","date","daughter","dawn","day","daytime","dean","debris","decal","deck","deck chair","deer","deli","den","denim","dent","dentist","denture","deodorant","deposit","depot","deputy","derby","desert","desert island","desk","desk lamp","desk officer","desktop","dessert","detective","detergent","detonator","device","dew","diagram","dial","diameter","diamond ring","diaper","diary","diary key","dice","dictionary","dig","digit","dime","diner","dinghy","dingo","dining room","dinner","dinner plate","dinner table","dinnerware","dinosaur","dinosaur egg","diorama","dip","diploma","dipper","director","directory","dirt","dirt road","disc","disco","dish","disk","display","distillery","ditch","dive","diver","diving","diving board","dock","dockyard","doctor","document","dog bone","dog collar","dog food","dog leash","dog show","doggy","doghouse","dogwood","doll","dollar","dollar sign","dollhouse","dolly","dolphin","dome","domino","donkey","donut","doodle","doorbell","doorknob","doorman","doormat","doorstep","doorstop","doorway","dorm","dormitory","dose","dot","double bed","douche","dough","doughnut","dove","dozen","drag","dragged","dragonfly","drain","drake","drape","drapery","draw","drawbridge","drawers","drawing","drawstring","dream","dreaming","dress","dress hat","dress shirt","dress suit","dressing","dressing room","driftwood","drilling","drink","drinking","drive","driver","driveway","driving","drizzle","drone","drop","drug store","drum kit","drummer","drumstick","dryer","drywall","duchess","duckling","duct","duct tape","dude","dug","dugout","duke","dump truck","dumpling","dumpster","dune","dungeon","dunk","duplex","dust","dust bowl","dust cloud","dustbin","duster","duvet","dwarf","dwelling","dye","dynamite","eagle","eardrum","earlobe","earnings","earphone","earpiece","earring","earth","earthquake","earthworm","easel","easter","easter bunny","easter egg","eat","eatery","eating","eaves","eclair","eclipse","editor","eel","egg","egg carton","egg roll","egg yolk","eggnog","eggplant","eggshell","electric fan","electricity","electronics","elevator","elf","elk","elm","email","embankment","embassy","ember","emblem","emerald","emoji","emperor","employee","enamel","enchilada","enclosure","encyclopedia","engine","engineer","engraved","engraving","entrance","entree","entryway","epidermis","epinephrine","equipment","erase","esophagus","espresso","estate","estuary","etching","ethanol","eucalyptus","exam","excited","executive","exercise","exit","exoskeleton","explosion","extinguisher","eye patch","eyeball","eyebrow","eyeglass","eyelash","eyelid","eyeliner","eyepiece","fabric","face card","face mask","face powder","faceplate","facility","factory","faculty","fairground","fairy","fairy tale","falcon","fall","family","family room","family tree","fare","farm","farmer","farmhouse","farmland","farmyard","father","faucet","fax","feast","fedora","fee","feed","feeder","feeding","feline","female","femur","fence line","fencing","fender","fern","ferret","ferris wheel","ferry","fertilizer","festival","fettuccine","fiber","fiberglass","fibula","fiddle","fiddler","field","fig","fig leaf","fight","fighter","figurine","filament","file","file folder","filet","fillet","film","film camera","film director","film star","filmmaker","filter","filth","fin","finch","finger bowl","fingernail","fingerprint","fingertip","fir","fire","fire alarm","fire door","fire engine","fire hose","fire hydrant","fire pit","fire station","firearm","fireball","firebird","firebox","firecracker","firefighter","firefly","firehouse","firewood","fireworks","first aid kit","fish bowl","fish farm","fish knife","fish sticks","fish tank","fisherman","fishery","fishing","fishing boat","fishing line","fishing net","fishing pole","fishing rod","fishnet","fist","fixture","fizz","fjord","flag","flagpole","flagship","flagstaff","flagstone","flake","flame","flamethrower","flannel","flap","flare","flask","flat","flatbed","flatware","flaxseed","flea","flea market","fleece","flight","flint","flintstone","flipper","float","flock","flood","flooding","floodplain","floor","floor lamp","flooring","florist","floss","flour","flower garden","flower pot","flower vase","fluid","fluoride","flute","fly","fly rod","flycatcher","flying","flying carpet","flying fish","flying saucer","flywheel","foal","foam","fog","foil","fold","folded","folder","foliage","follicle","fondue","food","food truck","football","footballer","footbridge","footlocker","footpath","footprint","footstool","footwear","forceps","forearm","forefinger","forehead","foreman","forest","forge","forklift","formaldehyde","formula","fort","fortress","forum","fossil","fountain","fountain pen","fowl","fox","foxhole","foyer","fragment","frame","frankfurter","frankincense","freckle","freeway","freeze","freezer","freight","freight car","freight train","freighter","french fries","french horn","freshwater","fridge","fried chicken","fried egg","fried rice","friend","frisbee","front door","front porch","front yard","frost","frosting","frown","frozen food","fructose","fruit","fruit bowl","fruit fly","fruit juice","fruit punch","fruit salad","fry","fryer","frying pan","fudge","fuel","fuel cell","full moon","fundraiser","funds","fungi","fungus","funnel","funny bone","fur","fur coat","furnace","furniture","fuse","fuselage","futon","fuzz","gadget","gag","gal","galaxy","gallbladder","gallery","galley","gallows","game","game console","gamepad","gamer","ganja","gap","garage","garb","garbage","garbage can","garbage man","garbage truck","garden","garden hose","garden shed","gardener","gardenia","gargoyle","garland","garlic","garlic butter","garment","garnish","garter","gas","gas station","gas tank","gasket","gaslight","gasoline","gate","gatehouse","gateway","gator","gauge","gauze","gavel","gazebo","gazelle","gear","gearbox","gecko","gel","gelatin","gem","gemstone","generator","genie","geologist","geranium","gerbil","geyser","ghost","ghost town","giant","gift","gift box","gift card","gift shop","ginger","ginger ale","gingerbread","ginseng","girdle","girl","girlfriend","gizzard","glacier","gladiator","gland","glass","glass eye","glasses","glasshouse","glassware","glider","glitter","globe","glove","glowing","glucose","glycerin","glycerol","gnat","gnome","goalie","goalkeeper","goalpost","goaltender","goat","goat cheese","goblet","goblin","goggles","gold","gold bar","gold coin","gold leaf","gold medal","goldfish","goldsmith","golf","golf ball","golf cart","golf club","golf course","golfer","gondola","gong","goose","gooseberry","gopher","gorge","gorilla","gosling","gourd","governor","graduation","graffiti","grain","gramophone","granddaddy","grandfather","grandma","grandmother","grandpa","grandson","granite","granny","granola","grape juice","grapefruit","graph","graphics","graphite","grasshopper","grassland","grate","grater","gravel","gravel pit","graves","gravestone","graveyard","gravy","grease","green apple","green light","greenery","greenhouse","greens","greyhound","grid","griddle","grill","grinder","grinding","grindstone","grits","grizzly bear","grocery","grocery bag","grocery store","groom","grotto","ground","ground floor","groundhog","groundwater","group","grout","grove","guacamole","guard","guardrail","guardsman","guava","guesthouse","guitarist","gulf","gully","gum","gumbo","gummy bear","guppy","gurney","gut","gutter","guy","gym","gym bag","gymnast","gymnastics","gyro","habitat","hacksaw","hail","hailstorm","hair","hair clip","hair dryer","hair spray","hair tie","hairbrush","haircut","hairdresser","hairpin","hairstylist","half moon","hall","halloween","hallway","ham","hammock","hamper","hamster","hamstring","hand luggage","hand print","hand pump","hand tool","hand towel","handbag","handball","handbook","handcuff","handkerchief","handle","handlebar","handrail","handset","handshake","handwriting","hangar","hanger","hanging","hanky","happy","happy face","harbor","hardcover","hardware","hardwood","hare","harmonica","harness","harp","harpoon","harpsichord","harvest","hash","hatch","hatchback","hatchet","hatchling","haunted house","hawk","hay","hazelnut","head","headband","headboard","headdress","headgear","headlight","headline","headpiece","headquarters","headrest","headset","headstone","hearse","heart","heartbeat","hearth","heat","heater","hedge","heel","heliport","hem","hemlock","hemp","hen","herb","herring","hibiscus","hiccup","hickory","high chair","high five","high heels","highland","highlighter","highschool","highway","hike","hiker","hiking","hill","hillside","hilltop","hinge","hip","hippo","hippopotamus","hit","hitchhiker","hive","hockey","hockey puck","hockey stick","hoe","hog","holder","hole","holiday","holly","hologram","holster","home","home plate","homeroom","homework","honey","honeybee","honeycomb","honeydew","honeysuckle","hood","hoof","hook","hoop","horizon","horn","hornet","horse racing","horseback","horseradish","horseshoe","hose","hosiery","hospital bed","hospital room","hospital ship","hot chocolate","hot dog","hot line","hot rod","hot sauce","hot springs","hot tub","hotel","hotel room","hound","house paint","houseboat","housewife","housing","hovercraft","hubby","huckleberry","hug","hull","human","human body","human head","hummingbird","hummus","hump","hunt","hunter","hunting","hurdle","husband","husk","hut","hutch","hyacinth","hydrant","hyena","ibuprofen","ice","ice castle","ice cream","ice cream cone","ice cream shop","ice cube","ice hockey","ice pack","ice pop","ice rink","ice skates","ice skating","ice storm","ice tea","ice water","iceberg","icebox","icicle","icing","igloo","iguana","illustration","image","implant","inch","incinerator","incubator","indigo","infant","infirmary","inhaler","inject","injury","ink","inkwell","inlet","inn","insect","insecticide","inspector","instructor","instrument","insulation","intercom","internet","intersection","interstate","interviewer","intestine","inventor","investigator","investor","iodine","iris","iron","ironing","ironwork","island","isle","item","ivory","ivy","jack o lantern","jackal","jackhammer","jackrabbit","jade","jaguar","jailhouse","jalapeno","jam","janitor","jar","jasmine","jaw","jawbone","jean","jeep","jelly","jelly bean","jellyfish","jersey","jester","jet","jet engine","jet plane","jet stream","jewel","jeweler","jewelry","jigsaw","jimmy","jockey","jogger","jogging","journal","journalist","joystick","jug","juggler","juice","jukebox","jump","jump rope","jumping","jumpsuit","junction","jungle","juniper","junk","junkyard","jury","kale","karaoke","karate","kayak","kazoo","kebab","kelp","kennel","kernel","kerosene","ketchup","kettle","key chain","key ring","keyhole","keypad","kick","kicking","kickoff","kid","kidney","kidney stone","killer whale","kiln","kilt","kimono","king","kingfisher","kiosk","kiss","kissing","kit","kitchen","kitchen knife","kitchen sink","kitchen table","kitchenette","kitchenware","kite","kite string","kitten","kiwi","knapsack","kneecap","kneeling","knickers","knife","knife blade","knight","knit","knitting","knob","knock","knocking","knoll","knot","knuckles","koala","lab","lab coat","label","laboratory","labyrinth","lace","lacquer","lacrosse","lactose","lad","ladle","lady","ladybird","ladybug","lager","lagoon","lake","lake bed","lakefront","lakeshore","lakeside","lamb","lamp","lamppost","lampshade","lance","land","landfill","landing","landline","landlord","landmark","landscape","landslide","lane","lanyard","lap","lapel","laptop","laptop bag","lard","lark","larva","larynx","lasagna","laser","laser printer","lasso","latch","latex","latrine","latte","laugh","laughing","laughter","launch","laundry","laurel","lava","lavatory","lavender","lawn","lawn mower","lawyer","lay","lead","leader","leaflet","leak","leash","leather","lectern","lecturer","ledge","ledger","leech","leek","leftovers","legging","lemon","lemon juice","lemon slice","lemon tree","lemonade","lemongrass","length","lens","lentil","leopard","leotard","letter","lettuce","lever","librarian","library","license","license plate","lick","licorice","lid","lieutenant","life jacket","lifeboat","lifeguard","lift","ligament","light","light bulb","light switch","lighting","lightning","lilac","lily","limb","lime","limestone","limo","limousine","linebacker","lineman","linen","liner","lining","links","linoleum","lint","lion","lioness","lionfish","lip","lip gloss","liqueur","liquid","list","liter","literature","lithium","lithograph","litter","liver","livestock","living room","lizard","llama","load","loaf","lobby","lobe","lock","locked","locker","locker room","locket","locksmith","locomotive","locust","lodging","loft","log","log cabin","logo","loin","loincloth","longboat","longbow","longhorn","loom","loop","loot","lotion","lottery","lotus","loudspeaker","lounge","love","love letter","lozenge","luggage","luggage rack","lumber","lumberjack","lump","lunch","lunchroom","lung","macadamia","macaroni","macaw","mace","machete","machine","machinery","mackerel","magazine","maggot","magic","magic carpet","magic lamp","magic show","magic trick","magic wand","magician","magma","magnesium","magnet","magnifier","magnolia","mahogany","maid","maiden","mail","mail slot","mailman","mainland","mainsail","maize","makeup","makeup brush","male","mall","mallard","mallet","malt","mama","mamma","mammal","mammogram","mammoth","man","manager","manatee","mandolin","mane","manger","mango","manhole","mannequin","manor","mansion","mantel","mantis","mantle","manual","manuscript","maple","marathon","marble","mare","margarine","margarita","marigold","marina","marinara","marionette","marked","market","market town","marketplace","marlin","marmalade","marmot","marrow","mars","marsh","marshal","marshmallow","marsupial","martini","mascara","mascot","mask","massage","mast","mastiff","mat","match","matchbox","matchstick","mate","material","math book","mattress","mausoleum","mayflower","mayo","mayonnaise","mayor","maypole","maze","meadow","meal","measles","meat","meatball","meatloaf","mechanic","medal","medic","medication","medicine","medicine ball","melon","melt","membrane","memo","men","menu","merchandise","merchant","mercury","mesh","mess","message","metal","metallic","metalwork","meteor","meteorite","meter","methane","metronome","microchip","microfilm","microscope","midfield","midnight","midwife","mike","milk","milk bottle","milk can","milk carton","milk jug","milkshake","milkweed","milky way","mill","mime","mimosa","minefield","miner","mineral","mineral water","minibus","mining","miniskirt","minister","minivan","mink","minnow","mint","mirror","missile","mist","mistletoe","mitt","mitten","mix","mixer","moat","moccasin","mocha","mockingbird","model","modem","moderator","molar","molasses","mold","mole","mollusk","mom","monastery","money","money bag","mongoose","monitor","monk","monkey","monorail","monsoon","monster","monster truck","month","monument","moonlight","moonshine","moonstone","moose","mop","morgue","morning","mortuary","mosaic","mosque","mosquito net","moss","motel","motel room","moth","mother","motor","motor hotel","motor scooter","motor vehicle","motorboat","motorcar","motorcycle","motorcyclist","motorist","motorway","mound","mount","mountain bike","mountainside","mouse","mouse pad","mousetrap","mousse","mouthpiece","mouthwash","movie","movie star","movie theater","mow","mower","mozzarella","mud","muffin","muffler","mulberry","mulch","mule","mullet","multivitamin","mum","mummy","mural","muscle","museum","music","music box","music note","musician","musket","muskrat","mussel","mustache","mustang","mustard","mustard seed","mutant","mutton","muzzle","nacho","nail polish","nameplate","nanny","nape","napkin","napkin ring","napoleon","navel","navy","neck","neckline","necktie","nectar","needlepoint","needlework","neighbor","neighborhood","neon","nephew","nerve","nest","net","netting","neurosurgeon","new year","newborn","newsletter","newspaper","newsprint","newsstand","newt","nickel","nickelodeon","niece","night","night game","night sky","nightcap","nightclub","nightgown","nightingale","ninja","nod","node","noodle","noodle soup","nook","noon","north pole","nostril","notch","note","notebook","notepad","novel","nozzle","nugget","nun","nurse","nursery","nut","nutcracker","nutmeg","nutshell","nylon","oak","oar","oasis","oat","oatmeal","oboe","observatory","obsidian","oceanfront","odometer","office","office chair","officer","ogre","oil","oil lamp","oil painting","oil refinery","oil tanker","ointment","okra","olive","olive oil","omelet","onion","onyx","opal","open","opening","opera","operator","opossum","optometrist","orange","orange juice","orangutan","orbit","orchard","orchestra","orchestra pit","orchid","ore","oregano","organ","oriole","ornament","orphanage","oscilloscope","ostrich","otter","ottoman","outer space","outerwear","outfielder","outfit","outhouse","outlet","oval","ovary","oven mitt","overcoat","overhang","owl","oxen","oyster","pacific","pacifier","package","packaging","packet","padding","paddle","paddock","padlock","padre","page","pager","pagoda","pail","paint","paint can","paint roller","paintball","painted","painter","painting","pair","pajama","palace","palette","palm","palm leaf","palm tree","pamphlet","pan","panama","pancakes","pancreas","panda bear","panel","paneling","panther","pantry","pants suit","pantsuit","pantyhose","papa","papaya","paper","paper bag","paper boat","paper clip","paper cup","paper mill","paper plane","paper plate","paper towel","paperback","paperboy","paperweight","paperwork","paprika","papyrus","parade","parakeet","paramedic","parasite","paratrooper","parcel","parchment","parents","parfait","park","parka","parking lot","parkway","parlor","parmesan","parsley","parsnip","party","party hat","passageway","passenger","password","pasta","paste","pastor","pastrami","pastry","pasture","patch","patella","path","pathway","patio","patrolman","pattern","patty","pavement","pavilion","paw","pawnshop","paycheck","payment","peace","peace sign","peach","peach tree","peacock","peak","peanut butter","pebble","pecan","pedal","pedestal","pedestrian","pediatrician","pedometer","peel","peephole","peg","pelican","pellet","pelvis","pen","pencil box","pencil case","pendant","pendulum","penguin","penicillin","peninsula","penitentiary","penny","pentagon","pentagram","penthouse","peony","people","pepper","pepper mill","pepper spray","peppercorn","peppermint","pepperoni","perch","perfume","periscope","perm","permafrost","peroxide","persimmon","person","perspiration","pesticide","pesto","pet","pet shop","pet store","petal","petition","petrol","petroleum","petticoat","petunia","pewter","pharaoh","pharmacy","pheasant","phoenix","phone","phone case","phone charger","phonograph","phosphate","phosphorus","photo","photocopy","photograph","photographer","photography","physician","physicist","pianist","piano keys","piccolo","pickaxe","pickle","pickup","pickup truck","picnic","picnic basket","picnic table","picture","picture book","picture frame","picture plane","pie","piece","pier","pig","pigeon","piggy","piggy bank","piglet","pigment","pigskin","pigtail","pike","pile","pilgrim","pillar","pillbox","pillowcase","pilot","pimento","pin","pincushion","pine","pine tree","pineapple","ping pong","pinhole","pinkie","pinstripe","pint","pinwheel","pipe","pipeline","piping","piranha","pirate","pirate hat","pirate ship","pistachio","piston","pit","pita","pitch","pitcher","pitchfork","pixel","pizza box","pizza shop","pizza slice","pizzeria","plaid","plane","plane seat","planet","planet earth","planetarium","plank","planking","plankton","plant","plantain","plantation","planter","plaque","plasma","plaster","plastic","plastic bag","plate","plateau","platform","platinum","platoon","platter","platypus","play","play dough","player","playground","playhouse","playpen","playroom","plaza","pleat","plow","plug","plum","plum pudding","plumber","plumbing","plunger","plutonium","plywood","pocket","pocket watch","pod","podium","poem","poet","pointing","poison","poke","poker","polar","polar bear","pole","police","police boat","police car","policeman","policewoman","polish","politician","pollen","polo","polo shirt","polymer","pomegranate","poncho","pontoon","pony","ponytail","pooch","poodle","pool ball","pool table","pop star","popcorn","popcorn box","pope","poppy","porcelain","porch","porcupine","pore","pork","pork belly","porridge","port","portfolio","portrait","possum","post","post office","postage","poster","postman","postmaster","pot","potassium","potato chip","pothole","potion","pottery","potty","pouch","poultry","pound","pour","powder","powerboat","prairie","prawn","preacher","president","press","pretzel","priest","primates","prince","princess","print","print shop","printed","printer","printing","prism","prisoner","prize","product","professor","projectile","projector","prong","prop","propane","propeller","property","prosecutor","prosthesis","prune","psychiatrist","psychologist","pub","publication","publisher","puck","pudding","puddle","puffin","pug","pull","pulley","pullover","pulp","pulpit","pulse","puma","pump","pumpkin","pumpkin pie","punch","punch bowl","punching","punching bag","punt","pup","pupil","puppet","puppy","puree","push","putty","puzzle","puzzle piece","pyramid","python","quail","quarry","quarterback","quarters","quartet","quartz","queen","queen bee","quesadilla","question mark","quill","quilt","quilting","quiz","rabbi","race","race car","racehorse","racetrack","raceway","racing","rack","racquetball","radar","radiator","radio station","radio wave","radish","raft","rafter","rag","rag doll","rail","railcar","railing","railroad","railroad bed","railway","rain","rain boots","rain cloud","rain tree","raincoat","raindrop","rainfall","rainforest","rainstorm","rainwater","raisin","ram","ramp","ranch","ranch house","rancher","ranger","rapper","rash","raspberry","rat","rattler","rattlesnake","raven","ravine","ravioli","razor","read","reading","realtor","receipt","receptacle","receptor","recipe","recliner","record","record player","recorder","recording","rectangle","recycle bin","red carpet","red flag","red fox","red light","red panda","red rose","redhead","redwood","reed","reef","reefer","reel","referee","refinery","reflector","refrigerator","register","reindeer","relic","report","report card","reporter","reptile","reservoir","residence","resident","resin","resort","respirator","restaurant","restroom","retina","retriever","reverend","rhinestone","rhino","rhubarb","rib","rib cage","ribbon","rice","rickshaw","ricotta","ride","rider","ridge","riding","rig","rigging","rim","rind","ring","ring finger","rink","riot","rise","risotto","river boat","riverbank","riverbed","rivet","roach","road","road map","road show","road sign","roadhouse","roadrunner","roadside","roadster","roadway","roast","robe","robin","robot","rock","rock band","rock garden","rock island","rock star","rocket","rocket ship","rocking chair","rocking horse","rod","rodent","rodeo","roll","roller","roller blades","roller skates","rolling","rolling pin","romaine","roof","roofer","roofing","rooftop","rook","room","roommate","rooster","root","rope","rope ladder","rosary","rose","rose bed","rose garden","rose water","rose window","rosebud","rosemary","rosewood","rotunda","roulette","round","round table","roundhouse","route","row","rowboat","rub","rubber","rubber band","rubber duck","rubber stamp","rubble","rudder","rug","rugby","ruler","rump","run","runner","running","running shoe","runway","rust","rye","rye bread","saber","sachet","sack","sad","sad face","saddle","safe house","safety pin","saffron","sage","sagebrush","sail","sailfish","sailing","sailor","sailor suit","salad","salad bar","salad bowl","salad oil","salamander","salami","salesman","saleswoman","saline","saliva","salmon","salon","saloon","salsa","salt","salt shaker","saltwater","salute","samba","samurai","sand","sand bucket","sand castle","sand dollar","sand dune","sandal","sandalwood","sandbag","sandbar","sandbox","sandpaper","sandpiper","sandstone","sandstorm","sangria","santa claus","sap","sapling","sapphire","sarcophagus","sardine","sarong","sash","sat","satchel","satellite","satin","sauce","saucepan","saucer","sauerkraut","sauna","sausage","savannah","sawdust","sawmill","sax","scabbard","scaffold","scaffolding","scale","scallop","scalp","scalpel","scanner","scarecrow","scared","scarf","schnapps","schnauzer","school","school bag","school bell","school bus","school desk","schoolboy","schoolgirl","schoolhouse","schoolmaster","schoolroom","schoolyard","schooner","scientist","scone","scooter","scoreboard","scrabble","scrap","scrapbook","scraper","scratch","scratching","scream","screaming","screen","screen door","screenplay","screw","screwdriver","script","scroll","scuba","scuba diving","sculptor","sculpture","scythe","sea","sea lion","sea otter","sea star","sea turtle","seabed","seafood","seafront","seagull","seahorse","seal","seam","seaman","seaplane","seaport","searchlight","seashell","seashore","seaside","seasoning","seat","seat belt","seating","seawater","seaweed","secretary","sedan","sedative","sediment","seed","seedling","seesaw","selfie","senator","sensor","separator","septum","sergeant","serpent","serum","servant","server","sesame","sewage","sewer","sewing","shack","shackle","shadow","shaft","shake","shaking","shallot","shampoo","shamrock","shank","shard","sharpener","sharpie","shave","shaved","shaving","shaving cream","shawl","shears","sheath","shed","sheep","sheepdog","sheepskin","sheet","sheet metal","shelf","shell","shellfish","shelter","shepherd","sherbet","sheriff","sherry","shield","shin","shingle","ship","shipbuilding","shipment","shipwreck","shipyard","shirt","shirt button","shock","shoehorn","shoelace","shoemaker","shoestring","shoot","shooter","shooting star","shop","shopper","shopping","shopping bag","shopping mall","shore","shoreline","shortbread","shortcake","shoulder","shoulder bag","shout","show","shower","shower cap","shower head","shower room","showroom","shrapnel","shred","shredder","shrimp","shrine","shroud","shrub","shrubbery","shutter","shuttle","shuttle bus","shy","sibling","sickle","side door","side street","sideboard","sidecar","sidewalk","sidewall","siding","sieve","sign","signal","signature","silhouette","silica","silicon","silicone","silk","silk scarf","silkworm","sill","silo","silt","silver","silver medal","silverware","simulator","sing","singer","singing","sinkhole","sinus","sip","siren","sirloin","sister","sit","skate","skate park","skateboard","skateboarder","skater","skating","skeleton","skeleton key","sketch","sketchbook","skewer","ski","ski goggles","ski lift","ski mask","ski pole","ski run","ski slope","skid","skiing","skillet","skin","skip","skipper","skirt","skunk","sky","sky diving","skydiver","skylark","skylight","skyline","slab","slacks","slap","slate","slaw","sled","sledge","sledgehammer","sleep","sleeping","sleeping bag","sleepwear","sleepy","sleet","sleeve","sleigh","sliced","slicer","slide","slime","sling","slingshot","slip","slipknot","slipper","slope","slot","sludge","slug","smack","smartphone","smile","smiley face","smock","smoke","smokehouse","smoker","smokescreen","smokestack","smoothie","snack","snap","snapdragon","snapper","snapshot","sneaker","sneeze","snore","snout","snow","snow angel","snow boots","snow cone","snow fort","snow globe","snowball","snowbird","snowboard","snowfall","snowmobile","snowplow","snowshoe","snowstorm","soak","soap","soap bubble","soccer","soccer ball","soccer goal","soccer player","socket","sod","soda","soda fountain","soda water","sodium","sofa","soft drink","softball","software","soil","solar system","soldier","sole","solid","sombrero","son","song","songbird","songwriter","sonogram","soot","sorbet","sorcerer","soundtrack","soup","soup bowl","sourdough","south pole","souvenir","soy","soy sauce","soybean","spa","space","space shuttle","space station","spacecraft","spaceman","spaceship","spacesuit","spade","spaghetti","spam","spandex","spaniel","spark","sparrow","spatula","speaker","speakerphone","spear","spearmint","specimen","spectacles","spectrometer","speed bump","speedometer","speedway","sphere","sphinx","spice","spider web","spigot","spike","spill","spinach","spindle","spine","spiral","spit","spittle","splash","spleen","splint","splinter","split","spokeswoman","sponge","sponge cake","spool","spore","sports car","sportsman","sportswear","spotlight","spout","spray","spreadsheet","spring","springboard","sprinkler","sprint","sprocket","sprout","spud","spur","spy","spyglass","squash","squat","squeegee","squid","stable","stack","stadium","staff","stag","stage","stage door","stagecoach","stain","staircase","stairway","stairwell","stake","stall","stallion","stamp","stance","stand","standing","staple","stapler","starch","stare","starfish","starlight","stateroom","station","statue","statuette","steak knife","steakhouse","steam","steam bath","steam engine","steam train","steamboat","steamer","steamroller","steamship","steed","steel","steeple","steer","stem","stencil","step stool","stepbrother","steps","sternum","stethoscope","stew","stick","stick figure","sticker","stiletto","stilt","sting","stinger","stingray","stirrup","stitch","stock","stockade","stocking","stomach","stone","stone wall","stoneware","stool","stop sign","stopwatch","store","storehouse","storeroom","stork","storm","storm cloud","strainer","strait","strap","straw","strawberry","stream","street","street lamp","street sign","streetcar","streetlight","stretch","stretcher","strike","string","string cheese","stripe","stroke","stroller","structure","stub","stubble","stucco","student","studio","stuffing","stump","sturgeon","stylus","submarine","subway","subway train","suds","suede","sugar","sugar bowl","sugar cube","sugarcane","suit","suite","sulfur","sultan","summer","summit","sun deck","sun hat","sunbeam","sundae","sundial","sundress","sunfish","sunflower","sunglass","sunglasses","sunlight","sunrise","sunroof","sunscreen","sunset","sunshine","sunspot","superhero","supermarket","supervisor","supper","surf","surface","surfboard","surfer","surfing","surgeon","surgery","surprised","survey","sushi","sushi bar","suspender","swab","swamp","swan","swat","swatch","sweat","sweat suit","sweating","sweatpants","sweatshirt","sweep","sweetener","swim","swim goggles","swimmer","swimming","swimming pool","swimsuit","swimwear","swine","swing","swing set","swipe","switch","switchblade","switchboard","sword","swordfish","swordsman","sycamore","symphony","synagogue","syrup","tab","table","table lamp","table tennis","tablecloth","tablet","tabletop","tableware","tackle","taco","tadpole","taffy","tag","tail","tailgate","taillight","tailor","tailpipe","talisman","talk","talon","tamale","tambourine","tan","tang","tangerine","tank","tank top","tanker","tap","tap water","tape","tape measure","tape recorder","tapeworm","tapioca","tapping","tar","tarantula","target","tarmac","tarp","tartar","tassel","taste","tattoo","tavern","tax","taxi","taxicab","taxpayer","tea","tea bag","tea ball","tea cup","tea tray","teacher","teahouse","teammate","tear","teardrop","tearoom","teaspoon","teddy","teddy bear","tee","teen","teenager","teepee","teeth","telegram","telegraph","teleprompter","telescope","teller","template","temple","tenant","tenderloin","tendon","tennis","tennis ball","tennis court","teriyaki","terminal","termite","terrace","terrain","terrarium","terrier","test","test tube","text","textbook","textile","texting","theater","therapist","thermometer","thermos","thermostat","thief","thigh","thistle","thorax","thread","throat","throne","throttle","throw","thrown","thug","thumb","thumb tack","thumbnail","thumbs down","thumbs up","thunder","thunderbolt","thunderstorm","thyme","thyroid","tiara","tibia","tick","ticket","ticket booth","tide","tidewater","tie","tied","tightrope","tights","tile","tiller","timber","timepiece","timer","tin","tin can","tinfoil","tinsel","tire","tired","tissue","titanium","toad","toast","toaster","toaster oven","toboggan","toddler","toenail","toffee","tofu","toga","toilet bowl","toilet paper","toilet seat","token","tomahawk","tomato","tomato sauce","tomb","tombstone","tomcat","ton","tongs","tongue","tonic","tonsil","tool","toolbox","tooth fairy","toothpick","top hat","topaz","topsail","topsoil","torch","torn","torpedo","torso","tortellini","tortilla","tortoise","tote","toucan","touch","toupee","tourist","tournament","tourniquet","tow truck","towel","towel rack","towel rail","tower","towing","town","town hall","toy","toy box","toy car","toy store","toy train","trachea","track","tractor","traffic","traffic light","trail","trailer","train station","train tracks","trainer","trampoline","tranquilizer","transistor","transmission","transmitter","transponder","trap","trapeze","trash","trash can","travel","tray","treadmill","treasure","treasure map","treat","tree branch","tree frog","tree house","tree stump","tree trunk","treetop","trench","trench coat","tribe","triceps","tricycle","trident","trigger","trinket","tripod","troll","trolley","troops","trophy","trough","trouser","trout","truck bed","trucker","truffle","trunk","tsunami","tub","tuba","tube","tubing","tugboat","tulip","tumbleweed","tummy","tuna","tundra","tungsten","tunnel","turban","turbine","turf","turkey","turnip","turnpike","turnstile","turntable","turpentine","turquoise","turret","turtle","turtleneck","tusk","tutor","tutu","tux","tuxedo","tv remote","tv screen","tweed","twig","twin bed","twins","twister","twitter","typewriter","typhoon","udder","ukulele","umpire","uncle","undershirt","unicorn","unicycle","uniform","universe","university","unlock","upholstery","urn","utensil","vacation","vaccination","vacuum","valium","valley","valve","vampire","van","vanilla","vapor","varnish","vase","vat","vault","veal","vegetable","vegetable oil","vegetation","veggie","vehicle","veil","vein","velvet","vendor","venison","venom","vent","ventricle","veranda","vertebra","vertebrate","vessel","vest","vestibule","vet","veteran","veterinarian","vial","video","video game","videotape","viewer","viewfinder","villa","village","village green","villain","vinaigrette","vine","vineyard","vinyl","viola","violet","violinist","viper","visa","visit","visitor","visor","vitamin","voice","volcano","volleyball","vote","vulture","wafer","waffle","wagon","wagon wheel","waist","waistband","waistcoat","waistline","waiter","waitress","walk","walker","walking","walking stick","walkway","wall","wall clock","wall street","wallet","wallpaper","walnut","walrus","waltz","wand","warden","wardrobe","warehouse","warrior","warship","wart","warthog","wasabi","wash","washboard","washcloth","washer","washing","washroom","wasp","watch","watchman","watchtower","water","water balloon","water bed","water bottle","water clock","water cooler","water filter","water glass","water gun","water heater","water jug","water lily","water line","water meter","water park","water pump","water ski","water table","water tower","watercolor","watercress","waterfall","waterfowl","waterfront","watering","watermark","watermelon","waterway","wave","wax","weapon","weasel","weather","weather map","weatherman","weave","web","webcam","webpage","website","wedding","wedding cake","wedding dress","wedding ring","wedge","weeds","weep","weight","weightlifter","weld","welder","werewolf","wet suit","wetland","whale shark","wharf","wheat","wheatgrass","wheelbarrow","wheelchair","wheelhouse","whetstone","whey","whip","whisk","whiskers","whisper","whistle","white flag","whitefish","whitewater","wick","wicker","wife","wifi","wig","wigwam","wildcat","wildfire","wildflower","wildlife","willow","winch","wind","wind farm","windmill","window","window box","window frame","window screen","window seat","windowsill","windpipe","windscreen","windshield","winery","wing","wink","winter","winter coat","winter hat","wiper","wire","wiring","wishbone","witch","witness","witness box","wizard","wok","wolf","wolverine","woman","wombat","wood","woodchuck","wooden spoon","woodpecker","woodshed","woodwind","woodwork","woofer","wool","workbench","worker","workhouse","workplace","workroom","works","workshop","workstation","world","world record","worm","wormwood","worried","wound","wrap","wrapped","wrapper","wreath","wreck","wreckage","wrench","wrestle","wrestler","wrestling","wrinkle","wrist","wristband","write","writer","writing","writing desk","written","xylophone","yacht","yam","yard","yarn","yawn","yearbook","yeast","yelling","yellowtail","yoga mat","yogurt","yoke","yolk","zebra","zinc","zipper","zombie","zoo","zucchini"],"folds":[["peas","pizza","motorbike","zebra","snake","screwdriver","star","helmet","camouflage","sword","diving board","onion","apple","sandwich","flower","ant","pickup truck","paper clip","hourglass","octopus","pants","seesaw","violin","tent","stove","cactus","streetlight","hammer","teapot","hexagon","hamburger","toilet","frying pan","elephant","castle","telephone","waterslide","ambulance","postcard","drill","face","cruise ship","paint can","truck","pear","wheel","dishwasher","nose","car","house","bread","sleeping bag","pool","zigzag","octagon","keyboard","butterfly","kangaroo","windmill","knife","shoe","popsicle","paintbrush","circle","toothbrush","cooler","computer"],["umbrella","drums","cat","chandelier","pencil","bird","pliers","air balloon","watermelon","peanut","broom","mushroom","airplane","finger","baseball","mailbox","bus","rake","helicopter","axe","broccoli","birthday cake","frog","ocean","light bulb","spreadsheet","eye","lightning","strawberry","skyscraper","door","anvil","owl","rainbow","mermaid","rhinoceros","clock","foot","stereo","megaphone","trumpet","jail","bed","fire hydrant","parachute","cow","hand","table","diamond","rain","sea turtle","jacket","parrot","van","matches","penguin","sailboat","skateboard","elbow","camera","mosquito","syringe","coffee cup","key","dresser","snail"],["hedgehog","camel","saxophone","tiger","compass","bottlecap","submarine","triangle","passport","spoon","scissors","bulldozer","microphone","river","flamingo","shorts","scorpion","skull","boomerang","pond","bicycle","shovel","vase","flying saucer","eyeglasses","piano","floor lamp","sweater","shark","candle","line","stop sign","ice cream","rabbit","microwave","moon","lollipop","spider","firetruck","teddy bear","blueberry","speedboat","hat","crayon","pillow","marker","grapes","tooth","cell phone","lighter","lipstick","sock","radio","mug","suitcase","wristwatch","dog","book","flashlight","potato","cup","square","monkey","fork","grass","moustache"],["toothpaste","snowman","toaster","goatee","smiley face","bush","fence","lantern","envelope","knee","binoculars","whale","leg","ear","fish","garden","basketball","tree","stairs","traffic light","arm","alarm clock","dragon","bucket","eraser","golf club","beard","rifle","dolphin","backpack","squirrel","horse","picture frame","bandage","panda","tv remote","lion","harp","basket","snowflake","mouth","headphones","donut","cello","bracelet","church","calculator","nail","bench","campfire","bee","underwear","bathtub","lobster","guitar","hockey puck","saw","fireplace","sun","crab","tornado","sink","purse","chair","police car","leaf"],["necklace","television","canoe","clarinet","map","hot dog","hurricane","blackberry","cake","feather","beach","snorkel","swan","giraffe","stethoscope","squiggle","fan","raccoon","pineapple","hot tub","outlet","hospital","duck","garden hose","carrot","bowtie","crocodile","bridge","trombone","steak","barn","pig","dumbbell","mountain","roller skates","baseball bat","cannon","swing set","crown","tractor","bear","mouse","cloud","brain","stitches","couch","sheep","laptop","angel","palm tree","hockey stick","bat","banana","calendar","cookie","yoga","toe","ceiling fan","ladder","oven","train","belt","lighthouse","asparagus","school bus","soccer ball"]],"rules":{"visual":{"indices":[]}},"decision":{"temperature":1.0,"strength":2.0,"length":{"coeff":[-0.2945793918973484,0.21989499652121058,0.6737731979482388,1.1053515280360153,0.37714627907445586],"bias":-2.8866888281267165,"raw":0.01,"minimum":0.075,"margin":1.25,"textMin":0.02,"textQuick":0.12,"quick":0.65,"cutoff":-0.1},"visual":{"coeff":[0.10904909830366379,0.10904921305743064,0.20494743719633648,1.1759057175589385,0.33722549484814357],"bias":-3.4345500183749125,"raw":0.075,"minimum":0.075,"margin":1.25,"textMin":0.12,"textQuick":0.25,"quick":0.5,"cutoff":0.25}},"versions":{"fold-0-5.bin":"6eaee76c75c0","fold-0-50.bin":"c87568b23310","fold-0.bias":"eab8b10a2cf3","fold-1-5.bin":"022da48e093d","fold-1-50.bin":"50b6805ff9b7","fold-1.bias":"08cbd3d8a69b","fold-2-5.bin":"5a319c685f2e","fold-2-50.bin":"87b8a668a2c7","fold-2.bias":"085be4260a83","fold-3-5.bin":"db0ab92d11a3","fold-3-50.bin":"e38ac7f89015","fold-3.bias":"b3bbafd0f602","fold-4-5.bin":"227547675b72","fold-4-50.bin":"ab662073ff3f","fold-4.bias":"2adcc0e912c5"}};
+// One causal GRU step per changed CLIP vector. Only the current round owns state.
+function visualMemory(weights){
+ const n=64,m=512,c=5000,gate=3*n;
+ let pos=0;
+ function take(size){const start=pos;pos+=size;return weights.subarray(start,pos);}
+ const mean=take(m),std=take(m),input=take(gate*m),rec=take(gate*n),
+       bi=take(gate),bh=take(gate),readout=take(c*n);
+ if(pos!==weights.length)throw Error('Bad visual GRU checkpoint');
+ const h=new Float32Array(n),x=new Float32Array(m),a=new Float32Array(gate),
+       b=new Float32Array(gate),delta=new Float32Array(c);
+ let previous=null,steps=0;
+ function update(v){
+  if(v?.length!==m)throw Error('Missing CLIP embedding');
+  if(previous&&v.every((value,i)=>previous[i]===value))return delta;
+  previous=v.slice();steps++;
+  for(let j=0;j<m;j++)x[j]=(v[j]-mean[j])/std[j];
+  // PyTorch packs reset, update and new gates, in that order.
+  for(let i=0;i<gate;i++){
+   let u=bi[i],w=bh[i];
+   for(let j=0;j<m;j++)u+=input[i*m+j]*x[j];
+   for(let j=0;j<n;j++)w+=rec[i*n+j]*h[j];
+   a[i]=u;b[i]=w;
+  }
+  for(let j=0;j<n;j++){
+   const r=1/(1+Math.exp(-a[j]-b[j])),z=1/(1+Math.exp(-a[n+j]-b[n+j]));
+   h[j]=z*h[j]+(1-z)*Math.tanh(a[2*n+j]+r*b[2*n+j]);
+  }
+  for(let i=0,k=0;i<c;i++){
+   let v=0;
+   for(let j=0;j<n;j++)v+=h[j]*readout[k++];
+   delta[i]=Math.max(-2,Math.min(2,v));
+  }
+  return delta;
+ }
+ return {update,reset(){h.fill(0);previous=null;steps=0;},get steps(){return steps;}};
+}
+
+// Inference for the exported PyTorch Sequential model. Batch normalization is
+// folded into each convolution at export. Tensor layout is channels, y, x.
+function loadModel(rule) {
+  const binary=atob(rule.weights), bytes=new Uint8Array(binary.length);
+  for (let i=0;i<binary.length;i++) bytes[i]=binary.charCodeAt(i);
+  const data=new Float32Array(bytes.buffer);
+  let pos=0;
+  function take(n) { const a=data.subarray(pos,pos+n); pos+=n;return a; }
+  let c=1,side=32;
+  const blocks=[16,32,48].map(out=>{
+    const n=side,m=n/2,input=c,pitch=n+2;
+    const w=take(out*input*9), b=take(out);
+    const padded=new Float32Array(input*pitch*pitch), result=new Float32Array(out*m*m);
+    const plane=new Float32Array(n*n);
+    side=m;c=out;
+    return function forward(x) {
+      for(let k=0;k<input;k++)for(let y=0;y<n;y++){
+        let row=(k*n+y)*n, dest=(k*pitch+y+1)*pitch+1;
+        for(let i=0;i<n;i++) padded[dest+i]=x[row+i];
+      }
+      let weight=0,write=0;
+      for(let j=0;j<out;j++) {
+        plane.fill(b[j]);
+        for(let k=0;k<input;k++) {
+          const a=w[weight++],d=w[weight++],e=w[weight++],f=w[weight++],g=w[weight++],h=w[weight++],
+            l=w[weight++],q=w[weight++],r=w[weight++];
+          let p=k*pitch*pitch,s=0;
+          for(let y=0;y<n;y++,p+=2) for(let col=0;col<n;col++,p++,s++) {
+            plane[s]+=padded[p]*a+padded[p+1]*d+padded[p+2]*e+
+              padded[p+pitch]*f+padded[p+pitch+1]*g+padded[p+pitch+2]*h+
+              padded[p+2*pitch]*l+padded[p+2*pitch+1]*q+padded[p+2*pitch+2]*r;
+          }
+        }
+        for(let y=0;y<n;y+=2) for(let col=0;col<n;col+=2) {
+          const p=y*n+col;
+          result[write++]=Math.max(0,plane[p],plane[p+1],plane[p+n],plane[p+n+1]);
+        }
+      }
+      return result;
+    };
+  });
+  const w=take(rule.classes*768),b=take(rule.classes);
+  if (pos!==data.length) throw Error('Incorrect checkpoint length');
+  function extract(x){
+    for(const forward of blocks)x=forward(x);
+    const logits=Array.from(b,(bias,i)=>{
+      let s=bias;
+      for(let k=0;k<768;k++)s+=x[k]*w[i*768+k];
+      return s/rule.temperature;
+    });
+    return {logits,vector:centerFeature(x,rule.center)};
+  }
+  const predict=(x,head)=>classify(extract(x),head);
+  predict.extract=extract;
+  return predict;
+}
+// A strong result can be submitted while drawing. A weaker result gets
+// one chance per round after the user pauses, with a minimum absolute score
+// so that eliminating a dominant wrong-length label cannot force a guess.
+function guessStrength(ranked,rule,count,usedTentative,memory=null){
+  const best=ranked[0];
+  if(!best)return '';
+  const lead=best.score/Math.max(1e-12,ranked[1]?.score||0);
+  let quick;
+  if(best.specialist){
+    if(best.raw<rule.raw||best.score<rule.minimum||lead<rule.margin)return '';
+    if(memory){
+      if(!Number.isFinite(memory.value)||memory.value<memory.minimum)return '';
+      quick=memory.value>=memory.quick;
+    }else{
+      const x=[Math.log(best.raw),Math.log(best.score),Math.log(Math.min(20,lead)),
+               Math.log1p(20*best.shape),Math.log1p(20*best.peak)];
+      const reliability=x.reduce((acc,v,i)=>acc+v*rule.coeff[i],rule.bias);
+      if(!Number.isFinite(reliability)||reliability<rule.cutoff)return '';
+      quick=reliability>=rule.quick;
+    }
+  }else{
+    // No supervised positives for these labels. Keep this path independent
+    // from the reliability classifier fitted on the 331 supported words.
+    if(best.raw<rule.textMin||best.score<.12||lead<2)return '';
+    quick=best.raw>=rule.textQuick;
+  }
+  if(quick && (count<2||best.score>=.18))return 'strong';
+  return usedTentative?'':'tentative';
+}
+function newPolicy(temporal=null){
+  let gate=temporal?recurrentGate(temporal):null,estimate=null;
+  function reset(){
+    pending='';stillInk='';estimate=null;
+    gate=temporal?recurrentGate(temporal):null;
+  }
+  let pending='',since=0,last=-Infinity,lastInk='',spoken=[],usedTentative=false;
+  let stillInk='',stillSince=0;
+  return {
+    spoken,reset,
+    setTemporal(model){temporal=model;reset();},
+    get estimate(){return estimate;},
+    observe(ms,ink,ranked,rule,penDown=false) {
+      if(ink!==stillInk||penDown){stillInk=ink;stillSince=ms;}
+      const best=ranked[0];
+      if(!ink||!best){reset();return null;}
+      const mode=rule===DATA.decision.length?'length':'visual';
+      estimate=gate?gate(ink,ranked,mode==='length'):null;
+      const memory=gate?{...temporal.thresholds[mode],value:estimate}:null;
+      const strength=guessStrength(ranked,rule,spoken.length,usedTentative,memory);
+      if(!strength||!ink||spoken.length>=20||lastInk===ink||spoken.some(g=>g.word===best.word)){
+        pending='';return null;
+      }
+      if(best.word!==pending){pending=best.word;since=ms;return null;}
+      if(ms<1000||ms-since<500||ms-last<1500)return null;
+      const tentative=strength==='tentative';
+      if(tentative&&(penDown||ms-stillSince<1500))return null;
+      const g={word:best.word,score:best.score,raw:best.raw,ms,tentative};
+      if(tentative)usedTentative=true;
+      spoken.push(g);last=ms;lastInk=ink;pending='';return g;
+    },
+    get pending(){return pending;}
+  };
+}
+
+// The drawing prompts are sampled separately. The ranker always considers
+// the whole vocabulary, using only the number of letters as a filter.
+function dealWords(vocabulary, previous=[]) {
+  const pool=vocabulary.filter(w=>!previous.includes(w));
+  const favorites=pool.filter(w=>DATA.common.includes(w));
+  const result=[];
+  if(favorites.length){
+    const featured=favorites[Math.floor(Math.random()*favorites.length)];
+    result.push(pool.splice(pool.indexOf(featured),1)[0]);
+  }
+  while(result.length<3)result.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+  const i=Math.floor(Math.random()*3);[result[0],result[i]]=[result[i],result[0]];
+  return result;
+}
+const trainedRows=new Set(DATA.rules.visual.indices);
+function rankWords(probabilities,vocabulary,length,features) {
+  const ranked=[];
+  let mass=0;
+  for(let i=0;i<vocabulary.length;i++){
+    const word=vocabulary[i];
+    if(length && letterCount(word)!==length)continue;
+    const raw=probabilities[i];
+    if(!Number.isFinite(raw)||raw<0)return [];
+    ranked.push({word,raw,score:raw,specialist:trainedRows.has(i),shape:features?.shape?.[i]||0,peak:features?.peak||0});
+    mass+=raw;
+  }
+  if(!mass)return [];
+  // Condition on every matching answer, including those below the top three.
+  if(length)for(const item of ranked)item.score=item.raw/mass;
+  return ranked.sort((a,b)=>b.score-a.score);
+}
+
+function softmaxVector(logits){
+ const peak=Math.max(...logits);
+ const exp=Array.from(logits,x=>Math.exp(x-peak));
+ const total=exp.reduce((a,b)=>a+b,0);
+ return exp.map(v=>v/total);
+}
+
+const largeCanvas=document.createElement('canvas');
+largeCanvas.width=largeCanvas.height=224;
+const largeCtx=largeCanvas.getContext('2d',{willReadFrequently:true});
+function largerMask(source,x,y,w,h){
+ const scale=188/Math.max(w,h);
+ largeCtx.clearRect(0,0,224,224);
+ largeCtx.imageSmoothingEnabled=true;largeCtx.imageSmoothingQuality='high';
+ largeCtx.drawImage(source,x,y,w,h,(224-w*scale)/2,(224-h*scale)/2,w*scale,h*scale);
+ const a=largeCtx.getImageData(0,0,224,224).data,mask=new Uint8Array(224*224);
+ for(let i=0;i<mask.length;i++)mask[i]=a[4*i+3];
+ return mask;
+}
+
+
+function readMask(source){
+ const a=source.getContext('2d').getImageData(0,0,900,600).data;
+ let x0=900,y0=600,x1=-1,y1=-1;
+ for(let y=0,k=3;y<600;y++)for(let x=0;x<900;x++,k+=4){
+  if(a[k]>8){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
+ }
+ const w=x1-x0+1,h=y1-y0+1,extent=Math.max(w,h);
+ if(extent<25)return null;
+ const scale=28/extent,dw=Math.max(1,Math.round(w*scale)),dh=Math.max(1,Math.round(h*scale));
+ thumb.clearRect(0,0,32,32);thumb.imageSmoothingEnabled=true;thumb.imageSmoothingQuality='high';
+ thumb.drawImage(source,x0,y0,w,h,Math.floor((32-dw)/2),Math.floor((32-dh)/2),dw,dh);
+ const rgba=thumb.getImageData(0,0,32,32).data;
+ const x=new Float32Array(1024),bytes=new Uint8Array(1024);
+ for(let i=0;i<1024;i++){bytes[i]=rgba[i*4+3];x[i]=bytes[i]/255;}
+ return {x,signature:String.fromCharCode(...bytes),mask:largerMask(source,x0,y0,w,h)};
+}
+
+function segment(a,b,color,width,deleting){
+ ctx.globalCompositeOperation=deleting?'destination-out':'source-over';
+ ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=width;ctx.lineJoin=ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
+ if(a===b){ctx.beginPath();ctx.arc(a[0],a[1],width/2,0,2*Math.PI);ctx.fill();}
+ ctx.globalCompositeOperation='source-over';
+}
+
+function point(e){
+ const b=canvas.getBoundingClientRect();
+ return [(e.clientX-b.left)*900/b.width,(e.clientY-b.top)*600/b.height];
+}
+
+const $=id=>document.getElementById(id),canvas=$('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
+const tile=document.createElement('canvas');tile.width=tile.height=32;
+const thumb=tile.getContext('2d',{willReadFrequently:true}),letterCount=w=>w.replaceAll(' ','').length;
+const arms=['CLIP alone','GRU · 5 per word','GRU · 50 per word'].map((name,i)=>{
+ const box=document.createElement('div');box.className='arm';box.style.setProperty('--color',['#60718e','#bd6517','#5145df'][i]);
+ box.innerHTML='<header></header><div class="line"><strong></strong><span></span></div><small></small>';
+ box.querySelector('header').textContent=name;$('models').append(box);
+ return {box,leader:box.querySelector('strong'),score:box.querySelector('span'),detail:box.querySelector('small')};
+});
+let epoch=0,group=0,worker=null,loaded=false,modelsReady=false,job=null,id=0,target='',offers=[],playing=false,
+    start=null,elapsed=0,next=500,paused=false,done=false,speed=1,path=[],duration=0,revision=0,previous=-1,
+    pen=null,erasing=false,actions=[],redo=[],dirty=true,frame=null;
+const asset=name=>'open/'+name+'?v='+DATA.versions[name];
+function resetState(full=false){
+ epoch++;previous=-1;dirty=true;
+ for(const a of arms){
+  if(full){a.solved=false;a.policy=newPolicy();}
+  if(a.solved)continue;
+  a.policy.reset();a.memory?.reset();a.ranking=null;
+  render(a);
+ }
+}
+function render(a){
+ const g=a.policy.spoken,best=a.ranking?.[0];
+ a.box.classList.toggle('solved',a.solved);
+ a.leader.textContent=a.solved?target:best?best.word:'…';
+ a.score.textContent=a.solved?'✓ '+(g.at(-1).ms/1000).toFixed(1)+' s':best?(best.score<.01?'<1%':Math.round(100*best.score)+'%'):'';
+ a.detail.textContent=a.solved?'Correct on guess '+g.length:g.length?'Guessed '+g.map(x=>x.word).join(', '):done?'No guesses':'No guesses yet';
+}
+function updateLabStatus(){
+ $('status').textContent=!loaded||!modelsReady?'Loading local models…':!target?'Choose a held-out word':done?'Round complete':paused?'Paused':pen?.erase?'Erasing…':start===null?'Waiting for ink':playing?'Following the replay':'Watching the canvas';
+}
+function tools(){
+ const lock=playing||done||!target;
+ canvas.style.cursor=lock?'default':erasing?'cell':'crosshair';
+ $('undoBtn').disabled=lock||!actions.length;$('redoBtn').disabled=lock||!redo.length;
+ $('clear').disabled=lock||!actions.length||!!actions.at(-1)?.clear;
+ $('penBtn').setAttribute('aria-pressed',String(!erasing));$('eraser').setAttribute('aria-pressed',String(erasing));
+ $('penBtn').disabled=$('eraser').disabled=lock;
+ $('playSample').disabled=!target||!modelsReady||!loaded||!!pen||start!==null;
+ $('hint').disabled=start!==null;
+ $('fold').disabled=!!target;
+ $('tools').hidden=playing;
+ $('introArt').hidden=!!target&&start!==null;
+ document.querySelector('.boardactions').hidden=playing;$('transport').hidden=$('replayActions').hidden=!playing;
+ $('pause').disabled=done;$('pause').textContent=paused?'Resume':'Pause';
+ $('new').lastChild.textContent=target?'New round':'Shuffle words';
+}
+function hint(){
+ const len=$('hint').checked?letterCount(target):0;
+ const count=len?DATA.words.filter(w=>letterCount(w)===len).length:5000;
+ $('note').textContent='Group '+(group+1)+' · '+DATA.folds[group].length+' held-out words · '+count.toLocaleString('en-US')+' candidates · No saving';
+ $('caption').textContent=target?'Draw here or play a recording.':'Both GRUs held these words out of training.';
+}
+function begin(word=''){
+ target=word;start=null;elapsed=0;next=500;playing=paused=done=erasing=false;pen=null;actions=[];redo=[];path=[];
+ ctx.clearRect(0,0,900,600);revision++;resetState(true);
+ $('time').textContent='00:00';$('target').textContent=word;$('prompt').hidden=!word;
+ $('introArt').classList.toggle('picking',!word);$('choices').hidden=!!word;
+ $('callout').textContent=word?'Draw '+word:'Choose your word';
+ if(!word){
+  const pool=DATA.folds[group].filter(w=>!offers.includes(w));
+  offers=Array.from({length:3},()=>pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+  $('choices').replaceChildren(...offers.map(w=>{
+   const b=document.createElement('button'),name=document.createElement('strong'),n=document.createElement('small');
+   name.textContent=w;if(w.length>10)name.className='long';
+   n.textContent=letterCount(w)+' letters';b.append(name,n);b.onclick=()=>begin(w);return b;
+  }));
+ }
+ hint();tools();updateLabStatus();
+}
+function fail(){
+ loaded=false;job=null;tools();$('status').textContent='Could not load models. Reload to retry.';
+}
+async function loadGroup(){
+ group=Number($('fold').value);loaded=modelsReady=false;worker?.terminate();job=null;
+ const g=group,bias='fold-'+g+'.bias';begin();
+ try{
+  const task=worker=new Worker('open/heldout-worker.js?bias='+encodeURIComponent(bias+'?v='+DATA.versions[bias]));
+  task.onerror=()=>{if(task===worker)fail();};
+  task.onmessage=({data})=>{
+   if(task!==worker)return;
+   if(data.error){fail();return;}
+   if(data.ready){loaded=true;tools();updateLabStatus();return;}
+   if(data.id!==job?.id)return;
+   const current=job;job=null;
+   if(current.epoch!==epoch||done||pen?.erase)return;
+   const {scores,embedding}=data;
+   for(const a of arms){
+    if(a.solved)continue;
+    const d=a.memory?.update(embedding);
+    const z=scores.map((x,i)=>Math.fround(x/.85)+(d?d[i]:0));
+    a.ranking=rankWords(softmaxVector(z),DATA.words,current.length);
+   }
+   previous=current.rev;decide(current.ms,current.frame);
+  };
+  const weights=await Promise.all([5,50].map(async n=>{
+   const response=await fetch(asset('fold-'+g+'-'+n+'.bin'));
+   if(!response.ok)throw Error('weights');
+   return visualMemory(new Float32Array(await response.arrayBuffer()));
+  }));
+  if(task!==worker)return;
+  arms[1].memory=weights[0];arms[2].memory=weights[1];modelsReady=true;tools();updateLabStatus();
+ }catch{if(g===group)fail();}
+}
+function decide(ms,f){
+ const rule=DATA.decision[$('hint').checked?'length':'visual'];
+ for(const a of arms){
+  if(a.solved||!a.ranking)continue;
+  const g=a.policy.observe(ms,f.signature,a.ranking,rule,!!pen||(!playing&&previous!==revision));
+  if(g?.word===target)a.solved=true;
+  render(a);
+ }
+ if(arms.every(a=>a.solved)&&!playing){done=true;tools();}
+ updateLabStatus();
+}
+function check(ms){
+ if(job||!modelsReady||!loaded||pen?.erase||done)return;
+ if(dirty){frame=readMask(canvas);dirty=false;}
+ if(!frame){resetState();return;}
+ if(previous===revision){decide(ms,frame);return;}
+ job={epoch,id:++id,rev:revision,frame,ms,length:$('hint').checked?letterCount(target):0};
+ worker.postMessage({id,mask:frame.mask});
+}
+function redraw(){
+ ctx.clearRect(0,0,900,600);
+ for(const a of actions){
+  if(a.clear){ctx.clearRect(0,0,900,600);continue;}
+  a.pts.forEach((p,i)=>segment(a.pts[i-1]||p,p,'#202541',a.width,a.erase));
+ }
+ revision++;resetState();tools();updateLabStatus();
+}
+function move(e){
+ const p=point(e);segment(pen.pts.at(-1)||p,p,'#202541',pen.width,pen.erase);pen.pts.push(p);revision++;dirty=true;
+}
+canvas.onpointerdown=e=>{
+ if(!target||playing||done||pen||e.button!==0||!modelsReady||!loaded)return;
+ e.preventDefault();canvas.setPointerCapture(e.pointerId);
+ if(start===null)start=performance.now();
+ pen={pts:[],width:erasing?54:16,erase:erasing,id:e.pointerId};actions.push(pen);redo=[];
+ if(erasing)resetState();
+ move(e);tools();updateLabStatus();
+};
+canvas.onpointermove=e=>{if(pen?.id===e.pointerId)move(e);};
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{
+ if(pen?.id!==e.pointerId)return;
+ if(e.type==='pointerup')move(e);
+ pen=null;tools();updateLabStatus();
+};
+$('penBtn').onclick=()=>{erasing=false;tools();};$('eraser').onclick=()=>{erasing=true;tools();};
+$('undoBtn').onclick=()=>{if(!pen&&actions.length){redo.push(actions.pop());redraw();}};
+$('redoBtn').onclick=()=>{if(!pen&&redo.length){actions.push(redo.pop());redraw();}};
+$('clear').onclick=()=>{if(!pen){actions.push({clear:true});redo=[];redraw();}};
+$('colors').remove();$('sizes').remove();$('tools').querySelectorAll('.sep').forEach(el=>el.remove());
+const replayButton=document.createElement('button');replayButton.id='playSample';replayButton.textContent='Play recording';$('tools').append(replayButton);
+let recordings;
+async function replay(){
+ const word=target,token=epoch;
+ if(!playing&&start!==null)return;
+ try{
+  recordings??=await (await fetch('open/heldout-drawings.json')).json();
+  if(epoch!==token||word!==target||(!playing&&start!==null))return;
+  const strokes=recordings[word];
+  begin(word);playing=true;start=performance.now();
+  const x=strokes.flatMap(s=>s[0]),y=strokes.flatMap(s=>s[1]),cx=(Math.max(...x)+Math.min(...x))/2,cy=(Math.max(...y)+Math.min(...y))/2;
+  const scale=Math.min(690/Math.max(1,Math.max(...x)-Math.min(...x)),440/Math.max(1,Math.max(...y)-Math.min(...y)));
+  path=strokes.map(([a,b,t])=>t.map((ms,i)=>[(a[i]-cx)*scale+450,(b[i]-cy)*scale+300,ms]));
+  duration=path.at(-1).at(-1)[2]+2000;$('position').max=duration;
+  tools();updateLabStatus();
+ }catch{$('status').textContent='Recording unavailable';}
+}
+function show(ms){
+ ctx.clearRect(0,0,900,600);
+ for(const pts of path)for(let j=0;j<pts.length&&pts[j][2]<=ms;j++)segment(pts[j-1]||pts[j],pts[j],'#202541',16,false);
+ revision++;dirty=true;
+}
+function loop(t){
+ if(start!==null&&!paused&&!done&&!document.hidden){
+  elapsed=Math.max(0,(t-start)*(playing?speed:1));
+  if(playing){
+   elapsed=Math.min(elapsed,duration);
+   if(next<=elapsed&&!job){show(next);check(next);next+=500;}
+   show(elapsed);$('position').value=elapsed;
+   if(elapsed>=duration&&next>duration&&!job){done=true;arms.forEach(render);tools();updateLabStatus();}
+  }else if(elapsed>=next){check(next);next=500*(1+Math.floor(elapsed/500));}
+  $('time').textContent=[Math.floor(elapsed/60000),Math.floor(elapsed/1000)%60].map(n=>String(n).padStart(2,'0')).join(':');
+ }
+ requestAnimationFrame(loop);
+}
+$('playSample').onclick=$('restart').onclick=replay;
+$('pause').onclick=()=>{paused=!paused;start=performance.now()-elapsed/speed;tools();updateLabStatus();};
+$('speed').onclick=()=>{speed=speed===1?2:1;start=performance.now()-elapsed/speed;$('speed').textContent='Speed '+speed+'×';};
+$('new').onclick=()=>begin();$('hint').onchange=hint;
+$('fold').replaceChildren(...DATA.folds.map((_,i)=>new Option(String(i+1),String(i))));
+$('fold').onchange=loadGroup;
+$('how').onclick=()=>$('dialog').showModal();$('dismiss').onclick=()=>$('dialog').close();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&start!==null)start=performance.now()-elapsed/(playing?speed:1);});
+loadGroup();requestAnimationFrame(loop);
+</script></body></html>
