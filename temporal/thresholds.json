@@ -1,0 +1,10 @@
+{
+  "length": {
+    "minimum": 0.2,
+    "quick": 0.8
+  },
+  "visual": {
+    "minimum": 0.4,
+    "quick": 0.85
+  }
+}

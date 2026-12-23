@@ -1,0 +1,399 @@
+{
+  "result": {
+    "rollbacks": 654,
+    "withSpentGuesses": 231,
+    "stepsCompared": 9108
+  },
+  "examples": {
+    "butterfly": [
+      {
+        "ms": 500,
+        "leader": "paper clip",
+        "share": 0.112,
+        "gate": 0.056
+      },
+      {
+        "ms": 1000,
+        "leader": "paper clip",
+        "share": 0.896,
+        "gate": 0.379
+      },
+      {
+        "ms": 1500,
+        "leader": "paper clip",
+        "share": 0.922,
+        "gate": 0.581,
+        "baseline": "paper clip"
+      },
+      {
+        "ms": 2000,
+        "leader": "pitchfork",
+        "share": 0.053,
+        "gate": 0.291
+      },
+      {
+        "ms": 2500,
+        "leader": "music note",
+        "share": 0.13,
+        "gate": 0.328
+      },
+      {
+        "ms": 3000,
+        "leader": "asparagus",
+        "share": 0.188,
+        "gate": 0.154
+      },
+      {
+        "ms": 3500,
+        "leader": "music note",
+        "share": 0.156,
+        "gate": 0.318
+      },
+      {
+        "ms": 4000,
+        "leader": "music note",
+        "share": 0.068,
+        "gate": 0.437
+      },
+      {
+        "ms": 4500,
+        "leader": "paper clip",
+        "share": 0.085,
+        "gate": 0.217
+      },
+      {
+        "ms": 5000,
+        "leader": "asparagus",
+        "share": 0.468,
+        "gate": 0.35
+      },
+      {
+        "ms": 5500,
+        "leader": "asparagus",
+        "share": 0.329,
+        "gate": 0.382
+      },
+      {
+        "ms": 6000,
+        "leader": "asparagus",
+        "share": 0.424,
+        "gate": 0.451
+      },
+      {
+        "ms": 6500,
+        "leader": "asparagus",
+        "share": 0.125,
+        "gate": 0.338
+      },
+      {
+        "ms": 7000,
+        "leader": "paper clip",
+        "share": 0.115,
+        "gate": 0.209
+      },
+      {
+        "ms": 7500,
+        "leader": "paper clip",
+        "share": 0.081,
+        "gate": 0.192
+      },
+      {
+        "ms": 8000,
+        "leader": "pitchfork",
+        "share": 0.061,
+        "gate": 0.355
+      },
+      {
+        "ms": 8500,
+        "leader": "pitchfork",
+        "share": 0.079,
+        "gate": 0.497
+      },
+      {
+        "ms": 9000,
+        "leader": "butterfly",
+        "share": 0.822,
+        "gate": 0.84
+      },
+      {
+        "ms": 9500,
+        "leader": "butterfly",
+        "share": 0.78,
+        "gate": 0.901,
+        "baseline": "butterfly",
+        "gru": "butterfly"
+      }
+    ],
+    "guitar": [
+      {
+        "ms": 500,
+        "leader": "sickle",
+        "share": 0.101,
+        "gate": 0.184
+      },
+      {
+        "ms": 1000,
+        "leader": "sickle",
+        "share": 0.135,
+        "gate": 0.281
+      },
+      {
+        "ms": 1500,
+        "leader": "sickle",
+        "share": 0.176,
+        "gate": 0.407
+      },
+      {
+        "ms": 2000,
+        "leader": "spiral",
+        "share": 0.101,
+        "gate": 0.371
+      },
+      {
+        "ms": 2500,
+        "leader": "spiral",
+        "share": 0.071,
+        "gate": 0.445
+      },
+      {
+        "ms": 3000,
+        "leader": "peanut",
+        "share": 0.348,
+        "gate": 0.781
+      },
+      {
+        "ms": 3500,
+        "leader": "peanut",
+        "share": 0.05,
+        "gate": 0.442
+      },
+      {
+        "ms": 4000,
+        "leader": "peanut",
+        "share": 0.198,
+        "gate": 0.711
+      },
+      {
+        "ms": 4500,
+        "leader": "peanut",
+        "share": 0.135,
+        "gate": 0.696,
+        "baseline": "peanut"
+      },
+      {
+        "ms": 5000,
+        "leader": "guitar",
+        "share": 0.534,
+        "gate": 0.5
+      },
+      {
+        "ms": 5500,
+        "leader": "guitar",
+        "share": 0.577,
+        "gate": 0.478
+      },
+      {
+        "ms": 6000,
+        "leader": "guitar",
+        "share": 0.578,
+        "gate": 0.53
+      },
+      {
+        "ms": 6500,
+        "leader": "guitar",
+        "share": 0.937,
+        "gate": 0.62,
+        "baseline": "guitar"
+      },
+      {
+        "ms": 7000,
+        "leader": "guitar",
+        "share": 0.985,
+        "gate": 0.676
+      },
+      {
+        "ms": 7500,
+        "leader": "guitar",
+        "share": 0.731,
+        "gate": 0.517
+      },
+      {
+        "ms": 8000,
+        "leader": "guitar",
+        "share": 0.928,
+        "gate": 0.579
+      },
+      {
+        "ms": 8500,
+        "leader": "guitar",
+        "share": 0.962,
+        "gate": 0.595
+      },
+      {
+        "ms": 9000,
+        "leader": "guitar",
+        "share": 0.962,
+        "gate": 0.681
+      },
+      {
+        "ms": 9500,
+        "leader": "guitar",
+        "share": 0.962,
+        "gate": 0.737
+      },
+      {
+        "ms": 10000,
+        "leader": "guitar",
+        "share": 0.962,
+        "gate": 0.776,
+        "gru": "guitar"
+      }
+    ],
+    "shoe": [
+      {
+        "ms": 500,
+        "leader": "line",
+        "share": 0.801,
+        "gate": 0.33
+      },
+      {
+        "ms": 1000,
+        "leader": "line",
+        "share": 0.786,
+        "gate": 0.54,
+        "baseline": "line"
+      },
+      {
+        "ms": 1500,
+        "leader": "twig",
+        "share": 0.283,
+        "gate": 0.264
+      },
+      {
+        "ms": 2000,
+        "leader": "wand",
+        "share": 0.134,
+        "gate": 0.301
+      },
+      {
+        "ms": 2500,
+        "leader": "twig",
+        "share": 0.079,
+        "gate": 0.32
+      },
+      {
+        "ms": 3000,
+        "leader": "shoe",
+        "share": 0.044,
+        "gate": 0.239
+      },
+      {
+        "ms": 3500,
+        "leader": "shoe",
+        "share": 0.528,
+        "gate": 0.689
+      },
+      {
+        "ms": 4000,
+        "leader": "shoe",
+        "share": 0.869,
+        "gate": 0.902,
+        "baseline": "shoe",
+        "gru": "shoe"
+      }
+    ],
+    "cookie": [
+      {
+        "ms": 500,
+        "leader": "circle",
+        "share": 0.981,
+        "gate": 0.146
+      },
+      {
+        "ms": 1000,
+        "leader": "circle",
+        "share": 0.993,
+        "gate": 0.199,
+        "baseline": "circle"
+      },
+      {
+        "ms": 1500,
+        "leader": "circle",
+        "share": 0.676,
+        "gate": 0.17
+      },
+      {
+        "ms": 2000,
+        "leader": "cookie",
+        "share": 0.65,
+        "gate": 0.703
+      },
+      {
+        "ms": 2500,
+        "leader": "cookie",
+        "share": 0.908,
+        "gate": 0.925,
+        "baseline": "cookie",
+        "gru": "cookie"
+      }
+    ],
+    "pillow": [
+      {
+        "ms": 500,
+        "leader": "scythe",
+        "share": 0.126,
+        "gate": 0.207
+      },
+      {
+        "ms": 1000,
+        "leader": "scythe",
+        "share": 0.123,
+        "gate": 0.348
+      },
+      {
+        "ms": 1500,
+        "leader": "sickle",
+        "share": 0.056,
+        "gate": 0.323
+      },
+      {
+        "ms": 2000,
+        "leader": "ravine",
+        "share": 0.135,
+        "gate": 0.353
+      },
+      {
+        "ms": 2500,
+        "leader": "scroll",
+        "share": 0.099,
+        "gate": 0.327
+      },
+      {
+        "ms": 3000,
+        "leader": "canopy",
+        "share": 0.036,
+        "gate": 0.346
+      },
+      {
+        "ms": 3500,
+        "leader": "pillow",
+        "share": 0.057,
+        "gate": 0.452
+      },
+      {
+        "ms": 4000,
+        "leader": "pillow",
+        "share": 0.909,
+        "gate": 0.801
+      },
+      {
+        "ms": 4500,
+        "leader": "pillow",
+        "share": 0.87,
+        "gate": 0.908,
+        "baseline": "pillow",
+        "gru": "pillow"
+      }
+    ]
+  }
+}

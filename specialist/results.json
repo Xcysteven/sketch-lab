@@ -1,0 +1,140 @@
+{
+  "previous": {
+    "length": {
+      "full": {
+        "frames": 1324,
+        "top1": 673,
+        "correct": 615,
+        "wrong": 305,
+        "silent": 404
+      },
+      "original": {
+        "frames": 1000,
+        "top1": 601,
+        "correct": 558,
+        "wrong": 190,
+        "silent": 252
+      },
+      "added": {
+        "frames": 324,
+        "top1": 72,
+        "correct": 57,
+        "wrong": 115,
+        "silent": 152
+      },
+      "partial": {
+        "frames": 662,
+        "top1": 184,
+        "correct": 144,
+        "wrong": 185,
+        "silent": 333
+      }
+    },
+    "visual": {
+      "full": {
+        "frames": 1324,
+        "top1": 455,
+        "correct": 383,
+        "wrong": 352,
+        "silent": 589
+      },
+      "original": {
+        "frames": 1000,
+        "top1": 431,
+        "correct": 365,
+        "wrong": 234,
+        "silent": 401
+      },
+      "added": {
+        "frames": 324,
+        "top1": 24,
+        "correct": 18,
+        "wrong": 118,
+        "silent": 188
+      },
+      "partial": {
+        "frames": 662,
+        "top1": 98,
+        "correct": 65,
+        "wrong": 214,
+        "silent": 383
+      },
+      "outside": {
+        "frames": 210,
+        "top1": 0,
+        "correct": 0,
+        "wrong": 88,
+        "silent": 122
+      }
+    }
+  },
+  "updated": {
+    "length": {
+      "full": {
+        "frames": 1324,
+        "top1": 894,
+        "correct": 815,
+        "wrong": 143,
+        "silent": 366
+      },
+      "original": {
+        "frames": 1000,
+        "top1": 670,
+        "correct": 614,
+        "wrong": 115,
+        "silent": 271
+      },
+      "added": {
+        "frames": 324,
+        "top1": 224,
+        "correct": 201,
+        "wrong": 28,
+        "silent": 95
+      },
+      "partial": {
+        "frames": 662,
+        "top1": 256,
+        "correct": 219,
+        "wrong": 101,
+        "silent": 342
+      }
+    },
+    "visual": {
+      "full": {
+        "frames": 1324,
+        "top1": 682,
+        "correct": 473,
+        "wrong": 115,
+        "silent": 736
+      },
+      "original": {
+        "frames": 1000,
+        "top1": 512,
+        "correct": 352,
+        "wrong": 90,
+        "silent": 558
+      },
+      "added": {
+        "frames": 324,
+        "top1": 170,
+        "correct": 121,
+        "wrong": 25,
+        "silent": 178
+      },
+      "partial": {
+        "frames": 662,
+        "top1": 147,
+        "correct": 65,
+        "wrong": 84,
+        "silent": 513
+      },
+      "outside": {
+        "frames": 210,
+        "top1": 0,
+        "correct": 0,
+        "wrong": 53,
+        "silent": 157
+      }
+    }
+  }
+}

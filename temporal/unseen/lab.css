@@ -1,0 +1,25 @@
+a{color:var(--blue);text-decoration:none;font-weight:600;font-size:.9rem}
+a:hover{text-decoration:underline}.controls,.controls label{display:flex;align-items:center;gap:9px}
+.controls{gap:18px;color:var(--mute);font-weight:550;font-size:.9rem}
+.controls select{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 9px;height:36px;appearance:auto}
+input[type=checkbox]{accent-color:var(--blue);width:17px;height:17px;margin:0}
+.trials{flex:1;display:flex;flex-direction:column}.summary{padding:18px 21px;background:#eeedff}
+.summary h2{font-size:1.13rem;letter-spacing:-.035em}
+#status{margin-top:4px;color:#5a5687;font-size:.85rem}
+#models{display:flex;flex-direction:column;flex:1;padding:0 20px}
+.arm{padding:15px 0;border-top:1px solid var(--line);flex:1;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.arm:first-child{border-top:0}.arm header{display:flex;align-items:center;gap:8px;border:0;font-size:.86rem;font-weight:650;color:var(--mute)}
+.arm header:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--color)}
+.arm strong{font-size:1.17rem;letter-spacing:-.027em;overflow-wrap:anywhere;text-transform:capitalize}
+.arm .line{gap:5px}.arm .line span{color:var(--color);font-size:.92rem;font-weight:650;white-space:nowrap}
+.arm small{color:var(--mute);font-size:.81rem;overflow-wrap:anywhere}
+.arm.solved strong,.arm.solved .line span{color:#087951}
+#choices strong{overflow-wrap:anywhere;text-align:center}
+#choices button{min-width:0}
+#choices button strong.long{font-size:.82rem}
+#playSample{background:var(--tint);color:var(--blue);white-space:nowrap}
+#new{width:100%}#introArt.picking>svg{max-height:31%}#introArt{padding:8px}
+#tools{gap:12px}#tools button{white-space:nowrap}#note{max-width:76%}
+#target{overflow-wrap:anywhere}
+@media(max-width:900px){.intro{gap:12px;flex-wrap:wrap}.trials{display:block}#models{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;padding:0 15px}.arm{min-width:0;border:0}.arm .line{flex-wrap:wrap}.arm strong{font-size:1rem}.summary{padding:12px 15px}.workspace{gap:14px}}
+@media(max-width:560px){.intro{justify-content:center}.controls{gap:12px;font-size:.82rem}.controls label{gap:5px}#tools{gap:4px}#tools .sep{display:none}#models{display:block}.arm{border-top:1px solid var(--line);padding:10px 0}#note{max-width:65%}#introArt #choices{margin-top:10px;gap:7px}#introArt #caption{display:none}.arm header{font-size:.8rem}}

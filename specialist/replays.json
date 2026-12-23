@@ -1,0 +1,98 @@
+{
+  "previous": {
+    "length": {
+      "all": {
+        "rounds": 165,
+        "solved": 59,
+        "wrongGuesses": 88,
+        "silent": 45,
+        "anyWrong": 67
+      },
+      "original": {
+        "rounds": 84,
+        "solved": 46,
+        "wrongGuesses": 34,
+        "silent": 17,
+        "anyWrong": 27
+      },
+      "added": {
+        "rounds": 81,
+        "solved": 13,
+        "wrongGuesses": 54,
+        "silent": 28,
+        "anyWrong": 40
+      }
+    },
+    "visual": {
+      "all": {
+        "rounds": 165,
+        "solved": 33,
+        "wrongGuesses": 120,
+        "silent": 53,
+        "anyWrong": 91
+      },
+      "original": {
+        "rounds": 84,
+        "solved": 31,
+        "wrongGuesses": 44,
+        "silent": 27,
+        "anyWrong": 37
+      },
+      "added": {
+        "rounds": 81,
+        "solved": 2,
+        "wrongGuesses": 76,
+        "silent": 26,
+        "anyWrong": 54
+      }
+    }
+  },
+  "updated": {
+    "length": {
+      "all": {
+        "rounds": 165,
+        "solved": 112,
+        "wrongGuesses": 40,
+        "silent": 30,
+        "anyWrong": 39
+      },
+      "original": {
+        "rounds": 84,
+        "solved": 55,
+        "wrongGuesses": 20,
+        "silent": 16,
+        "anyWrong": 20
+      },
+      "added": {
+        "rounds": 81,
+        "solved": 57,
+        "wrongGuesses": 20,
+        "silent": 14,
+        "anyWrong": 19
+      }
+    },
+    "visual": {
+      "all": {
+        "rounds": 165,
+        "solved": 67,
+        "wrongGuesses": 47,
+        "silent": 67,
+        "anyWrong": 43
+      },
+      "original": {
+        "rounds": 84,
+        "solved": 38,
+        "wrongGuesses": 19,
+        "silent": 33,
+        "anyWrong": 17
+      },
+      "added": {
+        "rounds": 81,
+        "solved": 29,
+        "wrongGuesses": 28,
+        "silent": 34,
+        "anyWrong": 26
+      }
+    }
+  }
+}

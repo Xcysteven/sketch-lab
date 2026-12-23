@@ -1,0 +1,858 @@
+{
+  "length": {
+    "drawings": 16550,
+    "replays": 2648,
+    "metrics": {
+      "clip": {
+        "finalTop1": 3858,
+        "finalTop5": 7351,
+        "halfway": 144,
+        "solved": 403,
+        "wrong": 779,
+        "firstCorrect": 379,
+        "silent": 1547,
+        "medianSeconds": 6.5
+      },
+      "five": {
+        "finalTop1": 3940,
+        "finalTop5": 7378,
+        "halfway": 156,
+        "solved": 382,
+        "wrong": 568,
+        "firstCorrect": 369,
+        "silent": 1735,
+        "medianSeconds": 6.5
+      },
+      "fifty": {
+        "finalTop1": 4056,
+        "finalTop5": 7658,
+        "halfway": 160,
+        "solved": 399,
+        "wrong": 604,
+        "firstCorrect": 382,
+        "silent": 1688,
+        "medianSeconds": 6.5
+      },
+      "reset": {
+        "finalTop1": 4000,
+        "finalTop5": 7548,
+        "halfway": 172,
+        "solved": 389,
+        "wrong": 595,
+        "firstCorrect": 373,
+        "silent": 1710,
+        "medianSeconds": 6.5
+      }
+    },
+    "fiftyMinus": {
+      "clip": {
+        "finalTop1": {
+          "delta": 198,
+          "bootstrap95": [
+            72,
+            330
+          ],
+          "wordsIncreased": 157,
+          "wordsDecreased": 94
+        },
+        "finalTop5": {
+          "delta": 307,
+          "bootstrap95": [
+            148,
+            472
+          ],
+          "wordsIncreased": 166,
+          "wordsDecreased": 121
+        },
+        "halfway": {
+          "delta": 16,
+          "bootstrap95": [
+            -6,
+            38
+          ],
+          "wordsIncreased": 41,
+          "wordsDecreased": 27
+        },
+        "solved": {
+          "delta": -4,
+          "bootstrap95": [
+            -30,
+            22
+          ],
+          "wordsIncreased": 44,
+          "wordsDecreased": 43
+        },
+        "wrong": {
+          "delta": -175,
+          "bootstrap95": [
+            -226,
+            -125
+          ],
+          "wordsIncreased": 65,
+          "wordsDecreased": 148
+        },
+        "firstCorrect": {
+          "delta": 3,
+          "bootstrap95": [
+            -22,
+            29
+          ],
+          "wordsIncreased": 47,
+          "wordsDecreased": 40
+        }
+      },
+      "five": {
+        "finalTop1": {
+          "delta": 116,
+          "bootstrap95": [
+            18,
+            215
+          ],
+          "wordsIncreased": 138,
+          "wordsDecreased": 99
+        },
+        "finalTop5": {
+          "delta": 280,
+          "bootstrap95": [
+            150,
+            411
+          ],
+          "wordsIncreased": 156,
+          "wordsDecreased": 117
+        },
+        "halfway": {
+          "delta": 4,
+          "bootstrap95": [
+            -14,
+            22
+          ],
+          "wordsIncreased": 32,
+          "wordsDecreased": 25
+        },
+        "solved": {
+          "delta": 17,
+          "bootstrap95": [
+            -5,
+            39
+          ],
+          "wordsIncreased": 44,
+          "wordsDecreased": 27
+        },
+        "wrong": {
+          "delta": 36,
+          "bootstrap95": [
+            -3,
+            74
+          ],
+          "wordsIncreased": 96,
+          "wordsDecreased": 80
+        },
+        "firstCorrect": {
+          "delta": 13,
+          "bootstrap95": [
+            -9,
+            36
+          ],
+          "wordsIncreased": 43,
+          "wordsDecreased": 29
+        }
+      },
+      "reset": {
+        "finalTop1": {
+          "delta": 56,
+          "bootstrap95": [
+            1,
+            113
+          ],
+          "wordsIncreased": 123,
+          "wordsDecreased": 94
+        },
+        "finalTop5": {
+          "delta": 110,
+          "bootstrap95": [
+            35,
+            186
+          ],
+          "wordsIncreased": 135,
+          "wordsDecreased": 99
+        },
+        "halfway": {
+          "delta": -12,
+          "bootstrap95": [
+            -25,
+            1
+          ],
+          "wordsIncreased": 13,
+          "wordsDecreased": 24
+        },
+        "solved": {
+          "delta": 10,
+          "bootstrap95": [
+            -5,
+            25
+          ],
+          "wordsIncreased": 29,
+          "wordsDecreased": 20
+        },
+        "wrong": {
+          "delta": 9,
+          "bootstrap95": [
+            -20,
+            39
+          ],
+          "wordsIncreased": 59,
+          "wordsDecreased": 62
+        },
+        "firstCorrect": {
+          "delta": 9,
+          "bootstrap95": [
+            -6,
+            24
+          ],
+          "wordsIncreased": 29,
+          "wordsDecreased": 21
+        }
+      }
+    },
+    "byFold": [
+      {
+        "clip": {
+          "finalTop1": 870,
+          "finalTop5": 1592,
+          "halfway": 23,
+          "solved": 86,
+          "wrong": 143,
+          "firstCorrect": 80,
+          "silent": 324,
+          "medianSeconds": 6.75
+        },
+        "five": {
+          "finalTop1": 874,
+          "finalTop5": 1574,
+          "halfway": 25,
+          "solved": 80,
+          "wrong": 109,
+          "firstCorrect": 76,
+          "silent": 355,
+          "medianSeconds": 6.5
+        },
+        "fifty": {
+          "finalTop1": 918,
+          "finalTop5": 1650,
+          "halfway": 28,
+          "solved": 88,
+          "wrong": 119,
+          "firstCorrect": 83,
+          "silent": 337,
+          "medianSeconds": 6.5
+        },
+        "reset": {
+          "finalTop1": 900,
+          "finalTop5": 1623,
+          "halfway": 31,
+          "solved": 81,
+          "wrong": 117,
+          "firstCorrect": 75,
+          "silent": 348,
+          "medianSeconds": 6.5
+        }
+      },
+      {
+        "clip": {
+          "finalTop1": 771,
+          "finalTop5": 1502,
+          "halfway": 33,
+          "solved": 95,
+          "wrong": 180,
+          "firstCorrect": 90,
+          "silent": 273,
+          "medianSeconds": 7.5
+        },
+        "five": {
+          "finalTop1": 799,
+          "finalTop5": 1527,
+          "halfway": 31,
+          "solved": 85,
+          "wrong": 131,
+          "firstCorrect": 82,
+          "silent": 322,
+          "medianSeconds": 7.5
+        },
+        "fifty": {
+          "finalTop1": 807,
+          "finalTop5": 1572,
+          "halfway": 34,
+          "solved": 82,
+          "wrong": 141,
+          "firstCorrect": 78,
+          "silent": 312,
+          "medianSeconds": 7.25
+        },
+        "reset": {
+          "finalTop1": 793,
+          "finalTop5": 1552,
+          "halfway": 40,
+          "solved": 85,
+          "wrong": 139,
+          "firstCorrect": 82,
+          "silent": 313,
+          "medianSeconds": 7.5
+        }
+      },
+      {
+        "clip": {
+          "finalTop1": 728,
+          "finalTop5": 1400,
+          "halfway": 27,
+          "solved": 75,
+          "wrong": 154,
+          "firstCorrect": 71,
+          "silent": 313,
+          "medianSeconds": 6.5
+        },
+        "five": {
+          "finalTop1": 738,
+          "finalTop5": 1398,
+          "halfway": 27,
+          "solved": 71,
+          "wrong": 122,
+          "firstCorrect": 70,
+          "silent": 345,
+          "medianSeconds": 6.5
+        },
+        "fifty": {
+          "finalTop1": 777,
+          "finalTop5": 1449,
+          "halfway": 30,
+          "solved": 77,
+          "wrong": 128,
+          "firstCorrect": 73,
+          "silent": 338,
+          "medianSeconds": 6.5
+        },
+        "reset": {
+          "finalTop1": 769,
+          "finalTop5": 1430,
+          "halfway": 30,
+          "solved": 74,
+          "wrong": 127,
+          "firstCorrect": 70,
+          "silent": 342,
+          "medianSeconds": 6.75
+        }
+      },
+      {
+        "clip": {
+          "finalTop1": 750,
+          "finalTop5": 1446,
+          "halfway": 32,
+          "solved": 70,
+          "wrong": 150,
+          "firstCorrect": 66,
+          "silent": 323,
+          "medianSeconds": 6.0
+        },
+        "five": {
+          "finalTop1": 810,
+          "finalTop5": 1495,
+          "halfway": 41,
+          "solved": 72,
+          "wrong": 96,
+          "firstCorrect": 70,
+          "silent": 362,
+          "medianSeconds": 6.0
+        },
+        "fifty": {
+          "finalTop1": 787,
+          "finalTop5": 1522,
+          "halfway": 35,
+          "solved": 72,
+          "wrong": 110,
+          "firstCorrect": 70,
+          "silent": 353,
+          "medianSeconds": 6.25
+        },
+        "reset": {
+          "finalTop1": 789,
+          "finalTop5": 1490,
+          "halfway": 35,
+          "solved": 70,
+          "wrong": 104,
+          "firstCorrect": 69,
+          "silent": 359,
+          "medianSeconds": 6.0
+        }
+      },
+      {
+        "clip": {
+          "finalTop1": 739,
+          "finalTop5": 1411,
+          "halfway": 29,
+          "solved": 77,
+          "wrong": 152,
+          "firstCorrect": 72,
+          "silent": 314,
+          "medianSeconds": 6.5
+        },
+        "five": {
+          "finalTop1": 719,
+          "finalTop5": 1384,
+          "halfway": 32,
+          "solved": 74,
+          "wrong": 110,
+          "firstCorrect": 71,
+          "silent": 351,
+          "medianSeconds": 6.5
+        },
+        "fifty": {
+          "finalTop1": 767,
+          "finalTop5": 1465,
+          "halfway": 33,
+          "solved": 80,
+          "wrong": 106,
+          "firstCorrect": 78,
+          "silent": 348,
+          "medianSeconds": 6.5
+        },
+        "reset": {
+          "finalTop1": 749,
+          "finalTop5": 1453,
+          "halfway": 36,
+          "solved": 79,
+          "wrong": 108,
+          "firstCorrect": 77,
+          "silent": 348,
+          "medianSeconds": 6.5
+        }
+      }
+    ]
+  },
+  "visual": {
+    "drawings": 16550,
+    "replays": 2648,
+    "metrics": {
+      "clip": {
+        "finalTop1": 1332,
+        "finalTop5": 3406,
+        "halfway": 26,
+        "solved": 99,
+        "wrong": 820,
+        "firstCorrect": 80,
+        "silent": 1815,
+        "medianSeconds": 6.5
+      },
+      "five": {
+        "finalTop1": 1360,
+        "finalTop5": 3512,
+        "halfway": 26,
+        "solved": 92,
+        "wrong": 553,
+        "firstCorrect": 83,
+        "silent": 2051,
+        "medianSeconds": 6.5
+      },
+      "fifty": {
+        "finalTop1": 1346,
+        "finalTop5": 3608,
+        "halfway": 25,
+        "solved": 92,
+        "wrong": 611,
+        "firstCorrect": 81,
+        "silent": 1994,
+        "medianSeconds": 6.75
+      },
+      "reset": {
+        "finalTop1": 1382,
+        "finalTop5": 3555,
+        "halfway": 24,
+        "solved": 88,
+        "wrong": 573,
+        "firstCorrect": 79,
+        "silent": 2026,
+        "medianSeconds": 6.5
+      }
+    },
+    "fiftyMinus": {
+      "clip": {
+        "finalTop1": {
+          "delta": 14,
+          "bootstrap95": [
+            -64,
+            89
+          ],
+          "wordsIncreased": 92,
+          "wordsDecreased": 75
+        },
+        "finalTop5": {
+          "delta": 202,
+          "bootstrap95": [
+            90,
+            315
+          ],
+          "wordsIncreased": 152,
+          "wordsDecreased": 88
+        },
+        "halfway": {
+          "delta": -1,
+          "bootstrap95": [
+            -13,
+            11
+          ],
+          "wordsIncreased": 11,
+          "wordsDecreased": 9
+        },
+        "solved": {
+          "delta": -7,
+          "bootstrap95": [
+            -26,
+            11
+          ],
+          "wordsIncreased": 17,
+          "wordsDecreased": 18
+        },
+        "wrong": {
+          "delta": -209,
+          "bootstrap95": [
+            -267,
+            -152
+          ],
+          "wordsIncreased": 67,
+          "wordsDecreased": 164
+        },
+        "firstCorrect": {
+          "delta": 1,
+          "bootstrap95": [
+            -18,
+            19
+          ],
+          "wordsIncreased": 23,
+          "wordsDecreased": 19
+        }
+      },
+      "five": {
+        "finalTop1": {
+          "delta": -14,
+          "bootstrap95": [
+            -73,
+            42
+          ],
+          "wordsIncreased": 82,
+          "wordsDecreased": 74
+        },
+        "finalTop5": {
+          "delta": 96,
+          "bootstrap95": [
+            8,
+            185
+          ],
+          "wordsIncreased": 132,
+          "wordsDecreased": 94
+        },
+        "halfway": {
+          "delta": -1,
+          "bootstrap95": [
+            -10,
+            8
+          ],
+          "wordsIncreased": 8,
+          "wordsDecreased": 10
+        },
+        "solved": {
+          "delta": 0,
+          "bootstrap95": [
+            -16,
+            15
+          ],
+          "wordsIncreased": 14,
+          "wordsDecreased": 14
+        },
+        "wrong": {
+          "delta": 58,
+          "bootstrap95": [
+            17,
+            98
+          ],
+          "wordsIncreased": 108,
+          "wordsDecreased": 67
+        },
+        "firstCorrect": {
+          "delta": -2,
+          "bootstrap95": [
+            -16,
+            11
+          ],
+          "wordsIncreased": 14,
+          "wordsDecreased": 14
+        }
+      },
+      "reset": {
+        "finalTop1": {
+          "delta": -36,
+          "bootstrap95": [
+            -73,
+            1
+          ],
+          "wordsIncreased": 54,
+          "wordsDecreased": 70
+        },
+        "finalTop5": {
+          "delta": 53,
+          "bootstrap95": [
+            -1,
+            108
+          ],
+          "wordsIncreased": 97,
+          "wordsDecreased": 81
+        },
+        "halfway": {
+          "delta": 1,
+          "bootstrap95": [
+            -5,
+            7
+          ],
+          "wordsIncreased": 5,
+          "wordsDecreased": 4
+        },
+        "solved": {
+          "delta": 4,
+          "bootstrap95": [
+            -6,
+            14
+          ],
+          "wordsIncreased": 12,
+          "wordsDecreased": 8
+        },
+        "wrong": {
+          "delta": 38,
+          "bootstrap95": [
+            6,
+            71
+          ],
+          "wordsIncreased": 88,
+          "wordsDecreased": 67
+        },
+        "firstCorrect": {
+          "delta": 2,
+          "bootstrap95": [
+            -7,
+            11
+          ],
+          "wordsIncreased": 12,
+          "wordsDecreased": 10
+        }
+      }
+    },
+    "byFold": [
+      {
+        "clip": {
+          "finalTop1": 308,
+          "finalTop5": 759,
+          "halfway": 3,
+          "solved": 15,
+          "wrong": 185,
+          "firstCorrect": 13,
+          "silent": 358,
+          "medianSeconds": 4.0
+        },
+        "five": {
+          "finalTop1": 309,
+          "finalTop5": 767,
+          "halfway": 3,
+          "solved": 11,
+          "wrong": 117,
+          "firstCorrect": 10,
+          "silent": 418,
+          "medianSeconds": 5.5
+        },
+        "fifty": {
+          "finalTop1": 297,
+          "finalTop5": 817,
+          "halfway": 5,
+          "solved": 15,
+          "wrong": 126,
+          "firstCorrect": 13,
+          "silent": 403,
+          "medianSeconds": 5.5
+        },
+        "reset": {
+          "finalTop1": 312,
+          "finalTop5": 811,
+          "halfway": 4,
+          "solved": 13,
+          "wrong": 114,
+          "firstCorrect": 12,
+          "silent": 415,
+          "medianSeconds": 5.0
+        }
+      },
+      {
+        "clip": {
+          "finalTop1": 272,
+          "finalTop5": 698,
+          "halfway": 4,
+          "solved": 20,
+          "wrong": 172,
+          "firstCorrect": 16,
+          "silent": 353,
+          "medianSeconds": 7.5
+        },
+        "five": {
+          "finalTop1": 280,
+          "finalTop5": 735,
+          "halfway": 7,
+          "solved": 20,
+          "wrong": 121,
+          "firstCorrect": 19,
+          "silent": 399,
+          "medianSeconds": 7.0
+        },
+        "fifty": {
+          "finalTop1": 271,
+          "finalTop5": 716,
+          "halfway": 5,
+          "solved": 19,
+          "wrong": 120,
+          "firstCorrect": 16,
+          "silent": 400,
+          "medianSeconds": 7.5
+        },
+        "reset": {
+          "finalTop1": 279,
+          "finalTop5": 718,
+          "halfway": 5,
+          "solved": 17,
+          "wrong": 117,
+          "firstCorrect": 15,
+          "silent": 402,
+          "medianSeconds": 7.0
+        }
+      },
+      {
+        "clip": {
+          "finalTop1": 216,
+          "finalTop5": 678,
+          "halfway": 5,
+          "solved": 15,
+          "wrong": 154,
+          "firstCorrect": 10,
+          "silent": 372,
+          "medianSeconds": 6.0
+        },
+        "five": {
+          "finalTop1": 212,
+          "finalTop5": 698,
+          "halfway": 5,
+          "solved": 13,
+          "wrong": 123,
+          "firstCorrect": 9,
+          "silent": 404,
+          "medianSeconds": 6.0
+        },
+        "fifty": {
+          "finalTop1": 222,
+          "finalTop5": 732,
+          "halfway": 5,
+          "solved": 14,
+          "wrong": 144,
+          "firstCorrect": 10,
+          "silent": 382,
+          "medianSeconds": 6.25
+        },
+        "reset": {
+          "finalTop1": 222,
+          "finalTop5": 705,
+          "halfway": 6,
+          "solved": 13,
+          "wrong": 136,
+          "firstCorrect": 10,
+          "silent": 388,
+          "medianSeconds": 6.0
+        }
+      },
+      {
+        "clip": {
+          "finalTop1": 239,
+          "finalTop5": 651,
+          "halfway": 5,
+          "solved": 21,
+          "wrong": 149,
+          "firstCorrect": 19,
+          "silent": 373,
+          "medianSeconds": 6.5
+        },
+        "five": {
+          "finalTop1": 268,
+          "finalTop5": 685,
+          "halfway": 3,
+          "solved": 21,
+          "wrong": 78,
+          "firstCorrect": 21,
+          "silent": 432,
+          "medianSeconds": 6.5
+        },
+        "fifty": {
+          "finalTop1": 252,
+          "finalTop5": 684,
+          "halfway": 3,
+          "solved": 19,
+          "wrong": 106,
+          "firstCorrect": 19,
+          "silent": 412,
+          "medianSeconds": 6.5
+        },
+        "reset": {
+          "finalTop1": 254,
+          "finalTop5": 672,
+          "halfway": 2,
+          "solved": 18,
+          "wrong": 92,
+          "firstCorrect": 18,
+          "silent": 427,
+          "medianSeconds": 6.75
+        }
+      },
+      {
+        "clip": {
+          "finalTop1": 297,
+          "finalTop5": 620,
+          "halfway": 9,
+          "solved": 28,
+          "wrong": 160,
+          "firstCorrect": 22,
+          "silent": 359,
+          "medianSeconds": 7.25
+        },
+        "five": {
+          "finalTop1": 291,
+          "finalTop5": 627,
+          "halfway": 8,
+          "solved": 27,
+          "wrong": 114,
+          "firstCorrect": 24,
+          "silent": 398,
+          "medianSeconds": 7.0
+        },
+        "fifty": {
+          "finalTop1": 304,
+          "finalTop5": 659,
+          "halfway": 7,
+          "solved": 25,
+          "wrong": 115,
+          "firstCorrect": 23,
+          "silent": 397,
+          "medianSeconds": 7.0
+        },
+        "reset": {
+          "finalTop1": 315,
+          "finalTop5": 649,
+          "halfway": 7,
+          "solved": 27,
+          "wrong": 114,
+          "firstCorrect": 24,
+          "silent": 394,
+          "medianSeconds": 7.0
+        }
+      }
+    ]
+  }
+}

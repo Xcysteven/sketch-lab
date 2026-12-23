@@ -1,0 +1,105 @@
+{
+  "maxParityError": 7.227424170253016e-8,
+  "thresholds": {
+    "length": {
+      "minimum": 0.2,
+      "quick": 0.8
+    },
+    "visual": {
+      "minimum": 0.4,
+      "quick": 0.85
+    }
+  },
+  "validation": {
+    "length": {
+      "baseline": {
+        "rounds": 331,
+        "solved": 212,
+        "wrong": 107,
+        "silent": 58,
+        "wrongRounds": 94,
+        "firstCorrect": 179,
+        "medianSolveSeconds": 4.5
+      },
+      "gru": {
+        "rounds": 331,
+        "solved": 211,
+        "wrong": 77,
+        "silent": 62,
+        "wrongRounds": 71,
+        "firstCorrect": 198,
+        "medianSolveSeconds": 5
+      }
+    },
+    "visual": {
+      "baseline": {
+        "rounds": 331,
+        "solved": 124,
+        "wrong": 116,
+        "silent": 132,
+        "wrongRounds": 99,
+        "firstCorrect": 100,
+        "medianSolveSeconds": 5.5
+      },
+      "gru": {
+        "rounds": 331,
+        "solved": 128,
+        "wrong": 81,
+        "silent": 136,
+        "wrongRounds": 78,
+        "firstCorrect": 117,
+        "medianSolveSeconds": 7.75
+      }
+    }
+  },
+  "test": {
+    "length": {
+      "baseline": {
+        "rounds": 331,
+        "solved": 220,
+        "wrong": 96,
+        "silent": 59,
+        "wrongRounds": 88,
+        "firstCorrect": 184,
+        "medianSolveSeconds": 4.5
+      },
+      "gru": {
+        "rounds": 331,
+        "solved": 212,
+        "wrong": 69,
+        "silent": 68,
+        "wrongRounds": 66,
+        "firstCorrect": 197,
+        "medianSolveSeconds": 5
+      },
+      "gained": 3,
+      "lost": 11,
+      "both": 209,
+      "meanDelaySecondsOnCommon": 0.5334928229665072
+    },
+    "visual": {
+      "baseline": {
+        "rounds": 331,
+        "solved": 129,
+        "wrong": 87,
+        "silent": 138,
+        "wrongRounds": 79,
+        "firstCorrect": 114,
+        "medianSolveSeconds": 5
+      },
+      "gru": {
+        "rounds": 331,
+        "solved": 145,
+        "wrong": 81,
+        "silent": 113,
+        "wrongRounds": 78,
+        "firstCorrect": 140,
+        "medianSolveSeconds": 7
+      },
+      "gained": 21,
+      "lost": 5,
+      "both": 124,
+      "meanDelaySecondsOnCommon": 1.9274193548387097
+    }
+  }
+}

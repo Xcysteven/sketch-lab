@@ -1,0 +1,102 @@
+{
+  "maxLogitError": 0.0000032186508178710938,
+  "compared": 1880000,
+  "results": {
+    "length": {
+      "original": {
+        "rounds": 662,
+        "solved": 457,
+        "firstCorrect": 385,
+        "wrong": 183,
+        "silent": 113,
+        "halfwayTop1": 169,
+        "finalTop1": 445,
+        "medianSeconds": 5,
+        "gainedVsTiming": 19,
+        "lostVsTiming": 4
+      },
+      "timing": {
+        "rounds": 662,
+        "solved": 442,
+        "firstCorrect": 405,
+        "wrong": 135,
+        "silent": 128,
+        "halfwayTop1": 169,
+        "finalTop1": 445,
+        "medianSeconds": 5
+      },
+      "clip": {
+        "rounds": 662,
+        "solved": 456,
+        "firstCorrect": 428,
+        "wrong": 102,
+        "silent": 136,
+        "halfwayTop1": 192,
+        "finalTop1": 459,
+        "medianSeconds": 5,
+        "gainedVsTiming": 23,
+        "lostVsTiming": 9
+      },
+      "resetEveryFrame": {
+        "rounds": 662,
+        "solved": 451,
+        "firstCorrect": 419,
+        "wrong": 120,
+        "silent": 127,
+        "halfwayTop1": 187,
+        "finalTop1": 461,
+        "medianSeconds": 5,
+        "gainedVsTiming": 14,
+        "lostVsTiming": 5
+      }
+    },
+    "visual": {
+      "original": {
+        "rounds": 662,
+        "solved": 257,
+        "firstCorrect": 224,
+        "wrong": 183,
+        "silent": 272,
+        "halfwayTop1": 86,
+        "finalTop1": 344,
+        "medianSeconds": 5.5,
+        "gainedVsTiming": 10,
+        "lostVsTiming": 45
+      },
+      "timing": {
+        "rounds": 662,
+        "solved": 292,
+        "firstCorrect": 277,
+        "wrong": 156,
+        "silent": 237,
+        "halfwayTop1": 86,
+        "finalTop1": 344,
+        "medianSeconds": 7.5
+      },
+      "clip": {
+        "rounds": 662,
+        "solved": 307,
+        "firstCorrect": 292,
+        "wrong": 134,
+        "silent": 239,
+        "halfwayTop1": 93,
+        "finalTop1": 360,
+        "medianSeconds": 7.5,
+        "gainedVsTiming": 29,
+        "lostVsTiming": 14
+      },
+      "resetEveryFrame": {
+        "rounds": 662,
+        "solved": 302,
+        "firstCorrect": 288,
+        "wrong": 133,
+        "silent": 245,
+        "halfwayTop1": 91,
+        "finalTop1": 361,
+        "medianSeconds": 7.5,
+        "gainedVsTiming": 14,
+        "lostVsTiming": 4
+      }
+    }
+  }
+}

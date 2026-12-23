@@ -1,0 +1,98 @@
+{
+  "length": {
+    "timing": {
+      "solves": {
+        "change": 14,
+        "interval95": [
+          3.0,
+          25.0
+        ]
+      },
+      "wrongGuesses": {
+        "change": -33,
+        "interval95": [
+          -49.0,
+          -18.0
+        ]
+      },
+      "halfwayTop1": {
+        "change": 23,
+        "interval95": [
+          8.0,
+          39.0
+        ]
+      }
+    },
+    "resetEveryFrame": {
+      "solves": {
+        "change": 5,
+        "interval95": [
+          -5.0,
+          15.0
+        ]
+      },
+      "wrongGuesses": {
+        "change": -18,
+        "interval95": [
+          -30.0,
+          -6.0
+        ]
+      },
+      "halfwayTop1": {
+        "change": 5,
+        "interval95": [
+          -5.0,
+          16.0
+        ]
+      }
+    }
+  },
+  "visual": {
+    "timing": {
+      "solves": {
+        "change": 15,
+        "interval95": [
+          2.0,
+          28.0
+        ]
+      },
+      "wrongGuesses": {
+        "change": -22,
+        "interval95": [
+          -39.02499999999998,
+          -5.0
+        ]
+      },
+      "halfwayTop1": {
+        "change": 7,
+        "interval95": [
+          -4.0,
+          18.0
+        ]
+      }
+    },
+    "resetEveryFrame": {
+      "solves": {
+        "change": 5,
+        "interval95": [
+          -7.0,
+          16.0
+        ]
+      },
+      "wrongGuesses": {
+        "change": 1,
+        "interval95": [
+          -12.0,
+          15.0
+        ]
+      },
+      "halfwayTop1": {
+        "change": 2,
+        "interval95": [
+          -6.0,
+          10.024999999999636
+        ]
+      }
+    }
+  }
+}

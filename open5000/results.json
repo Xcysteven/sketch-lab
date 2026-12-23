@@ -1,0 +1,30 @@
+{
+  "original": {
+    "words": 250,
+    "drawings": 500,
+    "length": {
+      "top1": 281,
+      "above_cutoff": 261,
+      "correct_above": 220
+    },
+    "visual": {
+      "top1": 203,
+      "above_cutoff": 234,
+      "correct_above": 149
+    }
+  },
+  "added": {
+    "words": 62,
+    "drawings": 372,
+    "length": {
+      "top1": 73,
+      "above_cutoff": 123,
+      "correct_above": 40
+    },
+    "visual": {
+      "top1": 18,
+      "above_cutoff": 138,
+      "correct_above": 13
+    }
+  }
+}
