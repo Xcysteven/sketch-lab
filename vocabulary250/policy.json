@@ -1,0 +1,21 @@
+{
+  "budget": 0.15,
+  "rules": {
+    "length": {
+      "model": "shape250",
+      "temperature": 1.036950634638824,
+      "threshold": 0.287,
+      "classes": 250
+    },
+    "visual": {
+      "model": "shape250",
+      "temperature": 1.036950634638824,
+      "threshold": 0.629,
+      "classes": 250
+    }
+  },
+  "selected": {
+    "length": "length",
+    "visual": "visual"
+  }
+}

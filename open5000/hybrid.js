@@ -16,7 +16,7 @@ function failVision(reason){
 function startVision(){
  try{
   if(location.protocol==='file:'){failVision('Open via local server');return;}
-  $('note').textContent='Loading the 5,000-word model locally…';
+  $('note').textContent='Loading the 5,000-word model (about 110 MB on first visit)…';
   vision=new Worker('open/vision-worker.js?v='+DATA.version+'-embedding1');
   vision.onerror=failVision;
   vision.onmessage=({data})=>{

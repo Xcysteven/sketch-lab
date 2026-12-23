@@ -30,6 +30,7 @@ The main branch holds source and bundled assets. To rebuild both pages and check
 python3 open5000/build.py
 python3 temporal/unseen/build.py
 node open5000/test-policy.cjs
+node simulator/test-learning.cjs
 python3 temporal/unseen/check.py
 ```
 
