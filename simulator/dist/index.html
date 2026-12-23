@@ -110,6 +110,10 @@ dialog .lesson{border-top:1px solid var(--line);padding:12px 0;display:flex;gap:
 @media(max-width:490px){#introArt #choices strong.longWord{font-size:.78rem}#introArt #choices strong{font-size:.8rem}#prompt{max-width:38%}}
 
 footer{flex-wrap:wrap;gap:8px 16px}footer a{color:var(--blue)}footer #note{margin-right:auto}
+.result{flex-wrap:wrap}
+.result .miss{color:var(--mute);font-size:.78rem;font-weight:550}
+.result button.wrong{color:#963b42;background:#fff0f0}
+.result button.wrong:hover:enabled{background:#ffdfdf}
 #memoryRow{min-height:44px;padding:6px 0;gap:5px}
 #memoryKind{appearance:auto;width:auto;max-width:52%;height:30px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:.8rem;color:var(--ink);padding:0 4px;background:white;cursor:pointer}
 #memoryKind:disabled{opacity:.55;cursor:default}
@@ -456,7 +460,7 @@ function loadModel(rule) {
   return predict;
 }
 // A strong result can be submitted while drawing. A weaker result gets
-// one chance per round after the user pauses, with a minimum absolute score
+// a chance after the user pauses, with a minimum absolute score
 // so that eliminating a dominant wrong-length label cannot force a guess.
 function guessStrength(ranked,rule,count,usedTentative,memory=null){
   const best=ranked[0];
@@ -492,8 +496,27 @@ function newPolicy(temporal=null){
   }
   let pending='',since=0,last=-Infinity,lastInk='',spoken=[],usedTentative=false;
   let stillInk='',stillSince=0;
+  const rejected=new Set();
   return {
     spoken,reset,
+    isRejected:word=>rejected.has(word),
+    reject(guess){
+      if(!spoken.includes(guess)||rejected.has(guess.word))return false;
+      rejected.add(guess.word);
+      guess.rejected=true;
+      // The timing gate describes the old leader. Preserve visual memory,
+      // elapsed cooldown, guess budget and all feedback across canvas edits.
+      reset();
+      return true;
+    },
+    remaining(ranked){
+      if(!rejected.size)return ranked;
+      const keep=ranked.filter(item=>!rejected.has(item.word));
+      // Recompute from the original model weights, including the entire tail.
+      const mass=keep.reduce((sum,item)=>sum+item.raw,0);
+      if(!(mass>0)||!Number.isFinite(mass))return [];
+      return keep.map(item=>({...item,score:item.raw/mass}));
+    },
     setTemporal(model){temporal=model;reset();},
     get estimate(){return estimate;},
     observe(ms,ink,ranked,rule,penDown=false) {
@@ -503,8 +526,16 @@ function newPolicy(temporal=null){
       const mode=rule===DATA.decision.length?'length':'visual';
       estimate=gate?gate(ink,ranked,mode==='length'):null;
       const memory=gate?{...temporal.thresholds[mode],value:estimate}:null;
-      const strength=guessStrength(ranked,rule,spoken.length,usedTentative,memory);
-      if(!strength||!ink||spoken.length>=20||lastInk===ink||spoken.some(g=>g.word===best.word)){
+      const previous=spoken.at(-1);
+      const sameInk=lastInk===ink;
+      // One follow-up per unchanged drawing. Never turn a near-zero raw
+      // score into a guess merely by removing a dominant wrong answer.
+      const retry=previous?.rejected&&!previous.followup;
+      const clearLead=best.score>=.25 && best.score>=2*(ranked[1]?.score||0);
+      const extraTentative=usedTentative && retry && clearLead;
+      const strength=guessStrength(ranked,rule,spoken.length,usedTentative&&!extraTentative,memory);
+      if(!strength||spoken.length>=20||spoken.some(g=>g.word===best.word)||
+         (sameInk&&(!retry||penDown||(strength!=='strong'&&!clearLead)))){
         pending='';return null;
       }
       if(best.word!==pending){pending=best.word;since=ms;return null;}
@@ -512,6 +543,7 @@ function newPolicy(temporal=null){
       const tentative=strength==='tentative';
       if(tentative&&(penDown||ms-stillSince<1500))return null;
       const g={word:best.word,score:best.score,raw:best.raw,ms,tentative};
+      if(sameInk||(tentative&&extraTentative))g.followup=true;
       if(tentative)usedTentative=true;
       spoken.push(g);last=ms;lastInk=ink;pending='';return g;
     },
@@ -912,7 +944,7 @@ function showHint(){
  $('hintSwitch').disabled=ended||saving;
  $('blanks').textContent=n?n.split('+').map(k=>'_'.repeat(Number(k))).join(' '):'';
  $('letters').textContent=n?hintLabel(n):useHint?'Pick a word':'Drawing only';
- const count=poolSize(n);
+ const count=DATA.words.filter(w=>matchesHint(w,n)&&!policy.isRejected(w)).length;
  $('poolSize').textContent=count.toLocaleString('en-US')+(count===1?' possible answer':' possible answers');
  $('caption').textContent=picking()?(useHint?'The AI sees your drawing and the length of each word.':'The AI gets only your drawing.'):'The clock starts on your first stroke.';
 }
@@ -982,16 +1014,25 @@ function lengthHint(){
 }
 function paintRank(list=[]){
  const root=$('bars');root.replaceChildren();
- const hinted=list.length>0 && !!lengthHint();
+ const hinted=list.length>0 && (!!lengthHint()||policy.spoken.some(g=>g.rejected));
  document.querySelector('.ranking h2').textContent=hinted?'Top of '+list.length.toLocaleString('en-US')+(list.length===1?' match':' matches'):'Top predictions';
  for(let i=0;i<3;i++){
   const item=list[i],rank=document.createElement('div');rank.className='rank';
   rank.innerHTML='<div class="line"><span></span><span></span></div><div class="track"><div></div></div>';
   const p=item?item.score*100:0;
   rank.querySelector('span').textContent=item?item.word:'…';
-  if(item)rank.title=hinted?'Share among matching words. Across all 5,000: '+(100*item.raw).toFixed(2)+'%':'Share across all 5,000 words';
+  if(item)rank.title=hinted?'Share among remaining answers. Across all 5,000: '+(100*item.raw).toFixed(2)+'%':'Share across all 5,000 words';
   rank.querySelector('span:last-child').textContent=item?(p<1?'<1%':Math.round(p)+'%'):'0%';
   rank.querySelector('.track div').style.width=p+'%';root.append(rank);
+ }
+}
+function rejectGuess(g){
+ if(ended||!policy.reject(g))return;
+ if(lastScore){lastScore=policy.remaining(lastScore);paintRank(lastScore);}
+ if(mode==='pick')showHint();
+ if(mode==='draw'){
+  paintHistory();
+  $('status').textContent=policy.spoken.length>=20?'Guess limit reached':'Checking other answers';
  }
 }
 function paintHistory(){
@@ -1004,8 +1045,11 @@ function paintHistory(){
    const name=document.createElement('strong');name.textContent=g.word;
    const time=document.createElement('small');time.textContent=(g.tentative?'Tentative · ':'')+(g.ms/1000).toFixed(1)+'s';
    row.append(name,time);
-   if(mode==='draw'&&!ended){
-    const b=uiButton('Mark '+g.word+' correct',()=>finish(g.word));b.textContent='Got it';row.append(b);
+   if(g.rejected){
+    const tag=document.createElement('span');tag.className='miss';tag.textContent='Ruled out';row.append(tag);
+   } else if(mode==='draw'&&!ended){
+    const wrong=uiButton('Mark '+g.word+' wrong',()=>rejectGuess(g));wrong.textContent='Wrong';wrong.className='wrong';
+    const b=uiButton('Mark '+g.word+' correct',()=>finish(g.word));b.textContent='Got it';row.append(wrong,b);
    } else if(g.word===solved){
     const check=document.createElement('span');check.className='win';check.textContent='Correct';row.append(check);
    }
@@ -1186,7 +1230,7 @@ async function tick(ms){
     $('memoryKind').value='timing';
     $('note').textContent='Visual memory unavailable. Using timing only.';
    }
-   lastScore=rankWords(classify(features,personal.head),DATA.words,len,features);
+   lastScore=policy.remaining(rankWords(classify(features,personal.head),DATA.words,len,features));
    rankedRevision=rev;paintRank(lastScore);
   }catch(error){failVision(error);return;}
   finally{tickBusy=false;}
@@ -1196,9 +1240,10 @@ async function tick(ms){
  if(g){
   if(mode==='pick' && g.word===target){finish(g.word);return;}
   if(mode==='replay' && g.word===replay.word){solved=g.word;$('length').disabled=true;}
+  else if(mode!=='draw')rejectGuess(g);
   paintHistory();
  }
- $('status').textContent=solved?'Got it!':policy.spoken.length>=20?'Guess limit reached':policy.pending?'Considering a guess':!lastScore.length?'No matching words':g?'Made a guess':'Watching the canvas';
+ $('status').textContent=solved?'Got it!':policy.spoken.length>=20?'Guess limit reached':policy.pending?'Considering a guess':!lastScore.length?'No matching words':g?.rejected?'Checking other answers':g?'Made a guess':'Watching the canvas';
 }
 function run(t){
  if(!saving&&start!==null&&!ended&&!paused&&!document.hidden){
@@ -1273,9 +1318,9 @@ function modal(bank){
   para('With GRU memory off, the bars use the current drawing. Timing only follows the leading prediction to decide when to guess for 331 trained words. Other words keep their standard timing rules.');
   para('CLIP + timing also uses recent drawing shapes to adjust the ranking of all 5,000 words. Each changed canvas contributes a 512-number visual description. The memory learns from recorded drawings and stays fixed when you save a round.');
   para('During an erase the AI stops guessing. Erasing, undoing, redoing or clearing resets its short-term memory. It starts again from the ink left on the canvas and keeps the guesses already made.');
-  para('With a length hint, percentages add to 100% across all matching words. Without a hint they cover all 5,000. You see the top three. Hover over a match to see its original score. These scores show relative support, not the chance the guess is correct.');
+  para('Wrong guesses leave the list for this round. Percentages add to 100% across all remaining matches, including those below the top three. You see the top three. Hover over a match to see its original score. These scores show relative support, not the chance the guess is correct.');
   para('The AI checks the leader twice. For the 331 trained words, a second model looks at the score, the lead over second place and the sketch classifier’s support. When the evidence is weak, the AI waits. Other words need at least twice the runner-up score and must pass separate score checks.');
-  para('After a 1.5-second pause, the AI can make one tentative guess per round. Another guess needs changed ink and a 1.5-second gap. In Free draw, click Got it to confirm. Clear keeps spent guesses. New round resets them.');
+  para('The AI waits at least 1.5 seconds between guesses. After a miss it can try one more well-supported answer on unchanged ink. In Free draw, choose Wrong to rule out a guess or Got it to confirm. Clear keeps ruled-out answers. New round resets them.');
   para('Replay uses held-out sketches with their original timestamps. The first example was selected for demonstration. The answer is used for scoring, plus an optional length hint.');
   para('In Pick a word, New round saves your drawing process in this browser and trains a small personal classifier on the visible shapes. Skip discards the round. Free draw and Replay do not train. Open Training to inspect or export the data. Nothing is uploaded.');
   const a=document.createElement('a');a.href='https://github.com/googlecreativelab/quickdraw-dataset';a.target='_blank';a.rel='noopener noreferrer';a.textContent='Google Quick, Draw!';const p=document.createElement('p');p.append(a,' · CC BY 4.0 · Strokes rescaled for display.');body.append(p);

@@ -28,7 +28,9 @@ The live simulator combines a [331-category sketch classifier](../specialist/wor
 
 A length hint divides each compatible word’s original score by the sum of scores for all prompts matching that pattern. For example, if **pillow** gets 8% overall and matching single six-letter words together have 20%, pillow has a 40% share among those answers. Hover over a row to see the original score. The percentage describes relative support. It can overstate the chance of being right.
 
-For a trained category, a second classifier checks the leader’s scores, its lead over the runner-up and how strongly the shape model supports it. Other words must have at least twice the runner-up score, 12% of matching scores and sufficient evidence across the whole bank. The AI checks the leader twice. It can also make one tentative guess per round after 1.5 seconds without a change. A new guess requires changed ink, a different word and a 1.5-second gap. The limit is 20 guesses.
+For a trained category, a second classifier checks the leader’s scores, its lead over the runner-up and how strongly the shape model supports it. Other words must have at least twice the runner-up score, 12% of matching scores and sufficient evidence across the whole bank. The AI checks the leader twice. After a wrong guess, the game excludes that answer and divides each remaining raw score by the sum of all remaining matching scores. This happens immediately and persists through edits. In Free draw, click **Wrong** to reject a guess manually.
+
+Guesses are spaced at least 1.5 seconds apart. One follow-up is allowed on unchanged ink. Strong guesses still need their original evidence checks. A tentative follow-up needs a pause, at least 25% of the remaining score and twice the runner-up’s score, plus the original evidence checks. The limit is 20 guesses.
 
 See [training and replay results](../specialist/README.md) for the comparison with the previous model. Run `node open5000/test-policy.cjs` from the Sketch Lab directory to test the rules.
 

@@ -49,7 +49,7 @@ function tools(){
 function hint(){
  const len=$('hint').checked&&target?wordPattern(target):0;
  const count=len?DATA.words.filter(w=>matchesHint(w,len)).length:DATA.words.length;
- $('note').textContent='Group '+(group+1)+' · '+DATA.folds[group].length+' held-out words · '+(len?hintLabel(len)+' · ':'')+count.toLocaleString('en-US')+(count===1?' candidate':' candidates')+' · No saving';
+ $('note').textContent='Group '+(group+1)+' · '+DATA.folds[group].length+' held-out words · '+(len?hintLabel(len)+' · ':'')+count.toLocaleString('en-US')+(count===1?' starting candidate':' starting candidates')+' · No saving';
  $('caption').textContent=target?'Draw here or play a recording.':'Both GRUs held these words out of training.';
 }
 function begin(word=''){
@@ -90,7 +90,7 @@ async function loadGroup(){
     if(a.solved)continue;
     const d=a.memory?.update(embedding);
     const z=scores.map((x,i)=>Math.fround(x/.85)+(d?d[i]:0));
-    a.ranking=rankWords(softmaxVector(z),DATA.words,current.length);
+    a.ranking=a.policy.remaining(rankWords(softmaxVector(z),DATA.words,current.length));
    }
    previous=current.rev;decide(current.ms,current.frame);
   };
@@ -109,6 +109,7 @@ function decide(ms,f){
   if(a.solved||!a.ranking)continue;
   const g=a.policy.observe(ms,f.signature,a.ranking,rule,!!pen||(!playing&&previous!==revision));
   if(g?.word===target)a.solved=true;
+  else if(g){a.policy.reject(g);a.ranking=a.policy.remaining(a.ranking);}
   render(a);
  }
  if(arms.every(a=>a.solved)&&!playing){done=true;tools();}

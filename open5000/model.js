@@ -55,7 +55,7 @@ function loadModel(rule) {
   return predict;
 }
 // A strong result can be submitted while drawing. A weaker result gets
-// one chance per round after the user pauses, with a minimum absolute score
+// a chance after the user pauses, with a minimum absolute score
 // so that eliminating a dominant wrong-length label cannot force a guess.
 function guessStrength(ranked,rule,count,usedTentative,memory=null){
   const best=ranked[0];
@@ -91,8 +91,27 @@ function newPolicy(temporal=null){
   }
   let pending='',since=0,last=-Infinity,lastInk='',spoken=[],usedTentative=false;
   let stillInk='',stillSince=0;
+  const rejected=new Set();
   return {
     spoken,reset,
+    isRejected:word=>rejected.has(word),
+    reject(guess){
+      if(!spoken.includes(guess)||rejected.has(guess.word))return false;
+      rejected.add(guess.word);
+      guess.rejected=true;
+      // The timing gate describes the old leader. Preserve visual memory,
+      // elapsed cooldown, guess budget and all feedback across canvas edits.
+      reset();
+      return true;
+    },
+    remaining(ranked){
+      if(!rejected.size)return ranked;
+      const keep=ranked.filter(item=>!rejected.has(item.word));
+      // Recompute from the original model weights, including the entire tail.
+      const mass=keep.reduce((sum,item)=>sum+item.raw,0);
+      if(!(mass>0)||!Number.isFinite(mass))return [];
+      return keep.map(item=>({...item,score:item.raw/mass}));
+    },
     setTemporal(model){temporal=model;reset();},
     get estimate(){return estimate;},
     observe(ms,ink,ranked,rule,penDown=false) {
@@ -102,8 +121,16 @@ function newPolicy(temporal=null){
       const mode=rule===DATA.decision.length?'length':'visual';
       estimate=gate?gate(ink,ranked,mode==='length'):null;
       const memory=gate?{...temporal.thresholds[mode],value:estimate}:null;
-      const strength=guessStrength(ranked,rule,spoken.length,usedTentative,memory);
-      if(!strength||!ink||spoken.length>=20||lastInk===ink||spoken.some(g=>g.word===best.word)){
+      const previous=spoken.at(-1);
+      const sameInk=lastInk===ink;
+      // One follow-up per unchanged drawing. Never turn a near-zero raw
+      // score into a guess merely by removing a dominant wrong answer.
+      const retry=previous?.rejected&&!previous.followup;
+      const clearLead=best.score>=.25 && best.score>=2*(ranked[1]?.score||0);
+      const extraTentative=usedTentative && retry && clearLead;
+      const strength=guessStrength(ranked,rule,spoken.length,usedTentative&&!extraTentative,memory);
+      if(!strength||spoken.length>=20||spoken.some(g=>g.word===best.word)||
+         (sameInk&&(!retry||penDown||(strength!=='strong'&&!clearLead)))){
         pending='';return null;
       }
       if(best.word!==pending){pending=best.word;since=ms;return null;}
@@ -111,6 +138,7 @@ function newPolicy(temporal=null){
       const tentative=strength==='tentative';
       if(tentative&&(penDown||ms-stillSince<1500))return null;
       const g={word:best.word,score:best.score,raw:best.raw,ms,tentative};
+      if(sameInk||(tentative&&extraTentative))g.followup=true;
       if(tentative)usedTentative=true;
       spoken.push(g);last=ms;lastInk=ink;pending='';return g;
     },

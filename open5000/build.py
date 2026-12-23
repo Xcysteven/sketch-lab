@@ -51,6 +51,10 @@ control="""<div class="hint" id="memoryRow"><button type="button" id="memorySwit
 html=html.replace('<div class="hint" id="manualHint">',control+'<div class="hint" id="manualHint">')
 style=style.replace('#hintSwitch',':is(#hintSwitch,#memorySwitch)')+"""
 footer{flex-wrap:wrap;gap:8px 16px}footer a{color:var(--blue)}footer #note{margin-right:auto}
+.result{flex-wrap:wrap}
+.result .miss{color:var(--mute);font-size:.78rem;font-weight:550}
+.result button.wrong{color:#963b42;background:#fff0f0}
+.result button.wrong:hover:enabled{background:#ffdfdf}
 #memoryRow{min-height:44px;padding:6px 0;gap:5px}
 #memoryKind{appearance:auto;width:auto;max-width:52%;height:30px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:.8rem;color:var(--ink);padding:0 4px;background:white;cursor:pointer}
 #memoryKind:disabled{opacity:.55;cursor:default}
